@@ -149,6 +149,7 @@ nav .bd[hidden],.ico .bd[hidden]{display:none}
   <button class="alert" id="need" hidden></button>
   <button class="alert" data-nav="know" style="background:linear-gradient(135deg,rgba(47,107,255,.2),rgba(124,58,237,.2));border-color:rgba(124,58,237,.6)"><span style="font-size:22px">📚</span><span><b>Knowledge Hub</b><br><span class="dim" style="font-size:12.5px" id="knowsub">AI news, new tools, SEO updates, niches and creators, live</span></span></button>
   <button class="alert" onclick="window.open('https://docs.google.com/spreadsheets/d/1DffoTTpE4XZlxsox3xZKZsD4a2xtvgfHaAs9tib32WU/edit#gid=626262','_blank')" style="background:linear-gradient(135deg,rgba(227,178,76,.18),rgba(124,58,237,.18));border-color:rgba(227,178,76,.6)"><span style="font-size:22px">🎯</span><span><b>Sniper Outreach v2</b><br><span class="dim" style="font-size:12.5px" id="snipsub">Bulk mail OFF · 10 hand-picked creators a week · sample first · AK OK before send</span></span></button>
+  <button class="alert" onclick="window.open('https://docs.google.com/spreadsheets/d/1DffoTTpE4XZlxsox3xZKZsD4a2xtvgfHaAs9tib32WU/edit#gid=919191','_blank')" style="background:linear-gradient(135deg,rgba(22,163,74,.18),rgba(47,107,255,.18));border-color:rgba(22,163,74,.6)"><span style="font-size:22px">📥</span><span><b>Inbox Hub · all platforms</b><br><span class="dim" style="font-size:12.5px" id="ihsub">Fiverr · Upwork · Contra · YT Jobs · LinkedIn · Instagram · X messages land here</span></span></button>
   <div><h3>Agents <small class="mono" id="agn"></small></h3><div class="chips" id="teams" role="tablist"></div></div>
   <div id="agents"></div>
   <div><h3>Happening now</h3><div class="feed" id="live"></div></div>
@@ -297,13 +298,13 @@ async function tail(tab,c1,c2,keep,fresh){
 async function load(fresh){
   if(!mcp||busy)return;busy=true;meta.state=first?'loading':'refreshing';paintStatus();
   try{
-    const jobs={cl:tail('Cloud Log','A','B',400,fresh).then(x=>x.rows),cls:rd('Cloud Leads!A1:H3000',fresh),so:tail('Social Live','A','B',1,fresh).then(x=>x.rows.length?{a:[[x.rows[0][0]]],b:[[x.rows[0][1]]]}:null),bd:tail('Agent Board','A','H',140,fresh),plan:rd('50 Content Plan!A1:M200',fresh),reg:rd('Agent Registry!A1:L200',fresh),snp:rd('Sniper List!A1:L100',fresh),skl:(D.skl&&!fresh&&!first)?Promise.resolve(D.skl):rd('Skills Library!A1:D150',fresh),tr:tail('Team Room','A','D',40,fresh).then(x=>x.rows)};
+    const jobs={cl:tail('Cloud Log','A','B',400,fresh).then(x=>x.rows),cls:rd('Cloud Leads!A1:H3000',fresh),so:tail('Social Live','A','B',1,fresh).then(x=>x.rows.length?{a:[[x.rows[0][0]]],b:[[x.rows[0][1]]]}:null),bd:tail('Agent Board','A','H',140,fresh),plan:rd('50 Content Plan!A1:M200',fresh),reg:rd('Agent Registry!A1:L200',fresh),snp:rd('Sniper List!A1:L100',fresh),ih:rd('Inbox Hub!A1:G400',fresh),skl:(D.skl&&!fresh&&!first)?Promise.resolve(D.skl):rd('Skills Library!A1:D150',fresh),tr:tail('Team Room','A','D',40,fresh).then(x=>x.rows)};
     const keys=Object.keys(jobs),res=await Promise.allSettled(keys.map(k=>jobs[k]));
     if(res.every(x=>x.status==='rejected'))throw res[0].reason;
     res.forEach((x,i)=>{if(x.status==='fulfilled')D[keys[i]]=x.value});
     if(D.so&&D.so.b&&D.so.b[0]&&D.so.b[0][0]){try{D.soj=JSON.parse(D.so.b[0][0]);D.soAt=T(D.so.a[D.so.a.length-1][0])}catch(e){}}
     if(D.bd){let rows=D.bd.rows,s0=D.bd.n-rows.length+1;if(s0<2){rows=rows.slice(2-s0);s0=2}D.bs=s0;D.board=rows}
-    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}catch(e){}
+    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}try{const I=(D.ih||[]).slice(1).filter(r=>T(r[1]));const dd=Date.now()-864e5;const nw=I.filter(r=>new Date(T(r[0]).replace(' ','T')).getTime()>dd).length;const e2=document.getElementById('ihsub');if(e2&&I.length){const L=I[I.length-1];e2.textContent=nw+' new in 24h · latest: '+T(L[1])+' – '+T(L[3]).slice(0,70);}}catch(e){}catch(e){}
     meta.state='live';meta.at=new Date();meta.err=null;
   }catch(e){meta.state='error';meta.err=e}
   busy=false;derive();paintAll();notifyNew();first=false;
