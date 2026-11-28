@@ -148,6 +148,7 @@ nav .bd[hidden],.ico .bd[hidden]{display:none}
   <div class="tiles" id="tiles"></div>
   <button class="alert" id="need" hidden></button>
   <button class="alert" data-nav="know" style="background:linear-gradient(135deg,rgba(47,107,255,.2),rgba(124,58,237,.2));border-color:rgba(124,58,237,.6)"><span style="font-size:22px">📚</span><span><b>Knowledge Hub</b><br><span class="dim" style="font-size:12.5px" id="knowsub">AI news, new tools, SEO updates, niches and creators, live</span></span></button>
+  <button class="alert" onclick="window.open('https://docs.google.com/spreadsheets/d/1DffoTTpE4XZlxsox3xZKZsD4a2xtvgfHaAs9tib32WU/edit#gid=626262','_blank')" style="background:linear-gradient(135deg,rgba(227,178,76,.18),rgba(124,58,237,.18));border-color:rgba(227,178,76,.6)"><span style="font-size:22px">🎯</span><span><b>Sniper Outreach v2</b><br><span class="dim" style="font-size:12.5px" id="snipsub">Bulk mail OFF · 10 hand-picked creators a week · sample first · AK OK before send</span></span></button>
   <div><h3>Agents <small class="mono" id="agn"></small></h3><div class="chips" id="teams" role="tablist"></div></div>
   <div id="agents"></div>
   <div><h3>Happening now</h3><div class="feed" id="live"></div></div>
@@ -296,12 +297,13 @@ async function tail(tab,c1,c2,keep,fresh){
 async function load(fresh){
   if(!mcp||busy)return;busy=true;meta.state=first?'loading':'refreshing';paintStatus();
   try{
-    const jobs={cl:tail('Cloud Log','A','B',400,fresh).then(x=>x.rows),cls:rd('Cloud Leads!A1:H3000',fresh),so:tail('Social Live','A','B',1,fresh).then(x=>x.rows.length?{a:[[x.rows[0][0]]],b:[[x.rows[0][1]]]}:null),bd:tail('Agent Board','A','H',140,fresh),plan:rd('50 Content Plan!A1:M200',fresh),reg:rd('Agent Registry!A1:L200',fresh),skl:(D.skl&&!fresh&&!first)?Promise.resolve(D.skl):rd('Skills Library!A1:D150',fresh),tr:tail('Team Room','A','D',40,fresh).then(x=>x.rows)};
+    const jobs={cl:tail('Cloud Log','A','B',400,fresh).then(x=>x.rows),cls:rd('Cloud Leads!A1:H3000',fresh),so:tail('Social Live','A','B',1,fresh).then(x=>x.rows.length?{a:[[x.rows[0][0]]],b:[[x.rows[0][1]]]}:null),bd:tail('Agent Board','A','H',140,fresh),plan:rd('50 Content Plan!A1:M200',fresh),reg:rd('Agent Registry!A1:L200',fresh),snp:rd('Sniper List!A1:L100',fresh),skl:(D.skl&&!fresh&&!first)?Promise.resolve(D.skl):rd('Skills Library!A1:D150',fresh),tr:tail('Team Room','A','D',40,fresh).then(x=>x.rows)};
     const keys=Object.keys(jobs),res=await Promise.allSettled(keys.map(k=>jobs[k]));
     if(res.every(x=>x.status==='rejected'))throw res[0].reason;
     res.forEach((x,i)=>{if(x.status==='fulfilled')D[keys[i]]=x.value});
     if(D.so&&D.so.b&&D.so.b[0]&&D.so.b[0][0]){try{D.soj=JSON.parse(D.so.b[0][0]);D.soAt=T(D.so.a[D.so.a.length-1][0])}catch(e){}}
     if(D.bd){let rows=D.bd.rows,s0=D.bd.n-rows.length+1;if(s0<2){rows=rows.slice(2-s0);s0=2}D.bs=s0;D.board=rows}
+    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}catch(e){}
     meta.state='live';meta.at=new Date();meta.err=null;
   }catch(e){meta.state='error';meta.err=e}
   busy=false;derive();paintAll();notifyNew();first=false;
@@ -320,7 +322,7 @@ function derive(){
     if(!last&&a.reg&&a.reg.lastRun&&valid(a.reg.lastRun)){last={t:new Date(a.reg.lastRun).toISOString(),m:a.name+': '+(a.reg.out||'ran')};}
     a.n=L.length;a.today=L.filter(r=>day(r.t)===today).length;a.last=last||null;
     const age=last?Date.now()-new Date(last.t).getTime():Infinity;
-    a.state=!last?(a.planned?'waiting':'silent'):age<a.win*6e4?'live':day(last.t)===today?'quiet':'silent';
+    a.state=!last?(a.planned?'waiting':'silent'):age<a.win*6e4?'live':day(last.t)===today?'quiet':'silent';{const rr=regRow(a);if(rr&&/^PAUSED/i.test(T(rr[8])))a.state='paused';}
     a.work=last&&age<3*6e4;
     let idx=0;if(last){const lb=strip(last.m);for(let i=a.steps.length-1;i>=0;i--){if(a.steps[i][1].test(lb)){idx=i;break}}}
     a.cur=idx;a.sc=a.steps.map(()=>0);
@@ -366,7 +368,7 @@ function track(a,big){
     const nx=a.last&&i===a.cur+1?' nxt':'';const go=live?' go':'';
     return `<div class="stp ${c}${nx}${go}${big&&stepSel===i?' sel':''}" ${big?`data-step="${i}"`:''}>${a.sc[i]?`<span class="ct">${a.sc[i]}</span>`:''}<div class="nd">${c==='done'?'✓':i+1}</div><small>${esc(s[0])}</small></div>`}).join('')+'</div>';
 }
-const ST={live:'Active',quiet:'Quiet today',silent:'Silent',waiting:'Waiting'};
+const ST={live:'Active',quiet:'Quiet today',silent:'Silent',waiting:'Waiting',paused:'Paused · Sniper'};
 const strip=m=>m.replace(/^[A-Z][\w &()\/-]{2,60}?:\s*/,'').replace(/^(?:Reply Watch|Outreach|Follow-up|Comment|Lead search|Lead finder|Social|Channel Watch|Creative Dept|Reviewer|Security Guard|Ops Manager|Head of Performance|God Squad|AI News Scout|New Tool Scout|SEO Specialist|Trend Brain|Offer Strategist|Promise Keeper|Reference Hunter)\b\s*(?:\([^)]*\))?\s*:?\s*(?:\([^)]*\))?\s*/i,'');
 function nice(m){return cut(strip(m),200)}
 function card(a){
@@ -415,7 +417,7 @@ function paintAll(){paintStatus();paintGate();paintLive();paintReplies();paintDe
 
 /* ---------------- skills on every agent (Skills Library + Agent Registry col G) ---------------- */
 const B2R={ak:'AK-00',lg:'LG',ot:'OT',ov:'OV',ls:'LS',gs:'GM-P',fu:'FU',rw:'RW',cc:'CR',sw:'SW',cw:'CW',cr:'CD-00',seo:'SEO',news:'AIN',tools:'NTS',rv:'DC',hp:'PERF',om:'OPS',tb:'TB',rh:'RH',os:'OS',pk:'PK',sot:'OAW',sph:'PHT',sim:'IMH',sg:'SG'};
-const SKNEW=/^SK(4[89]|5\d)$/;
+const SKNEW=/^SK(4[89]|5\d|6\d)$/;
 function regRows(){return (D.reg||[]).slice(1).filter(r=>T(r[0]))}
 function regRow(a){const id=a.reg?a.reg.id:B2R[a.id];return id?regRows().find(r=>T(r[0])===id):null}
 function skillMap(){const m={};(D.skl||[]).slice(1).forEach(r=>{if(T(r[0]))m[T(r[0])]={n:T(r[1]),t:T(r[2]),src:T(r[3])}});return m}
