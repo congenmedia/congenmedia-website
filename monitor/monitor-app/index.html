@@ -279,6 +279,7 @@ async function rd(range,fresh){
   if(j.error)throw{code:'sheet'};
   const v=j.values&&j.values[range];return Array.isArray(v)?v:[];
 }
+window.__rd=rd;
 async function put(tool,input){
   const op=tool==='append_values'?'append':'update';
   const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:KEYV(),op,range:input.range,values:input.values})});
@@ -685,7 +686,7 @@ load(true);
 <div id="cgPlatBox" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,6,10,.92);overflow:auto;padding:16px"></div>
 <script>
 async function cgPlat(){const box=document.getElementById('cgPlatBox');box.style.display='block';box.innerHTML='<p style="color:#ccc">Loading platforms…</p>';
-let rows=[];try{rows=await rd('Platforms!A1:H80',true)}catch(e){box.innerHTML='<p style="color:#f88">Could not load Platforms tab</p>';}
+let rows=[];try{rows=await window.__rd('Platforms!A1:H80',true)}catch(e){box.innerHTML='<p style="color:#f88">Could not load Platforms tab</p>';}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const lk=(u,l)=>u&&/^https?:/.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border-radius:9px;background:#2f6bff;color:#fff;text-decoration:none;font-size:12.5px">'+l+'</a>':'';
 const teams={};rows.slice(1).filter(r=>r[0]).forEach(r=>{(teams[r[1]||'Other']=teams[r[1]||'Other']||[]).push(r)});
