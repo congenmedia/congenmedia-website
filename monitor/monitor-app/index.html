@@ -221,7 +221,7 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 function KEYV(){let k=store.get('cgm-key');if(!k){k=T(prompt('Enter your Agent Monitor key')||'');if(k)store.set('cgm-key',k)}return k||''}
 
 /* ---------------- agents ---------------- */
-const TEAMS=[['all','All'],['board','Board'],['mgmt','Command'],['god','God Squad'],['outreach','Outreach'],['inbox','Inbox'],['creative','Creative Chiefs'],['thumb','Thumbnail team'],['video','Video & Motion'],['sound','Sound & Music'],['colour','Colour team'],['growth','Research & SEO'],['social','Social'],['security','Security']];
+const TEAMS=[['all','All'],['yt','YouTube Team'],['ig','Instagram Team'],['free','Freelance Team'],['board','Board'],['mgmt','Command'],['god','God Squad'],['outreach','Outreach'],['inbox','Inbox'],['creative','Creative Chiefs'],['thumb','Thumbnail team'],['video','Video & Motion'],['sound','Sound & Music'],['colour','Colour team'],['growth','Research & SEO'],['social','Social'],['security','Security']];
 const S=(l,rx)=>[l,rx];
 const OUT=[S('Pick lead',/pick|next lead|queue|lead:/i),S('Study',/research|analy|study|channel|video/i),S('Write',/draft|writ|subject|spam|compose/i),S('Send',/SENT/),S('Log',/log|sheet|saved|recorded/i)];
 const BASE=[
@@ -255,12 +255,13 @@ const BASE=[
 ];
 let AG=BASE.slice();const BYID={};AG.forEach(a=>BYID[a.id]=a);
 /* registry agents: every llm agent in the 'Agent Registry' tab shows up here automatically */
-const REM={'God Squad':['god','🧠'],'Creative':['creative','🎬'],'Creative - Thumbnail team':['thumb','🖼️'],'Creative - Video and Motion team':['video','🎞️'],'Creative - Sound team':['sound','🎧'],'Creative - Music team':['sound','🎵'],'Creative - Colour team':['colour','🎨']};
+const RXO={'IG-SN':/^(PK Brands Mailer|IG Sniper|IG Follow-up)/,'IG-CH':/^IG /,'FL-CH':/^(Job Feed|Job Scout|Inbox Hub)/,'FL-JF':/^Job Feed/,'FL-IH':/^Inbox Hub/,'SSC':/^(Sniper Scout|Scouts)/,'JSC':/^(Job Scout|Scouts)/,'BSC':/^Brand Scout/};
+const REM={'Instagram Team':['ig','📸'],'Freelance Team':['free','💼'],'YouTube Team':['yt','▶️'],'God Squad':['god','🧠'],'Creative':['creative','🎬'],'Creative - Thumbnail team':['thumb','🖼️'],'Creative - Video and Motion team':['video','🎞️'],'Creative - Sound team':['sound','🎧'],'Creative - Music team':['sound','🎵'],'Creative - Colour team':['colour','🎨']};
 const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function buildReg(){
-  const R=(D.reg||[]).slice(1).filter(r=>T(r[0])&&T(r[4])==='llm'&&T(r[0])!=='AK-00');
+  const R=(D.reg||[]).slice(1).filter(r=>T(r[0])&&(T(r[4])==='llm'||/^(Instagram|Freelance|YouTube) Team$/.test(T(r[2])))&&T(r[0])!=='AK-00');
   const extra=R.map(r=>{const m=REM[T(r[2])]||['creative','✨'];const every=Number(T(r[7]))||180;
-    return {id:'r-'+T(r[0]),name:T(r[1]),team:m[0],em:m[1],rx:new RegExp('^'+rxe(T(r[1]))+':'),win:Math.max(60,every*2),reg:{id:T(r[0]),job:T(r[5]),rep:T(r[3]),status:T(r[8]),lastRun:T(r[9]),out:T(r[10]),rating:T(r[11])},
+    return {id:'r-'+T(r[0]),name:T(r[1]),team:m[0],em:m[1],rx:RXO[T(r[0])]||new RegExp('^'+rxe(T(r[1]))+':'),win:Math.max(60,every*2),reg:{id:T(r[0]),job:T(r[5]),rep:T(r[3]),status:T(r[8]),lastRun:T(r[9]),out:T(r[10]),rating:T(r[11])},
       steps:[S('Read brief + skills',/./),S('Do the job',/audit|card|research|brief|review|concept|plan|found|wrote|checked|posted|built|scored|analy|design/i),S('Report to team',/team|board|alert|order|note|update|flag/i)],kind:'items'}});
   AG=BASE.concat(extra);for(const k in BYID)delete BYID[k];AG.forEach(a=>BYID[a.id]=a);
 }
