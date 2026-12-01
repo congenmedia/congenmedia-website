@@ -307,7 +307,7 @@ async function load(fresh){
     res.forEach((x,i)=>{if(x.status==='fulfilled')D[keys[i]]=x.value});
     if(D.so&&D.so.b&&D.so.b[0]&&D.so.b[0][0]){try{D.soj=JSON.parse(D.so.b[0][0]);D.soAt=T(D.so.a[D.so.a.length-1][0])}catch(e){}}
     if(D.bd){let rows=D.bd.rows,s0=D.bd.n-rows.length+1;if(s0<2){rows=rows.slice(2-s0);s0=2}D.bs=s0;D.board=rows}
-    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}try{const I=(D.ih||[]).slice(1).filter(r=>T(r[1]));const dd=Date.now()-864e5;const nw=I.filter(r=>new Date(T(r[0]).replace(' ','T')).getTime()>dd).length;const e2=document.getElementById('ihsub');if(e2&&I.length){const L=I[I.length-1];e2.textContent=nw+' new in 24h · latest: '+T(L[1])+' – '+T(L[3]).slice(0,70);}}catch(e){}catch(e){}
+    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}catch(e){}try{const I=(D.ih||[]).slice(1).filter(r=>T(r[1]));const dd=Date.now()-864e5;const nw=I.filter(r=>new Date(T(r[0]).replace(' ','T')).getTime()>dd).length;const e2=document.getElementById('ihsub');if(e2&&I.length){const L=I[I.length-1];e2.textContent=nw+' new in 24h · latest: '+T(L[1])+' – '+T(L[3]).slice(0,70);}}catch(e){}
     meta.state='live';meta.at=new Date();meta.err=null;
   }catch(e){meta.state='error';meta.err=e}
   busy=false;derive();paintAll();notifyNew();first=false;
