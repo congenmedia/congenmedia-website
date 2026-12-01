@@ -256,7 +256,7 @@ const BASE=[
 ];
 let AG=BASE.slice();const BYID={};AG.forEach(a=>BYID[a.id]=a);
 /* registry agents: every llm agent in the 'Agent Registry' tab shows up here automatically */
-const RXO={'IG-SN':/^(PK Brands Mailer|IG Sniper|IG Follow-up)/,'IG-CH':/^IG /,'FL-CH':/^(Job Feed|Job Scout|Inbox Hub)/,'FL-JF':/^Job Feed/,'FL-IH':/^Inbox Hub/,'SSC':/^(Sniper Scout|Scouts)/,'JSC':/^(Job Scout|Scouts)/,'BSC':/^Brand Scout/};
+const RXO={'IG-SN':/^(PK Brands Mailer|IG Sniper|IG Follow-up)/,'IG-CH':/^IG /,'FL-CH':/^(Job Feed|Job Scout|Inbox Hub)/,'FL-JF':/^Job Feed/,'FL-IH':/^Inbox Hub/,'SSC':/^(Sniper Scout|Scouts)/,'JSC':/^(Job Scout|Scouts)/,'BSC':/^(Brand Scout|IG (Lead Finder|Auditor|Competitor Finder|Trend|Psychology|Pitch Writer|Follow-up|Team error))/};
 const REM={'Instagram Team':['ig','📸'],'Freelance Team':['free','💼'],'YouTube Team':['yt','▶️'],'God Squad':['god','🧠'],'Creative':['creative','🎬'],'Creative - Thumbnail team':['thumb','🖼️'],'Creative - Video and Motion team':['video','🎞️'],'Creative - Sound team':['sound','🎧'],'Creative - Music team':['sound','🎵'],'Creative - Colour team':['colour','🎨']};
 const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function buildReg(){
@@ -307,7 +307,7 @@ async function load(fresh){
     res.forEach((x,i)=>{if(x.status==='fulfilled')D[keys[i]]=x.value});
     if(D.so&&D.so.b&&D.so.b[0]&&D.so.b[0][0]){try{D.soj=JSON.parse(D.so.b[0][0]);D.soAt=T(D.so.a[D.so.a.length-1][0])}catch(e){}}
     if(D.bd){let rows=D.bd.rows,s0=D.bd.n-rows.length+1;if(s0<2){rows=rows.slice(2-s0);s0=2}D.bs=s0;D.board=rows}
-    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}catch(e){}try{const I=(D.ih||[]).slice(1).filter(r=>T(r[1]));const dd=Date.now()-864e5;const nw=I.filter(r=>new Date(T(r[0]).replace(' ','T')).getTime()>dd).length;const e2=document.getElementById('ihsub');if(e2&&I.length){const L=I[I.length-1];e2.textContent=nw+' new in 24h · latest: '+T(L[1])+' – '+T(L[3]).slice(0,70);}}catch(e){}
+    try{const S=(D.snp||[]).slice(1).filter(r=>T(r[1]));const se=S.filter(r=>/SENT/i.test(T(r[10]))).length;const el=document.getElementById('snipsub');if(el)el.textContent='Bulk mail OFF (locked in code) · '+S.length+' creators · '+se+' sent · rule SK62';}try{const I=(D.ih||[]).slice(1).filter(r=>T(r[1]));const dd=Date.now()-864e5;const nw=I.filter(r=>new Date(T(r[0]).replace(' ','T')).getTime()>dd).length;const e2=document.getElementById('ihsub');if(e2&&I.length){const L=I[I.length-1];e2.textContent=nw+' new in 24h · latest: '+T(L[1])+' – '+T(L[3]).slice(0,70);}}catch(e){}catch(e){}
     meta.state='live';meta.at=new Date();meta.err=null;
   }catch(e){meta.state='error';meta.err=e}
   busy=false;derive();paintAll();notifyNew();first=false;
@@ -319,7 +319,7 @@ function derive(){
   LOG=(D.cl||[]).map(r=>({t:T(r[0]),m:T(r[1])})).filter(r=>r.m&&valid(r.t));
   buildReg();
   BYAG={};AG.forEach(a=>BYAG[a.id]=[]);
-  LOG.forEach(r=>{const a=AG.find(x=>x.rx.test(r.m));r.ag=a?a.id:null;if(a)BYAG[a.id].push(r)});
+  LOG.forEach(r=>{const as=AG.filter(x=>x.rx.test(r.m));r.ag=as.length?as[0].id:null;as.forEach(x=>BYAG[x.id].push(r))});
   const today=day(Date.now());
   AG.forEach(a=>{
     const L=BYAG[a.id];let last=L[L.length-1];
