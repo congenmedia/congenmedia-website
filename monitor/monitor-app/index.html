@@ -219,7 +219,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 
 /* ---------------- monitor key (from the #k= link, kept on this device) ---------------- */
 (function(){const m=/[#&]k=([\w-]+)/.exec(location.hash||'');if(m){store.set('cgm-key',m[1]);history.replaceState(null,'',location.pathname)}})();
-function KEYV(){let k=store.get('cgm-key');if(!k){k=T(prompt('Enter your Agent Monitor key')||'');if(k)store.set('cgm-key',k)}return k||''}
+function KEYV(){const k=store.get('cgm-key');if(k)return k;cgKeyBox();throw{code:'need_key'}}
+function cgKeyBox(){if(document.getElementById('cgKeyBox'))return;const d=document.createElement('div');d.id='cgKeyBox';d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(8,6,20,.92);display:flex;align-items:center;justify-content:center;font-family:inherit';d.innerHTML='<div style="background:#15122b;border:1px solid #5b3fd6;border-radius:18px;padding:26px;width:min(92vw,380px);color:#fff;text-align:center"><div style="font-size:18px;font-weight:700;margin-bottom:6px">Agent Monitor key</div><div style="font-size:13px;opacity:.7;margin-bottom:14px">Enter it once on this device.</div><input id="cgKeyIn" type="password" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #5b3fd6;background:#0b0918;color:#fff;font-size:16px"><button id="cgKeyOk" style="margin-top:14px;width:100%;padding:12px;border:0;border-radius:12px;background:#6a4bff;color:#fff;font-weight:700;font-size:15px">Open Monitor</button></div>';document.body.appendChild(d);const go=()=>{const v=(document.getElementById('cgKeyIn').value||'').trim();if(v){store.set('cgm-key',v);location.reload()}};document.getElementById('cgKeyOk').onclick=go;document.getElementById('cgKeyIn').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>document.getElementById('cgKeyIn').focus(),50)}
 
 /* ---------------- agents ---------------- */
 const TEAMS=[['all','All'],['yt','YouTube Team'],['ig','Instagram Team'],['free','Freelance Team'],['board','Board'],['mgmt','Command'],['god','God Squad'],['outreach','Outreach'],['inbox','Inbox'],['creative','Creative Chiefs'],['thumb','Thumbnail team'],['video','Video & Motion'],['sound','Sound & Music'],['colour','Colour team'],['growth','Research & SEO'],['social','Social'],['security','Security']];
@@ -275,7 +276,7 @@ const known=new Set();let unseen=new Set();
 async function rd(range,fresh){
   const r=await fetch(API+'?key='+encodeURIComponent(KEYV())+'&range='+encodeURIComponent(range)+(fresh?'&t='+Date.now():''),{credentials:'omit',cache:'no-store'});
   let j=null;try{j=await r.json()}catch(e){throw{code:'net'}}
-  if(j.error==='key'){store.del('cgm-key');throw{code:'bad_key'}}
+  if(j.error==='key'){store.del('cgm-key');try{cgKeyBox()}catch(e){}throw{code:'bad_key'}}
   if(j.error)throw{code:'sheet'};
   const v=j.values&&j.values[range];return Array.isArray(v)?v:[];
 }
@@ -287,7 +288,7 @@ async function put(tool,input){
   if(!j.ok)throw{code:j.error==='key'?'bad_key':'sheet'};
 }
 function mcpErr(e){const c=e&&e.code;
-  if(c==='bad_key')return 'The Monitor key is missing or wrong. Open your Monitor link (with the key) once on this device.';
+  if(c==='need_key')return 'Enter your Monitor key in the box to connect.';if(c==='bad_key')return 'The Monitor key is missing or wrong. Open your Monitor link (with the key) once on this device.';
   if(c==='net')return 'No internet or the data link did not answer. Tap refresh.';
   return 'Could not reach the sheet ('+(c||'unknown')+'). Tap refresh.'}
 
