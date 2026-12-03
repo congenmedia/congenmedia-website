@@ -22,8 +22,8 @@
 .kpi.hot{border-color:#FF5F5799;background:rgba(255,95,87,.12)}
 .bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink))}
 #side{position:fixed;right:12px;top:84px;bottom:12px;width:420px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;z-index:5;overflow:hidden}
-.tabs{display:flex;gap:3px;padding:7px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tabs button{flex:1;min-width:58px;background:transparent;border:0;color:var(--dim);font:600 12px Inter;padding:7px 5px;border-radius:9px;cursor:pointer;position:relative}
+.tabs{display:flex;gap:2px;padding:7px;border-bottom:1px solid var(--line);flex-wrap:nowrap;align-items:center}
+.tabs button{flex:1 1 auto;min-width:0;white-space:nowrap;background:transparent;border:0;color:var(--dim);font:600 12px Inter;padding:7px 5px;border-radius:9px;cursor:pointer;position:relative}
 .tabs button.on{background:rgba(124,58,237,.3);color:#fff}
 .tabs button .n{position:absolute;top:1px;right:3px;background:var(--red);color:#fff;font-size:9.5px;border-radius:9px;padding:0 5px}
 #pane{flex:1;overflow:auto;padding:10px 11px 14px}
@@ -54,12 +54,41 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 #keybox{position:fixed;inset:0;z-index:50;background:rgba(6,6,12,.92);display:none;align-items:center;justify-content:center}
 #keybox .glass{padding:20px;width:min(420px,92vw)}
 @media (max-width:820px){#side{top:auto;height:52vh}.kpi{min-width:62px}#load{display:none}}
+
+#load{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 40%,#1a1530,#08080d 70%);transition:opacity .6s;font-family:Inter,Arial,sans-serif}
+#load img{width:64px;height:64px;border-radius:16px;box-shadow:0 10px 40px rgba(124,58,237,.45)}#load b{font-size:18px}#load span{color:var(--dim);font-size:12.5px}
+.tabs .ico{flex:none;min-width:30px;font-size:14px}
+#side.wide{width:min(760px,62vw)}#side.hidden{display:none}
+#popen{position:fixed;right:16px;bottom:16px;z-index:6;color:#fff;font:700 13px Inter,Arial,sans-serif;padding:11px 16px;cursor:pointer;border-radius:14px}
+#popen .n,.tabs .n{background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:0 5px;margin-left:4px}
+.aichips{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.aichip{flex:1;min-width:96px;display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#fff;font:700 12px Inter,Arial,sans-serif;cursor:pointer;text-align:left}
+.aichip small{display:block;font:500 10px Inter,Arial,sans-serif;color:var(--dim);margin-left:auto}.aichip.sel{border-color:#7C3AED;background:rgba(124,58,237,.22)}
+#quick{display:flex;gap:6px;overflow-x:auto;padding:8px 9px 0;border-top:1px solid var(--line);scrollbar-width:none}
+#quick button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#dfe2ee;border-radius:99px;padding:6px 11px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#quick button:hover{background:rgba(124,58,237,.3)}
+#chatbox{border-top:0}
+.msg .md{white-space:normal}.msg .md p{margin:0 0 7px}.msg .md ul,.msg .md ol{margin:4px 0 7px;padding-left:18px}.msg .md h3,.msg .md h4{margin:6px 0 5px;font-size:13.5px}
+.msg .md code{background:rgba(0,0,0,.35);padding:1px 5px;border-radius:5px;font:500 12px 'JetBrains Mono',monospace}.msg .md pre{background:rgba(0,0,0,.4);padding:9px;border-radius:9px;overflow:auto;white-space:pre}
+.msg .md a{color:#9DB8FF}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#c9cdd8;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:30;background:#1d1f2a;border:1px solid var(--line);color:#fff;padding:9px 14px;border-radius:11px;font:600 12.5px Inter,Arial,sans-serif;transition:.3s;pointer-events:none}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#grab{display:none}
+@media (max-width:820px){
+ #top{padding:7px 9px;gap:8px}.brand small{display:none}.kpis{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.kpi{min-width:92px;flex:none}
+ #side{left:8px;right:8px;width:auto;top:auto;bottom:8px;height:56vh;transition:height .3s}#side.tall{height:86vh}#side.wide{width:auto}
+ #grab{display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin:7px auto 0;cursor:pointer}
+ .tabs button{font-size:11px;padding:7px 3px}.tabs #pexp{display:none}
+ #demobar{top:auto!important;bottom:calc(56vh + 18px);font-size:11px!important;white-space:nowrap}
+}
 </style>
 </head>
 <body>
 <canvas id="c3"></canvas>
 <div id="top" class="glass">
-  <div class="brand"><img src="../monitor-app/icon-192.png" alt=""><div>Con-Gen HQ<small id="clock">connecting…</small></div><a class="btn" href="../monitor-app/" style="padding:4px 8px;font-size:11px">Classic view</a></div>
+  <div class="brand"><img src="../monitor-app/icon-192.png" alt=""><div>Con-Gen HQ<small id="clock">connecting…</small></div><button class="btn" id="install" style="padding:4px 9px;font-size:11px;display:none">Install app</button><a class="btn" href="../monitor-app/" style="padding:4px 8px;font-size:11px">Classic view</a></div>
   <div class="kpis">
     <div class="kpi" id="kw"><b id="k-wait">–</b><span>Replies waiting</span></div>
     <div class="kpi"><b id="k-rep">–</b><span>Replied today</span></div>
@@ -69,13 +98,15 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
   </div>
 </div>
 <div id="side" class="glass">
-  <div class="tabs" id="tabs">
-    <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button>
+  <div id="grab" title="Resize"></div><div class="tabs" id="tabs">
+    <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button><button class="ico" id="pexp" title="Wider panel">⤢</button><button class="ico" id="pcol" title="Hide panel">✕</button>
   </div>
   <div id="pane"></div>
-  <div id="chatbox"><select id="cmodel" style="width:118px;flex:none"><option value="">Free AI (Gemini)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option><option value="claude-fable-5-2">Claude Fable 5.2</option><option value="chatgpt">ChatGPT (OpenAI)</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
+  <div id="quick"></div><div id="chatbox"><select id="cmodel" style="width:128px;flex:none"><option value="">Gemini · free</option><option value="claude-sonnet-5-5">Claude Sonnet</option><option value="claude-opus-5-5">Claude Opus</option><option value="claude-haiku-5-5">Claude Haiku</option><option value="claude-fable-5-2">Claude Fable</option><option value="chatgpt">ChatGPT · API key</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
 </div>
-<div id="load" class="glass dim">Loading the office…</div>
+<div id="load"><img src="../monitor-app/icon-192.png" alt=""><b>Con-Gen HQ</b><span id="loadt">Loading the office…</span><div class="bar" style="width:220px"><i id="loadb" style="width:4%"></i></div></div>
+<button id="popen" class="glass" style="display:none">HQ panel <span class="n" id="n-float" style="display:none"></span></button>
+<div id="toast"></div>
 <div id="demobar" style="display:none;position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:20;background:#E5484D;color:#fff;font:700 13px Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.5)">DEMO VIEW · sample data, not real messages · <a href="./" style="color:#fff;text-decoration:underline">Open the live Monitor</a></div>
 <div id="tip" class="glass"></div>
 <div id="keybox"><div class="glass"><h3 style="margin:0 0 6px">Agent Monitor password</h3><p class="dim" style="font-size:13px;margin:0 0 12px" id="keymsg">Enter your Monitor password once on this device.</p><input id="keyin" type="password" autocomplete="current-password" placeholder="Password" spellcheck="false"><div class="row"><button class="btn pri" id="keyok">Save</button><a class="btn" href="?demo=1">Demo view</a></div></div></div>
@@ -142,7 +173,7 @@ async function refresh(){
     const day=Date.now()-864e5,today=ROWS.filter(x=>x.t>day);
     const waiting=INB.filter(x=>/WAITING/i.test(x.r[9]||'')&&Date.now()-x.t<5*864e5);
     setK('k-wait',waiting.length);document.getElementById('kw').classList.toggle('hot',waiting.length>0);
-    const n=document.getElementById('n-inbox');n.style.display=waiting.length?'':'none';n.textContent=waiting.length;
+    const n=document.getElementById('n-inbox');n.style.display=waiting.length?'':'none';n.textContent=waiting.length;const nf=document.getElementById('n-float');nf.style.display=waiting.length?'':'none';nf.textContent=waiting.length;
     setK('k-rep',today.filter(x=>/REPLIED/i.test(x.txt)).length);
     setK('k-app',today.filter(x=>/APPLIED/i.test(x.txt)).length);
     setK('k-dm',today.filter(x=>/DM SENT|audit/i.test(x.txt)).length);
@@ -164,7 +195,7 @@ function ago(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'now':m<60?m+'
 
 /* ================= panel ================= */
 let TAB='chat',FOCUS=null,CHAT=JSON.parse(store.get('cg-chat')||'[]');
-document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;FOCUS=null;[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x===b));paint()};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.t)return;TAB=b.dataset.t;FOCUS=null;[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x===b));paint()};
 function rowCard(x){const t=x.team;return `<div class="item"><div class="h">${t?`<span class="dot" style="background:${t.css}"></span>${esc(t.name)}`:esc(x.r[1]||'')}<span class="t">${ago(x.t)}</span></div>${links(x.r.slice(1).filter(Boolean).join(' · ')).slice(0,900)}</div>`}
 const KIND={'CLIENT':['Client replied','#FF5F57'],'NEW-EMAIL':['New inquiry','#FFC63D'],'PLATFORM-MSG':['Platform message','#D6409F'],'PLATFORM-JOB':['New job','#3E63DD']};
 function addrOf(f){const m=String(f).match(/<([^>]+)>/);return m?m[1]:String(f).trim()}
@@ -177,16 +208,16 @@ function inboxCard(x){const r=x.r,k=KIND[r[1]]||[r[1],'#888'],email=/CLIENT|NEW-
   ${!email&&r[1]!=='PLATFORM-JOB'?`<button class="btn" data-copy="${x.row}">Copy reply</button>`:''}
   ${!done?`<button class="btn" data-done="${x.row}">Mark done</button>`:''}</div></div>`}
 function paint(){
-  const P=document.getElementById('pane');let h='';document.getElementById('chatbox').style.display=TAB==='chat'?'flex':'none';
+  const P=document.getElementById('pane');let h='';document.getElementById('chatbox').style.display=TAB==='chat'?'flex':'none';document.getElementById('quick').style.display=TAB==='chat'?'flex':'none';
   if(TAB==='chat'){
     const CM=document.getElementById('cmodel').value;
     if(!DEMO&&AI.ok&&/^claude/.test(CM)&&!AI.claude)h+=`<div class="item"><div class="h">Connect Claude (your $100 API credit)</div><div class="dim">One time: open <a href="https://platform.claude.com" target="_blank" rel="noopener">platform.claude.com</a> (the account with the gift credit) → API keys → Create key, copy it and paste it here. It is stored only inside your Google script.</div><input id="clkey" type="password" placeholder="Paste Claude API key" style="margin-top:7px"><div class="row"><button class="btn pri" id="clsave">Save key</button></div></div>`;
     if(!DEMO&&AI.ok&&CM==='chatgpt'&&!AI.openai)h+=`<div class="item"><div class="h">Connect ChatGPT</div><div class="dim">Your ChatGPT Pro chat plan doesn't include API use (OpenAI bills it separately). One time: open <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> signed in with asimdubai2023, check Billing for any free API credits from your plan, create a key and paste it here.</div><input id="oakey" type="password" placeholder="Paste OpenAI API key (sk-…)" style="margin-top:7px"><div class="row"><button class="btn pri" id="oasave">Save key</button></div></div>`;
-    if(AI.openai)h+=`<div class="item dim" style="font-size:12px">ChatGPT connected${AI.openaiModel?' · model '+esc(AI.openaiModel):''}.</div>`;
-    if(AI.claude)h+=`<div class="item dim" style="font-size:12px">Claude connected · credit used ≈ $${(AI.claudeSpent||0).toFixed(2)} of $100 (estimate). Pick a Claude model below for big jobs: scripts, captions, proposals, pages (HTML gets a Preview button).</div>`;
+    h+=`<div class="aichips">`+[['','Gemini',AI.ai,'free'],['claude-sonnet-5-5','Claude',AI.claude,AI.claude?'$'+(AI.claudeSpent||0).toFixed(2)+' of $100':'add key'],['chatgpt','ChatGPT',AI.openai,AI.openai?'API on':'use app button']].map(c=>`<button class="aichip${c[2]?' on':''}${(CM===c[0]||(c[0]==='claude-sonnet-5-5'&&/^claude/.test(CM)))?' sel':''}" data-pick="${c[0]}"><span class="dot" style="background:${c[2]?'#30A46C':'#6b6f80'}"></span>${c[1]}<small>${c[3]}</small></button>`).join('')+`</div>`;
+
     if(!DEMO&&AI.ok&&!AI.ai&&!AI.claude)h+=`<div class="item"><div class="h">Turn on the free AI</div><div class="dim">One time: open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> with congenmedia@gmail.com, click “Create API key”, copy it, paste it here. It stays inside your Google script, never in the browser.</div><input id="aikey" type="password" placeholder="Paste free Gemini API key" style="margin-top:7px"><div class="row"><button class="btn pri" id="aisave">Save key</button></div></div>`;
-    h+=`<div class="item dim" style="font-size:12px">Ask anything about the agents, or give orders. Orders go straight to the teams (sheet “AK Orders”). Emails are drafted here and go out only when you press Send. Alerts for client replies go to ${esc(AI.alertTo||'your email')} within 5 min.</div>`;
-    const base=Math.max(0,CHAT.length-40);h+=CHAT.slice(-40).map((m,ii)=>{const i=base+ii;return `<div class="msg ${m.role==='me'?'me':'ai'}">${esc(m.text)}${m.role==='me'?`<div class="row" style="margin-top:6px"><button class="btn" style="padding:4px 8px;font-size:11px" data-gpt="${i}">Ask in ChatGPT app</button><button class="btn" style="padding:4px 8px;font-size:11px" data-gem="${i}">Ask in Gemini app</button></div>`:''}${m.role!=='me'&&String(m.text).length>40?`<div class="row">${/```html/i.test(m.text)?`<button class="btn" data-prev="${i}">Open preview</button>`:''}<button class="btn" data-ccopy="${i}">Copy</button>${m.model?`<span class="dim" style="font-size:10.5px;align-self:center">${esc(m.model)}</span>`:''}</div>`:''}${(m.emails||[]).map((e,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Email draft</div><input data-et="${i}-${j}" value="${esc(e.to||'')}" placeholder="To"><input data-es="${i}-${j}" value="${esc(e.subject||'')}" placeholder="Subject" style="margin-top:5px"><textarea data-eb="${i}-${j}" style="margin-top:5px">${esc(e.body||'')}</textarea><div class="row">${e.sent?'<span class="chip" style="background:#30A46C33;color:#30A46C">Sent</span>':`<button class="btn pri" data-esend="${i}-${j}">Send</button>`}</div></div>`).join('')}</div>`}).join('');
+    if(!CHAT.length)h+=`<div class="item" style="font-size:12.5px"><div class="h">Con-Gen HQ assistant</div><div class="dim">Ask about the agents or give orders. Orders go straight to the teams. Emails are drafted here and go out only when you press Send. Client-reply alerts go to ${esc(AI.alertTo||'your email')} within 5 min.</div></div>`;
+    const base=Math.max(0,CHAT.length-40);h+=CHAT.slice(-40).map((m,ii)=>{const i=base+ii;return `<div class="msg ${m.role==='me'?'me':'ai'}">${m.role==='me'?esc(m.text):m.text==='…'?'<span class="dots"><i></i><i></i><i></i></span>':'<div class="md">'+md(m.text)+'</div>'}${m.role==='me'?`<div class="row" style="margin-top:6px"><button class="btn" style="padding:4px 8px;font-size:11px" data-gpt="${i}">Ask in ChatGPT app</button><button class="btn" style="padding:4px 8px;font-size:11px" data-gem="${i}">Ask in Gemini app</button></div>`:''}${m.role!=='me'&&String(m.text).length>40?`<div class="row">${/```html/i.test(m.text)?`<button class="btn" data-prev="${i}">Open preview</button>`:''}<button class="btn" data-ccopy="${i}">Copy</button>${m.model?`<span class="dim" style="font-size:10.5px;align-self:center">${esc(m.model)}</span>`:''}</div>`:''}${(m.emails||[]).map((e,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Email draft</div><input data-et="${i}-${j}" value="${esc(e.to||'')}" placeholder="To"><input data-es="${i}-${j}" value="${esc(e.subject||'')}" placeholder="Subject" style="margin-top:5px"><textarea data-eb="${i}-${j}" style="margin-top:5px">${esc(e.body||'')}</textarea><div class="row">${e.sent?'<span class="chip" style="background:#30A46C33;color:#30A46C">Sent</span>':`<button class="btn pri" data-esend="${i}-${j}">Send</button>`}</div></div>`).join('')}</div>`}).join('');
   }
   if(TAB==='inbox'){h+=`<div class="row" style="margin:0 0 8px"><button class="btn" id="watchnow">Check Gmail now</button>${'Notification'in window&&Notification.permission!=='granted'?'<button class="btn" id="notif">Turn on pop-up alerts</button>':''}<span class="dim" style="font-size:11px;align-self:center">${esc(AI.lastWatch||'')}</span></div>`;
     h+=INB.slice(0,60).map(inboxCard).join('')||'<p class="dim">Nothing caught yet. The cloud watch checks Gmail every 5 minutes.</p>'}
@@ -209,6 +240,7 @@ document.getElementById('pane').addEventListener('click',async e=>{
   if(b.dataset.focus){window.__focus(b.dataset.focus)}
   if(b.dataset.order){TAB='chat';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='chat'));paint();const c=document.getElementById('cin');c.value=b.dataset.order+': ';c.focus()}
   if(b.id==='aisave'){const v=document.getElementById('aikey').value.trim();if(!v)return;b.disabled=true;b.textContent='Testing…';const r=await api({op:'setai',ai:v}).catch(()=>({error:'net'}));b.textContent=r.ok&&!/ERROR/.test(r.test)?'Saved ✓ AI is on':'Problem: '+(r.test||r.error);await aiStatus();setTimeout(paint,1500)}
+  if(b.dataset.pick!==undefined){const sel=document.getElementById('cmodel');sel.value=b.dataset.pick;store.set('cg-model',sel.value);paint()}
   if(b.id==='oasave'){const v=document.getElementById('oakey').value.trim();if(!v)return;b.disabled=true;b.textContent='Testing…';const r=await api({op:'setopenai',ai:v}).catch(()=>({error:'net'}));b.textContent=r.ok&&!/ERROR/.test(r.test)?'Saved ✓ ChatGPT is on'+(r.model?' ('+r.model+')':''):'Problem: '+(r.test||r.error);await aiStatus();setTimeout(paint,2500)}
   if(b.dataset.gpt!==undefined){window.open('https://chatgpt.com/?q='+encodeURIComponent(CHAT[+b.dataset.gpt].text),'_blank','noopener')}
   if(b.dataset.gem!==undefined){try{await navigator.clipboard.writeText(CHAT[+b.dataset.gem].text)}catch(x){}window.open('https://gemini.google.com/app','_blank','noopener');b.textContent='Copied · paste in Gemini'}
@@ -225,14 +257,14 @@ document.getElementById('pane').addEventListener('click',async e=>{
   if(b.dataset.esend){const k=b.dataset.esend,[i,j]=k.split('-').map(Number),m=CHAT[i],em=m.emails[j];
     em.to=document.querySelector(`[data-et="${k}"]`).value.trim();em.subject=document.querySelector(`[data-es="${k}"]`).value;em.body=document.querySelector(`[data-eb="${k}"]`).value;
     b.disabled=true;b.textContent='Sending…';const r=await api({op:'sendmail',confirm:true,to:em.to,subject:em.subject,body:em.body,threadId:em.threadId||''}).catch(()=>({error:'net'}));
-    if(r.ok){em.sent=true;store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));paint()}else b.textContent='Failed: '+r.error}
+    if(r.ok){em.sent=true;toast('Email sent ✓');store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));paint()}else b.textContent='Failed: '+r.error}
 });
 async function sendChat(){const c=document.getElementById('cin'),text=c.value.trim();if(!text)return;c.value='';CHAT.push({role:'me',text});paint();
   const hist=CHAT.slice(-9,-1).map(m=>({role:m.role==='me'?'me':'ai',text:m.text}));CHAT.push({role:'ai',text:'…'});paint();
   const model=document.getElementById('cmodel').value;let r;try{r=await api({op:'chat',text,history:hist,model})}catch(e){r={error:'network'}}
   CHAT.pop();if(r.error)CHAT.push({role:'ai',text:r.error==='no_ai_key'?'AI is not switched on yet: paste the free Gemini key in the box above (one time).':r.error==='no_claude_key'?'Claude is not connected yet: paste your Claude API key in the box above (one time).':r.error==='no_openai_key'?'ChatGPT is not connected yet: paste your OpenAI API key in the box above (one time).':r.error.startsWith('ai_busy')?'Free AI is busy for a minute. Your message is safe; try again shortly.':'Problem: '+r.error});
   else CHAT.push({role:'ai',model:model||'Gemini',text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:r.actions||[]});
-  store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));if(!r.error&&!AI.ai)await aiStatus();paint();if((r.done||[]).length)refresh()}
+  store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));if(!r.error&&!AI.ai)await aiStatus();paint();if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
 document.getElementById('csend').onclick=sendChat;{const sel=document.getElementById('cmodel');sel.value=store.get('cg-model')||'';sel.onchange=()=>{store.set('cg-model',sel.value);paint()}}document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
 
@@ -308,7 +340,8 @@ function signTex(text,color){const t=canvasTex(1024,160),x=t._c.getContext('2d')
 
 // ---------- assets ----------
 const ASSETS={};let loaded=0;const NEED_ASSETS=LOW?2:3;
-function done(){loaded++;document.getElementById('load').textContent=loaded>=NEED_ASSETS?'':'Loading the office… '+Math.round(loaded/NEED_ASSETS*100)+'%';if(loaded>=NEED_ASSETS)document.getElementById('load').style.display='none'}
+function done(){loaded++;const pc=Math.min(100,Math.round(loaded/NEED_ASSETS*100));document.getElementById('loadb').style.width=pc+'%';document.getElementById('loadt').textContent='Loading the office… '+pc+'%';if(loaded>=NEED_ASSETS)hideLoad()}
+function hideLoad(){const l=document.getElementById('load');l.style.opacity='0';setTimeout(()=>l.style.display='none',600)}setTimeout(hideLoad,25000);
 const mgr=new THREE.LoadingManager();mgr.setURLModifier(u=>u.replace(/Models\/gltf\/1k\/([^/]+)\/textures\//,'Models/jpg/1k/$1/'));
 const GL=new GLTFLoader(mgr);
 function loadPH(name){return GL.loadAsync(PH+'Models/gltf/1k/'+name+'/'+name+'_1k.gltf').then(g=>{done();return sh(g.scene)}).catch(e=>{console.warn(name,e);done();return null})}
@@ -415,7 +448,7 @@ L2.domElement.addEventListener('pointermove',e=>{mv.set(e.clientX/innerWidth*2-1
 let down=null;L2.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];ctl.autoRotate=false});
 L2.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||!hov)return;if(hov.userData.url)window.open(hov.userData.url,'_blank','noopener');else window.__focus(hov.userData.team.id)});
 let fly=null;function flyTo(t){fly={from:ctl.target.clone(),to:new THREE.Vector3(t.pos[0],1,t.pos[1]),cf:cam.position.clone(),ct:new THREE.Vector3(t.pos[0]*1.15,9,t.pos[1]*1.15+(t.pos[1]<0?9:7)),k:0}}
-function view(){const side=document.getElementById('side'),wide=innerWidth>820,off=wide?side.offsetWidth+24:0;cam.clearViewOffset();cam.aspect=(innerWidth+off)/innerHeight;if(off)cam.setViewOffset(innerWidth+off,innerHeight,off,0,innerWidth,innerHeight);cam.updateProjectionMatrix()}
+function view(){const side=document.getElementById('side'),wide=innerWidth>820&&!side.classList.contains('hidden'),off=wide?side.offsetWidth+24:0;cam.clearViewOffset();cam.aspect=(innerWidth+off)/innerHeight;if(off)cam.setViewOffset(innerWidth+off,innerHeight,off,0,innerWidth,innerHeight);cam.updateProjectionMatrix()}
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);L2.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);view()});view();
 const clk=new THREE.Timer();
 function loop(ts){requestAnimationFrame(loop);clk.update(ts);const t=clk.getElapsed();
@@ -446,7 +479,24 @@ function demo(range){const now=Date.now(),f=m=>new Date(now-m*6e4+5*3600e3).toIS
    [f(40),'PLATFORM-JOB','Twine','Twine <no-reply@twinehq.com>','15 new job opportunities','','https://www.twine.net/jobs','','','NEW JOB','m3']];return[]}
 function demoApi(b){if(b.op==='aistatus')return{ok:1,ai:true,claude:true,claudeSpent:1.37,alertTo:'asimdubai2023@gmail.com',lastWatch:'2026-12-03 21:30 · 33 checked · 1 new'};if(b.op==='chat')return{ok:1,reply:'Demo: order noted for '+(b.text.split(':')[0]||'ALL')+'.',actions:[],done:['Order saved for ALL']};return{ok:1}}
 
-if(DEMO)document.getElementById('demobar').style.display='block';(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ROOMS.forEach(r=>{r.sign.material.map=signTex(r.t.name.replace('Team ','').toUpperCase(),r.t.css);r.sign.material.needsUpdate=true});updateScene()});aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
+if(DEMO)document.getElementById('demobar').style.display='block';(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ROOMS.forEach(r=>{r.sign.material.map=signTex(r.t.name.replace('Team ','').toUpperCase(),r.t.css);r.sign.material.needsUpdate=true});updateScene()});
+function md(t){let s=esc(t);const blocks=[];s=s.replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>{blocks.push('<pre><code>'+c+'</code></pre>');return '\u0000'+(blocks.length-1)+'\u0000'});
+ s=s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\s)(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+ const out=[];let list=null;for(const line of s.split('\n')){const h=line.match(/^#{1,4}\s+(.*)/),li=line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+  if(li){if(!list){list=[];out.push(list)}list.push(li[1]);continue}list=null;if(h)out.push('<h4>'+h[1]+'</h4>');else if(line.trim())out.push('<p>'+line+'</p>')}
+ return out.map(x=>Array.isArray(x)?'<ul>'+x.map(i=>'<li>'+i+'</li>').join('')+'</ul>':x).join('').replace(/\u0000(\d+)\u0000/g,(m,i)=>blocks[+i])}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+const QUICK=[['Aaj ka status','Aaj ka poora status batao: kaunsi team ne kya kiya, kaun se clients ne reply kiya, aur kya mere liye pending hai.'],['Client replies?','Kya kisi client ya lead ne reply kiya hai jiska jawab abhi tak nahi gaya? List do.'],['Draft latest reply','Sab se latest client message ka professional reply draft karo.'],['Today\'s priorities','Aaj teams ko $5,000 goal ke liye kya top 3 priorities deni chahiye? Orders bhi save karo.'],['Apply to new jobs','Freelance aur YT Jobs teams ko order do ke abhi naye fitting jobs pe apply karen.']];
+document.getElementById('quick').innerHTML=QUICK.map((q,i)=>`<button data-q="${i}">${esc(q[0])}</button>`).join('');
+document.getElementById('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.getElementById('cin').value=QUICK[+b.dataset.q][1];sendChat()};
+document.getElementById('pcol').onclick=()=>{document.getElementById('side').classList.add('hidden');document.getElementById('popen').style.display='block';view()};
+document.getElementById('popen').onclick=()=>{document.getElementById('side').classList.remove('hidden');document.getElementById('popen').style.display='none';view()};
+document.getElementById('pexp').onclick=()=>{document.getElementById('side').classList.toggle('wide');view()};
+document.getElementById('grab').onclick=()=>document.getElementById('side').classList.toggle('tall');
+let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('install').style.display='inline-flex'});
+document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('install').style.display='none'}else toast('On iPhone: Share > Add to Home Screen. On Android/PC: browser menu > Install app.')};
+if(!matchMedia('(display-mode: standalone)').matches)document.getElementById('install').style.display='inline-flex';
+aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
