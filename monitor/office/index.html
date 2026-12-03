@@ -76,6 +76,7 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
   <div id="chatbox"><select id="cmodel" style="width:118px;flex:none"><option value="">Free AI (Gemini)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option><option value="claude-fable-5-2">Claude Fable 5.2</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
 </div>
 <div id="load" class="glass dim">Loading the office…</div>
+<div id="demobar" style="display:none;position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:20;background:#E5484D;color:#fff;font:700 13px Inter,Arial,sans-serif;padding:8px 14px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.5)">DEMO VIEW · sample data, not real messages · <a href="./" style="color:#fff;text-decoration:underline">Open the live Monitor</a></div>
 <div id="tip" class="glass"></div>
 <div id="keybox"><div class="glass"><h3 style="margin:0 0 6px">Monitor key</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Enter the Con-Gen Monitor key once on this device.</p><input id="keyin" type="text" autocomplete="off" placeholder="cgm-…" spellcheck="false"><div class="row"><button class="btn pri" id="keyok">Save</button><a class="btn" href="?demo=1">Demo view</a></div></div></div>
 
@@ -440,7 +441,7 @@ function demo(range){const now=Date.now(),f=m=>new Date(now-m*6e4+5*3600e3).toIS
    [f(40),'PLATFORM-JOB','Twine','Twine <no-reply@twinehq.com>','15 new job opportunities','','https://www.twine.net/jobs','','','NEW JOB','m3']];return[]}
 function demoApi(b){if(b.op==='aistatus')return{ok:1,ai:true,claude:true,claudeSpent:1.37,alertTo:'asimdubai2023@gmail.com',lastWatch:'2026-12-03 21:30 · 33 checked · 1 new'};if(b.op==='chat')return{ok:1,reply:'Demo: order noted for '+(b.text.split(':')[0]||'ALL')+'.',actions:[],done:['Order saved for ALL']};return{ok:1}}
 
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ROOMS.forEach(r=>{r.sign.material.map=signTex(r.t.name.replace('Team ','').toUpperCase(),r.t.css);r.sign.material.needsUpdate=true});updateScene()});aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
+if(DEMO)document.getElementById('demobar').style.display='block';(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ROOMS.forEach(r=>{r.sign.material.map=signTex(r.t.name.replace('Team ','').toUpperCase(),r.t.css);r.sign.material.needsUpdate=true});updateScene()});aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
