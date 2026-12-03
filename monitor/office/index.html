@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Con-Gen HQ · Agent Monitor</title>
+<link rel="manifest" href="../monitor-app/manifest.json">
+<link rel="icon" href="../monitor-app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--panel:rgba(14,14,22,.78);--line:rgba(255,255,255,.10);--txt:#EEF0F6;--dim:#9AA0B4;--violet:#7C3AED;--blue:#2F6BFF;--pink:#EC4899;--green:#22C58B;--yellow:#FFC63D;--red:#FF5F57}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a0a0f;color:var(--txt);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#c3{position:fixed;inset:0;display:block}
+.glass{background:var(--panel);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5);border-radius:16px}
+#top{position:fixed;left:12px;right:12px;top:10px;display:flex;align-items:center;gap:12px;padding:9px 12px;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brand img{width:30px;height:30px;border-radius:8px}.brand small{display:block;font-weight:500;color:var(--dim);font-size:11px}
+.kpis{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.kpi{padding:6px 10px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--line);min-width:80px}
+.kpi b{display:block;font-size:17px;line-height:1.1}.kpi span{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.kpi.hot{border-color:#FF5F5799;background:rgba(255,95,87,.12)}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink))}
+#side{position:fixed;right:12px;top:84px;bottom:12px;width:420px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;z-index:5;overflow:hidden}
+.tabs{display:flex;gap:3px;padding:7px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{flex:1;min-width:58px;background:transparent;border:0;color:var(--dim);font:600 12px Inter;padding:7px 5px;border-radius:9px;cursor:pointer;position:relative}
+.tabs button.on{background:rgba(124,58,237,.3);color:#fff}
+.tabs button .n{position:absolute;top:1px;right:3px;background:var(--red);color:#fff;font-size:9.5px;border-radius:9px;padding:0 5px}
+#pane{flex:1;overflow:auto;padding:10px 11px 14px}
+.item{padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:8px;font-size:12.5px;line-height:1.45}
+.item .h{display:flex;gap:6px;align-items:center;font-weight:700;margin-bottom:3px;flex-wrap:wrap}
+.item .t{color:var(--dim);font:500 10.5px 'JetBrains Mono',monospace;margin-left:auto;white-space:nowrap}
+.item a{color:#9DB8FF;text-decoration:none;word-break:break-all}
+.chip{font:700 9.5px Inter;padding:2px 7px;border-radius:99px;letter-spacing:.4px;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font:600 12px Inter;cursor:pointer;text-decoration:none}
+.btn:hover{background:rgba(124,58,237,.35)}.btn.pri{background:linear-gradient(135deg,var(--violet),var(--blue));border:0}.btn[disabled]{opacity:.5}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+textarea,select,input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border-radius:9px;padding:8px;font:500 13px Inter}
+textarea{min-height:80px;resize:vertical}
+h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.plat{padding:9px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px}
+.plat b{display:block;margin-bottom:2px}.plat .s{color:var(--dim);font-size:11px;min-height:28px;max-height:44px;overflow:hidden}
+.msg{max-width:92%;padding:9px 11px;border-radius:13px;margin:6px 0;font-size:13px;line-height:1.45;white-space:pre-wrap}
+.msg.me{margin-left:auto;background:linear-gradient(135deg,#6d35e6,#2f5ff0)}.msg.ai{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+#chatbox{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}#chatbox textarea{min-height:42px;height:42px}
+#tip{position:fixed;pointer-events:none;z-index:9;padding:7px 9px;font-size:12px;display:none;max-width:260px}
+.lbl{pointer-events:none;text-align:center}
+.lbl .room{font:700 12.5px Inter;padding:5px 10px;border-radius:11px;background:rgba(10,10,16,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);white-space:nowrap}
+.lbl .room small{display:block;font:500 10.5px Inter;color:var(--dim);margin-top:1px}
+.lbl .ag{font:600 9.5px Inter;padding:2px 6px;border-radius:7px;background:rgba(10,10,16,.66);white-space:nowrap;color:#e6e8f2}
+#load{position:fixed;left:12px;bottom:12px;z-index:5;padding:8px 11px;font-size:12px}
+#keybox{position:fixed;inset:0;z-index:50;background:rgba(6,6,12,.92);display:none;align-items:center;justify-content:center}
+#keybox .glass{padding:20px;width:min(420px,92vw)}
+@media (max-width:820px){#side{top:auto;height:52vh}.kpi{min-width:62px}#load{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c3"></canvas>
+<div id="top" class="glass">
+  <div class="brand"><img src="../monitor-app/icon-192.png" alt=""><div>Con-Gen HQ<small id="clock">connecting…</small></div><a class="btn" href="../monitor-app/" style="padding:4px 8px;font-size:11px">Classic view</a></div>
+  <div class="kpis">
+    <div class="kpi" id="kw"><b id="k-wait">–</b><span>Replies waiting</span></div>
+    <div class="kpi"><b id="k-rep">–</b><span>Replied today</span></div>
+    <div class="kpi"><b id="k-app">–</b><span>Applied today</span></div>
+    <div class="kpi"><b id="k-dm">–</b><span>DMs + audits</span></div>
+    <div class="kpi" style="min-width:170px"><b>$5,000 goal</b><span id="k-days">by 18 Dec</span><div class="bar"><i style="width:2%"></i></div></div>
+  </div>
+</div>
+<div id="side" class="glass">
+  <div class="tabs" id="tabs">
+    <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button>
+  </div>
+  <div id="pane"></div>
+  <div id="chatbox"><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
+</div>
+<div id="load" class="glass dim">Loading the office…</div>
+<div id="tip" class="glass"></div>
+<div id="keybox"><div class="glass"><h3 style="margin:0 0 6px">Monitor key</h3><p class="dim" style="font-size:13px;margin:0 0 12px">Enter the Con-Gen Monitor key once on this device.</p><input id="keyin" type="password" autocomplete="off"><div class="row"><button class="btn pri" id="keyok">Save</button><a class="btn" href="?demo=1">Demo view</a></div></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer,CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+/* ================= data ================= */
+const API='https://script.google.com/macros/s/AKfycbwXdyS3TFF0jfaWBpsdmJLdmeW31Rl3yTGkORZYYzFpLT3fN5YKs3bBH7ki9YbWgkzz/exec';
+const SHEET='https://docs.google.com/spreadsheets/d/1DffoTTpE4XZlxsox3xZKZsD4a2xtvgfHaAs9tib32WU/edit';
+const PH='https://dl.polyhaven.org/file/ph-assets/', XBOT='https://threejs.org/examples/models/gltf/Xbot.glb';
+const QS=new URLSearchParams(location.search),DEMO=QS.has('demo'),LOW=QS.has('lite')||innerWidth<820;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+(()=>{const m=location.hash.match(/k=([^&]+)/);if(m){store.set('cgm-key',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+location.search)}})();
+function keyv(){const k=store.get('cgm-key');if(k)return k;showKey();throw{code:'need_key'}}
+function showKey(){const b=document.getElementById('keybox');b.style.display='flex';document.getElementById('keyok').onclick=()=>{const v=document.getElementById('keyin').value.trim();if(v){store.set('cgm-key',v);b.style.display='none';refresh()}}}
+async function rd(range){
+  if(DEMO)return demo(range);
+  const r=await fetch(API+'?key='+encodeURIComponent(keyv())+'&range='+encodeURIComponent(range)+'&t='+Date.now(),{credentials:'omit',cache:'no-store'});
+  const j=await r.json();if(j.error==='key'){store.del('cgm-key');showKey();throw{code:'bad_key'}}if(j.error)throw{code:'sheet',msg:j.error};
+  const v=j.values&&j.values[range];return Array.isArray(v)?v:[];
+}
+async function api(body){
+  if(DEMO)return demoApi(body);
+  const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:keyv(),...body})});
+  return r.json();
+}
+const TEAMS=[
+ {id:'ytj',name:'Team YT Jobs',tag:/TEAM-YTJ/i,legacy:/yt ?jobs/i,color:0xE5484D,css:'#E5484D',where:'Cloud + PC browser',sched:'Every hour at :05',mins:[5],step:1,
+  agents:['Inbox Agent','Job Applier','Proposal Writer'],pos:[-11.5,-8],inbox:'https://ytjobs.co/chat',job:'https://ytjobs.co/job/search/video_editor'},
+ {id:'ig',name:'Team Instagram + WhatsApp',tag:/TEAM-IG/i,legacy:/instagram|whatsapp/i,color:0xD6409F,css:'#D6409F',where:'Cloud + PC browser',sched:'Odd hours at :25',mins:[25],step:2,par:1,
+  agents:['DM Replier','Brand Auditor','Sample Maker','DM Sender'],pos:[11.5,-8],inbox:'https://www.instagram.com/direct/inbox/',job:'https://web.whatsapp.com'},
+ {id:'fl',name:'Team Freelance Platforms',tag:/TEAM-FL/i,legacy:/twine|freelancer|contra|fiverr|upwork/i,color:0x3E63DD,css:'#3E63DD',where:'Cloud + PC browser',sched:'Even hours at :25',mins:[25],step:2,par:0,
+  agents:['Inbox Agent','Twine Agent','Freelancer Agent','Contra/Fiverr Agent'],pos:[-11.5,8],inbox:'https://www.twine.net/messages',job:'https://www.freelancer.com/search/projects?q=video%20editing'},
+ {id:'mail',name:'Team Email + Cloud Watch',tag:/TEAM-EMAIL|TEAM-CLOUD/i,legacy:/^email$/i,color:0x30A46C,css:'#30A46C',where:'Cloud only · every 5 min',sched:'Watch every 5 min · replies hourly',mins:[0,5,10,15,20,25,30,35,40,45,50,55],step:1,
+  agents:['Cloud Watch','Email Responder','Alert Agent'],pos:[11.5,8],inbox:'https://mail.google.com/mail/u/1/#inbox',job:SHEET}
+];
+function pkt(){return new Date(Date.now()+5*3600e3)}
+function nextRun(t){const n=pkt();for(let add=0;add<60*26;add++){const d=new Date(n.getTime()+add*6e4),h=d.getUTCHours(),m=d.getUTCMinutes();if(add>0&&t.mins.includes(m)&&(t.step===1||h%2===t.par))return add}return 60}
+function parseT(s){if(!s)return null;s=String(s).trim();let m=s.match(/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2}):(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-5,+m[5]);m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],7);const d=Date.parse(s);return isNaN(d)?null:d}
+function teamOf(row){const j=row.join(' | ');for(const t of TEAMS)if(t.tag.test(j))return t;const p=String(row[1]||'');for(const t of TEAMS)if(t.legacy.test(p))return t;return null}
+let ROWS=[],PLAT=[],ORD=[],NEED=[],INB=[],AI={};
+async function refresh(){
+  try{
+    const [jl,pl,od,ib]=await Promise.all([rd('Job Leads!A1:L4000'),rd('Platforms!A1:H60'),rd('AK Orders!A1:E400'),rd('Cloud Inbox!A1:K600').catch(()=>[])]);
+    ROWS=jl.slice(1).map((r,i)=>({r,t:parseT(r[0]),team:teamOf(r),txt:r.join(' · ')})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
+    PLAT=pl.slice(1).filter(r=>r[0]);ORD=od.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r[2]);
+    INB=ib.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0])})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
+    NEED=ROWS.filter(x=>/NEEDS AK|notify AK|AK must|Asim will|ALERT/i.test(x.txt)&&Date.now()-x.t<3*864e5).slice(0,40);
+    const day=Date.now()-864e5,today=ROWS.filter(x=>x.t>day);
+    const waiting=INB.filter(x=>/WAITING/i.test(x.r[9]||'')&&Date.now()-x.t<5*864e5);
+    setK('k-wait',waiting.length);document.getElementById('kw').classList.toggle('hot',waiting.length>0);
+    const n=document.getElementById('n-inbox');n.style.display=waiting.length?'':'none';n.textContent=waiting.length;
+    setK('k-rep',today.filter(x=>/REPLIED/i.test(x.txt)).length);
+    setK('k-app',today.filter(x=>/APPLIED/i.test(x.txt)).length);
+    setK('k-dm',today.filter(x=>/DM SENT|audit/i.test(x.txt)).length);
+    document.getElementById('k-days').textContent=Math.max(0,Math.ceil((Date.UTC(2026,11,18,19)-Date.now())/864e5))+' days left · 18 Dec';
+    TEAMS.forEach(t=>{const last=ROWS.find(x=>x.team===t);t.last=last;const age=last?(Date.now()-last.t)/6e4:1e9;t.state=age<45?'work':age<360?'idle':'quiet'});
+    if(TEAMS[3].state!=='work'&&AI.lastWatch)TEAMS[3].state='work';
+    notifyNew(waiting);
+    document.getElementById('clock').textContent='Live · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+(AI.lastWatch?' · cloud watch '+AI.lastWatch.split(' · ')[0].slice(11):'');
+    if(TAB!=='chat')paint();updateScene();
+  }catch(e){if(e&&e.code==='need_key')return;document.getElementById('clock').textContent='Could not reach the sheet ('+(e.code||e.message||'error')+')';console.error(e)}
+}
+let seenWait=null;
+function notifyNew(w){const ids=new Set(w.map(x=>x.r[10]||x.r[0]+x.r[3]));if(seenWait){for(const x of w){const id=x.r[10]||x.r[0]+x.r[3];if(!seenWait.has(id)&&'Notification'in window&&Notification.permission==='granted')new Notification('Reply waiting: '+String(x.r[3]).replace(/<.*>/,''),{body:x.r[2]+' · '+x.r[4],icon:'../monitor-app/icon-192.png'})}}seenWait=ids}
+async function aiStatus(){try{AI=await api({op:'aistatus'})}catch(e){AI={}}}
+function setK(id,v){document.getElementById(id).textContent=v}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function links(s){return esc(s).replace(/https?:\/\/[^\s·|,)<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>46?u.slice(0,44)+'…':u}</a>`)}
+function ago(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d'}
+
+/* ================= panel ================= */
+let TAB='chat',FOCUS=null,CHAT=JSON.parse(store.get('cg-chat')||'[]');
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;TAB=b.dataset.t;FOCUS=null;[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x===b));paint()};
+function rowCard(x){const t=x.team;return `<div class="item"><div class="h">${t?`<span class="dot" style="background:${t.css}"></span>${esc(t.name)}`:esc(x.r[1]||'')}<span class="t">${ago(x.t)}</span></div>${links(x.r.slice(1).filter(Boolean).join(' · ')).slice(0,900)}</div>`}
+const KIND={'CLIENT':['Client replied','#FF5F57'],'NEW-EMAIL':['New inquiry','#FFC63D'],'PLATFORM-MSG':['Platform message','#D6409F'],'PLATFORM-JOB':['New job','#3E63DD']};
+function addrOf(f){const m=String(f).match(/<([^>]+)>/);return m?m[1]:String(f).trim()}
+function inboxCard(x){const r=x.r,k=KIND[r[1]]||[r[1],'#888'],email=/CLIENT|NEW-EMAIL/.test(r[1]),done=/DONE|SENT/i.test(r[9]||'');const th=(String(r[7]).match(/#all\/(\w+)/)||[])[1]||'';
+  return `<div class="item" style="${done?'opacity:.55':''}"><div class="h"><span class="chip" style="background:${k[1]}22;color:${k[1]}">${esc(k[0])}</span>${esc(r[2])} · ${esc(String(r[3]).replace(/<.*>/,''))}<span class="t">${ago(x.t)}</span></div>
+  <div><b>${esc(r[4])}</b></div><div class="dim" style="white-space:pre-wrap;max-height:120px;overflow:auto">${esc(String(r[5]).slice(0,600))}</div>
+  ${r[1]!=='PLATFORM-JOB'?`<div style="margin-top:6px" class="dim">AI draft reply (edit freely):</div><textarea data-d="${x.row}">${esc(r[8]||'')}</textarea>`:''}
+  <div class="row">${r[6]?`<a class="btn" target="_blank" rel="noopener" href="${esc(r[6])}">Open on ${esc(r[2])}</a>`:''}<a class="btn" target="_blank" rel="noopener" href="${esc(r[7])}">Open email</a>
+  ${email&&!done?`<button class="btn pri" data-send="${x.row}" data-to="${esc(addrOf(r[3]))}" data-th="${th}" data-sub="${esc('Re: '+r[4])}">Send reply</button>`:''}
+  ${!email&&r[1]!=='PLATFORM-JOB'?`<button class="btn" data-copy="${x.row}">Copy reply</button>`:''}
+  ${!done?`<button class="btn" data-done="${x.row}">Mark done</button>`:''}</div></div>`}
+function paint(){
+  const P=document.getElementById('pane');let h='';document.getElementById('chatbox').style.display=TAB==='chat'?'flex':'none';
+  if(TAB==='chat'){
+    if(!DEMO&&AI.ok&&!AI.ai)h+=`<div class="item"><div class="h">Turn on the free AI</div><div class="dim">One time: open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> with congenmedia@gmail.com, click “Create API key”, copy it, paste it here. It stays inside your Google script, never in the browser.</div><input id="aikey" type="password" placeholder="Paste free Gemini API key" style="margin-top:7px"><div class="row"><button class="btn pri" id="aisave">Save key</button></div></div>`;
+    h+=`<div class="item dim" style="font-size:12px">Ask anything about the agents, or give orders. Orders go straight to the teams (sheet “AK Orders”). Emails are drafted here and go out only when you press Send. Alerts for client replies go to ${esc(AI.alertTo||'your email')} within 5 min.</div>`;
+    h+=CHAT.slice(-40).map((m,i)=>`<div class="msg ${m.role==='me'?'me':'ai'}">${esc(m.text)}${(m.emails||[]).map((e,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Email draft</div><input data-et="${i}-${j}" value="${esc(e.to||'')}" placeholder="To"><input data-es="${i}-${j}" value="${esc(e.subject||'')}" placeholder="Subject" style="margin-top:5px"><textarea data-eb="${i}-${j}" style="margin-top:5px">${esc(e.body||'')}</textarea><div class="row">${e.sent?'<span class="chip" style="background:#30A46C33;color:#30A46C">Sent</span>':`<button class="btn pri" data-esend="${i}-${j}">Send</button>`}</div></div>`).join('')}</div>`).join('');
+  }
+  if(TAB==='inbox'){h+=`<div class="row" style="margin:0 0 8px"><button class="btn" id="watchnow">Check Gmail now</button>${'Notification'in window&&Notification.permission!=='granted'?'<button class="btn" id="notif">Turn on pop-up alerts</button>':''}<span class="dim" style="font-size:11px;align-self:center">${esc(AI.lastWatch||'')}</span></div>`;
+    h+=INB.slice(0,60).map(inboxCard).join('')||'<p class="dim">Nothing caught yet. The cloud watch checks Gmail every 5 minutes.</p>'}
+  if(TAB==='feed'){const list=FOCUS?ROWS.filter(x=>x.team===FOCUS):ROWS;if(FOCUS)h+=teamCard(FOCUS);h+=list.slice(0,60).map(rowCard).join('')||'<p class="dim">No activity yet.</p>'}
+  if(TAB==='ak'){const PN=PLAT.filter(r=>/NEEDS AK/i.test(r[5]+' '+r[6])),OO=ORD.filter(o=>!/DONE/i.test(o.r[3]||''));
+    h+=`<h4>Platform blockers (${PN.length})</h4>`+PN.map(r=>`<div class="item"><div class="h">${esc(r[0])}</div>${links((r[6]||'')+' · '+(r[5]||''))}<div class="row">${r[4]?`<a class="btn" target="_blank" href="${esc(r[4])}">Open inbox</a>`:''}${r[3]?`<a class="btn" target="_blank" href="${esc(r[3])}">Open profile</a>`:''}</div></div>`).join('');
+    h+=`<h4>Decisions for AK (${NEED.length})</h4>`+(NEED.map(rowCard).join('')||'<p class="dim">Nothing waiting.</p>');
+    h+=`<h4>Your open orders (${OO.length})</h4>`+OO.map(o=>`<div class="item"><div class="h">${esc(o.r[1])}<span class="t">${esc(o.r[0])}</span></div>${esc(o.r[2])}<div class="dim">${esc(o.r[3]||'OPEN')} ${links(o.r[4]||'')}</div></div>`).join('')}
+  if(TAB==='plat')h+=`<h4>All accounts · open, reply, post, check</h4><div class="grid2">`+PLAT.map(r=>`<div class="plat"><b>${esc(r[0])}</b><div class="s">${esc((r[5]||'').slice(0,120))}</div><div class="row">${r[3]?`<a class="btn" target="_blank" rel="noopener" href="${esc(r[3])}">Profile</a>`:''}${r[4]&&/^http/.test(r[4])?`<a class="btn" target="_blank" rel="noopener" href="${esc(r[4])}">Inbox</a>`:''}</div></div>`).join('')+`</div>`;
+  if(TAB==='teams')h+=TEAMS.map(teamCard).join('');
+  P.innerHTML=h;if(TAB==='chat')P.scrollTop=P.scrollHeight;
+}
+function teamCard(t){const st={work:['Working','#30A46C'],idle:['Idle','#FFC63D'],quiet:['Quiet','#FF5F57']}[t.state||'quiet'],n=nextRun(t);
+  return `<div class="item" style="border-color:${t.css}66"><div class="h"><span class="dot" style="background:${t.css}"></span>${esc(t.name)}<span class="chip" style="background:${st[1]}22;color:${st[1]};margin-left:auto">${st[0]}</span></div>
+  <div class="dim">${esc(t.where)} · ${esc(t.sched)} · next in ${n<60?n+' min':Math.floor(n/60)+'h '+(n%60)+'m'}</div><div style="margin:4px 0">Agents: ${t.agents.map(esc).join(', ')}</div>
+  <div class="dim">Last: ${t.last?ago(t.last.t)+' ago · '+esc(t.last.r.slice(1,6).filter(Boolean).join(' · ')).slice(0,180):'nothing logged yet'}</div>
+  <div class="row"><a class="btn" target="_blank" href="${t.inbox}">Inbox</a><a class="btn" target="_blank" href="${t.job}">${t.id==='mail'?'Sheet':'Work page'}</a><button class="btn" data-focus="${t.id}">Feed</button><button class="btn" data-order="${t.name}">Give order</button></div></div>`}
+document.getElementById('pane').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.focus){window.__focus(b.dataset.focus)}
+  if(b.dataset.order){TAB='chat';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='chat'));paint();const c=document.getElementById('cin');c.value=b.dataset.order+': ';c.focus()}
+  if(b.id==='aisave'){const v=document.getElementById('aikey').value.trim();if(!v)return;b.disabled=true;b.textContent='Testing…';const r=await api({op:'setai',ai:v}).catch(()=>({error:'net'}));b.textContent=r.ok&&!/ERROR/.test(r.test)?'Saved ✓ AI is on':'Problem: '+(r.test||r.error);await aiStatus();setTimeout(paint,1500)}
+  if(b.id==='watchnow'){b.disabled=true;b.textContent='Checking…';const r=await api({op:'watchnow'}).catch(()=>({}));b.textContent=r.ok?(r.found+' new'):'Failed';await aiStatus();refresh()}
+  if(b.id==='notif'){await Notification.requestPermission();paint()}
+  if(b.dataset.send){const ta=document.querySelector(`textarea[data-d="${b.dataset.send}"]`);if(!ta.value.trim())return;b.disabled=true;b.textContent='Sending…';
+    const r=await api({op:'sendmail',confirm:true,to:b.dataset.to,subject:b.dataset.sub,body:ta.value,threadId:b.dataset.th}).catch(()=>({error:'net'}));
+    if(r.ok){await api({op:'update',range:'Cloud Inbox!J'+b.dataset.send,values:[['SENT by AK '+new Date().toISOString().slice(0,16)]]});b.textContent='Sent ✓';refresh()}else b.textContent='Failed: '+r.error}
+  if(b.dataset.copy){const ta=document.querySelector(`textarea[data-d="${b.dataset.copy}"]`);try{await navigator.clipboard.writeText(ta.value);b.textContent='Copied ✓'}catch(x){ta.select()}}
+  if(b.dataset.done){b.disabled=true;await api({op:'update',range:'Cloud Inbox!J'+b.dataset.done,values:[['DONE']]});refresh()}
+  if(b.dataset.esend){const k=b.dataset.esend,[i,j]=k.split('-').map(Number),m=CHAT[i],em=m.emails[j];
+    em.to=document.querySelector(`[data-et="${k}"]`).value.trim();em.subject=document.querySelector(`[data-es="${k}"]`).value;em.body=document.querySelector(`[data-eb="${k}"]`).value;
+    b.disabled=true;b.textContent='Sending…';const r=await api({op:'sendmail',confirm:true,to:em.to,subject:em.subject,body:em.body,threadId:em.threadId||''}).catch(()=>({error:'net'}));
+    if(r.ok){em.sent=true;store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));paint()}else b.textContent='Failed: '+r.error}
+});
+async function sendChat(){const c=document.getElementById('cin'),text=c.value.trim();if(!text)return;c.value='';CHAT.push({role:'me',text});paint();
+  const hist=CHAT.slice(-9,-1).map(m=>({role:m.role==='me'?'me':'ai',text:m.text}));CHAT.push({role:'ai',text:'…'});paint();
+  let r;try{r=await api({op:'chat',text,history:hist})}catch(e){r={error:'network'}}
+  CHAT.pop();if(r.error)CHAT.push({role:'ai',text:r.error==='no_ai_key'?'AI is not switched on yet: paste the free Gemini key in the box above (one time).':r.error.startsWith('ai_busy')?'Free AI is busy for a minute. Your message is safe; try again shortly.':'Problem: '+r.error});
+  else CHAT.push({role:'ai',text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:r.actions||[]});
+  store.set('cg-chat',JSON.stringify(CHAT.slice(-60)));if(!r.error&&!AI.ai)await aiStatus();paint();if((r.done||[]).length)refresh()}
+document.getElementById('csend').onclick=sendChat;document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
+
+/* ================= realistic 3D office ================= */
+const cv=document.getElementById('c3');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,LOW?1.25:1.75));R.setSize(innerWidth,innerHeight);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;
+const L2=new CSS2DRenderer();L2.setSize(innerWidth,innerHeight);Object.assign(L2.domElement.style,{position:'fixed',inset:'0',zIndex:2});document.body.appendChild(L2.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x0b0b10);S.fog=new THREE.Fog(0x0b0b10,48,95);
+const cam=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,300);cam.position.set(1,23,33);
+const ctl=new OrbitControls(cam,L2.domElement);ctl.target.set(0,0,1);if(QS.get('cam')==='close'){cam.position.set(-7.5,4.2,-2.6);ctl.target.set(-11.5,.9,-8.6);}ctl.enableDamping=true;ctl.maxPolarAngle=1.32;ctl.minDistance=7;ctl.maxDistance=75;ctl.autoRotate=true;ctl.autoRotateSpeed=.25;
+RectAreaLightUniformsLib.init();
+const TL=new THREE.TextureLoader(),maxAn=R.capabilities.getMaxAnisotropy();
+function tex(url,rep,srgb){const t=TL.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=Math.min(8,maxAn);if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}
+function phMat(name,rep,extra={}){const b=PH+'Textures/jpg/1k/'+name+'/'+name;return new THREE.MeshStandardMaterial({map:tex(b+'_diff_1k.jpg',rep,true),roughnessMap:tex(b+'_rough_1k.jpg',rep),normalMap:tex(b+'_nor_gl_1k.jpg',rep),...extra})}
+new HDRLoader().load(PH+'HDRIs/hdr/1k/studio_small_09_1k.hdr',h=>{h.mapping=THREE.EquirectangularReflectionMapping;S.environment=h;S.environmentIntensity=.8;done('light')});
+S.add(new THREE.HemisphereLight(0xdfe6ff,0x20180f,.35));
+const sun=new THREE.DirectionalLight(0xfff4e6,1.6);sun.position.set(-16,34,20);sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);Object.assign(sun.shadow.camera,{left:-34,right:34,top:28,bottom:-28,near:1,far:90});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=4;S.add(sun);
+
+// materials
+const M={
+  floor:phMat('concrete_floor_01',[22,17],{roughness:.48,metalness:0,color:0x5f5d5a,envMapIntensity:.9,normalScale:new THREE.Vector2(.35,.35)}),
+  oak:phMat('oak_veneer_01',[1.2,.6],{roughness:.55}),
+  walnut:phMat('american_walnut_veneer',[2,1],{roughness:.42}),
+  leather:phMat('fabric_leather_02',[1,1],{roughness:.7,color:0x2b2b30}),
+  steel:new THREE.MeshStandardMaterial({color:0x1d1e22,metalness:.85,roughness:.38}),
+  alu:new THREE.MeshStandardMaterial({color:0xc9ccd2,metalness:1,roughness:.28}),
+  chrome:new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.12}),
+  plastic:new THREE.MeshStandardMaterial({color:0x17181c,roughness:.55}),
+  mesh:new THREE.MeshStandardMaterial({color:0x1c1d22,roughness:.85,transparent:true,opacity:.92}),
+  glass:new THREE.MeshPhysicalMaterial({color:0xeaf2ff,metalness:0,roughness:.04,transparent:true,opacity:.07,envMapIntensity:.9,clearcoat:1,clearcoatRoughness:.03,side:THREE.DoubleSide,depthWrite:false}),
+  ceramic:new THREE.MeshPhysicalMaterial({color:0xf3f1ec,roughness:.25,clearcoat:.8}),
+  carpet:new THREE.MeshStandardMaterial({color:0x2a2b31,roughness:.95})
+};
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,70),M.floor);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const sh=(o)=>{o.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});return o};
+const box=(w,h,d,m,r=.02)=>new THREE.Mesh(r?new RoundedBoxGeometry(w,h,d,3,r):new THREE.BoxGeometry(w,h,d),m);
+function canvasTex(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t._c=c;return t}
+function drawScreen(t,accent,title,line,sub){const x=t._c.getContext('2d'),w=t._c.width,h=t._c.height;x.fillStyle='#0f1117';x.fillRect(0,0,w,h);
+  x.fillStyle='#171a22';x.fillRect(0,0,w,34);x.fillStyle=accent;x.fillRect(0,34,w,3);['#ff5f57','#febc2e','#28c840'].forEach((c,i)=>{x.fillStyle=c;x.beginPath();x.arc(18+i*16,17,5,0,7);x.fill()});
+  x.fillStyle='#e9ebf2';x.font='600 15px Inter, Arial, sans-serif';x.fillText(title,70,22);x.fillStyle='#c9cdd8';x.font='500 15px Inter, Arial, sans-serif';
+  const words=String(line||'').split(' ');let y=66,l='';for(const wd of words){if(x.measureText(l+wd).width>w-34){x.fillText(l,17,y);y+=21;l='';if(y>h-40)break}l+=wd+' '}if(y<=h-40)x.fillText(l,17,y);
+  if(sub){x.fillStyle=accent;x.font='600 12px JetBrains Mono, monospace';x.fillText(sub,17,h-16)}t.needsUpdate=true}
+
+// ---------- furniture builders ----------
+function desk(){const g=new THREE.Group();const top=box(1.9,.05,.85,M.oak,.01);top.position.y=.74;g.add(top);
+  [[-.88,-.36],[.88,-.36],[-.88,.36],[.88,.36]].forEach(p=>{const l=box(.05,.72,.05,M.steel,0);l.position.set(p[0],.36,p[1]);g.add(l)});
+  const rail=box(1.76,.05,.04,M.steel,0);rail.position.set(0,.66,-.36);g.add(rail);return sh(g)}
+function chair(){const g=new THREE.Group();const seat=box(.52,.08,.5,M.leather,.03);seat.position.y=.5;g.add(seat);
+  const back=box(.48,.62,.05,M.mesh,.03);back.position.set(0,.88,.27);back.rotation.x=-.12;g.add(back);
+  const frame=box(.5,.66,.03,M.plastic,.015);frame.position.set(0,.88,.3);frame.rotation.x=-.12;g.add(frame);
+  const col=new THREE.Mesh(new THREE.CylinderGeometry(.03,.035,.38,16),M.chrome);col.position.y=.28;g.add(col);
+  for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const leg=box(.3,.03,.045,M.chrome,.01);leg.position.set(Math.sin(a)*.15,.09,Math.cos(a)*.15);leg.rotation.y=a+Math.PI/2;g.add(leg);
+    const w=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),M.plastic);w.position.set(Math.sin(a)*.29,.03,Math.cos(a)*.29);g.add(w)}
+  [-1,1].forEach(s=>{const arm=box(.05,.03,.3,M.plastic,.012);arm.position.set(.29*s,.7,.02);g.add(arm);const ap=box(.025,.2,.025,M.steel,0);ap.position.set(.29*s,.6,.1);g.add(ap)});
+  return sh(g)}
+function monitor(accent,title){const g=new THREE.Group();const scr=canvasTex(640,380);drawScreen(scr,accent,title,'Starting…');
+  const body=box(.86,.52,.03,M.plastic,.012);body.position.set(0,1.16,-.25);g.add(body);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(.83,.49),new THREE.MeshBasicMaterial({map:scr,toneMapped:false}));face.position.set(0,1.16,-.233);g.add(face);
+  const arm=box(.05,.34,.04,M.alu,.01);arm.position.set(0,.92,-.29);g.add(arm);const base=box(.24,.015,.18,M.alu,.006);base.position.set(0,.77,-.28);g.add(base);
+  const kb=box(.44,.018,.14,M.alu,.006);kb.position.set(0,.775,.05);g.add(kb);const keys=box(.42,.004,.12,M.plastic,0);keys.position.set(0,.786,.05);g.add(keys);
+  const mouse=box(.06,.025,.1,M.plastic,.012);mouse.position.set(.33,.775,.07);g.add(mouse);
+  const mug=new THREE.Mesh(new THREE.CylinderGeometry(.04,.036,.1,20),M.ceramic);mug.position.set(-.6,.8,.1);g.add(mug);
+  sh(g);face.castShadow=false;return {g,scr,face}}
+// glass partition with aluminium frame + team LED strip + sign
+function partition(w,accent){const g=new THREE.Group(),H=2.4;const p=new THREE.Mesh(new THREE.BoxGeometry(w,H,.02),M.glass);p.position.y=H/2+.02;g.add(p);
+  const fr=[[0,H+.02,w+.06,.06],[0,.03,w+.06,.06]];fr.forEach(f=>{const b=box(f[2],f[3],.07,M.steel,0);b.position.set(0,f[1],0);g.add(b)});
+  for(let x=-w/2;x<=w/2+.01;x+=w/4){const m=box(.05,H,.06,M.steel,0);m.position.set(x,H/2+.02,0);g.add(m)}
+  const led=new THREE.Mesh(new THREE.BoxGeometry(w,.018,.02),new THREE.MeshStandardMaterial({color:0x000000,emissive:accent,emissiveIntensity:2.2}));led.position.set(0,H+.06,.04);g.add(led);
+  g.traverse(c=>{if(c.isMesh&&c.material!==M.glass){c.castShadow=true;c.receiveShadow=true}});return {g,led}}
+function signTex(text,color){const t=canvasTex(1024,160),x=t._c.getContext('2d');x.clearRect(0,0,1024,160);x.fillStyle=color;x.textAlign='center';let fs=92;do{x.font='700 '+fs+'px Inter, Arial, sans-serif';fs-=4}while(x.measureText(text).width>980&&fs>30);x.fillText(text,512,112);t.needsUpdate=true;return t}
+
+// ---------- assets ----------
+const ASSETS={};let loaded=0;const NEED_ASSETS=LOW?2:3;
+function done(){loaded++;document.getElementById('load').textContent=loaded>=NEED_ASSETS?'':'Loading the office… '+Math.round(loaded/NEED_ASSETS*100)+'%';if(loaded>=NEED_ASSETS)document.getElementById('load').style.display='none'}
+const mgr=new THREE.LoadingManager();mgr.setURLModifier(u=>u.replace(/Models\/gltf\/1k\/([^/]+)\/textures\//,'Models/jpg/1k/$1/'));
+const GL=new GLTFLoader(mgr);
+function loadPH(name){return GL.loadAsync(PH+'Models/gltf/1k/'+name+'/'+name+'_1k.gltf').then(g=>{done();return sh(g.scene)}).catch(e=>{console.warn(name,e);done();return null})}
+
+// ---------- build rooms ----------
+const ROOMS=[],AGENTS=[],PICK=[],SEATS=[];
+TEAMS.forEach(t=>{
+  const room=new THREE.Group();room.position.set(t.pos[0],0,t.pos[1]);S.add(room);
+  const rug=new THREE.Mesh(new THREE.PlaneGeometry(10.5,7.4),M.carpet);rug.rotation.x=-Math.PI/2;rug.position.y=.006;rug.receiveShadow=true;room.add(rug);
+  const back=partition(11,t.color);back.g.position.z=t.pos[1]<0?-3.9:3.9;room.add(back.g);
+  const side=partition(7.6,t.color);side.g.rotation.y=Math.PI/2;side.g.position.x=t.pos[0]<0?-5.6:5.6;room.add(side.g);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(6,.95),new THREE.MeshBasicMaterial({map:signTex(t.name.replace('Team ','').toUpperCase(),t.css),transparent:true,toneMapped:false}));
+  sign.position.set(0,2.0,(t.pos[1]<0?-3.88:3.88));if(t.pos[1]>0)sign.rotation.y=Math.PI;room.add(sign);
+  const light=new THREE.RectAreaLight(0xfff3e3,LOW?0:2.6,8,2.2);light.position.set(0,3.6,0);light.lookAt(0,0,0);room.add(light);
+  const pend=box(7,.06,.32,M.steel,.01);pend.position.y=3.3;room.add(pend);const diff=new THREE.Mesh(new THREE.BoxGeometry(6.9,.01,.26),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xfff1dc,emissiveIntensity:1.6}));diff.position.y=3.27;room.add(diff);
+  [-2.4,2.4].forEach(x=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,2,4),M.steel);c.position.set(x,4.3,0);room.add(c)});
+  const n=t.agents.length,face=t.pos[1]<0?-1:1;
+  t.agents.forEach((name,i)=>{
+    const x=(i-(n-1)/2)*2.35,z=face*.6;const d=desk();d.position.set(x,0,z);if(face>0)d.rotation.y=Math.PI;room.add(d);
+    const mon=monitor(t.css,name);mon.g.position.copy(d.position);mon.g.rotation.y=d.rotation.y;room.add(mon.g);
+    const ch=chair();ch.position.set(x,0,z-face*.62);ch.rotation.y=d.rotation.y;room.add(ch);
+    const seat=new THREE.Group();seat.position.set(x,0,z-face*.74);seat.rotation.y=d.rotation.y+Math.PI;room.add(seat);
+    const lab=document.createElement('div');lab.className='lbl';lab.innerHTML=`<div class="ag">${esc(name)}</div>`;const lo=new CSS2DObject(lab);lo.position.set(0,2.05,0);seat.add(lo);
+    SEATS.push({t,name,seat,mon});
+  });
+  const lab=document.createElement('div');lab.className='lbl';const lo=new CSS2DObject(lab);lo.position.set(0,3.9,0);room.add(lo);
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(11,3,7.6),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=1.5;hit.userData={team:t};room.add(hit);PICK.push(hit);
+  ROOMS.push({t,room,lab,led:[back.led,side.led],light,sign});
+});
+
+// ---------- command centre ----------
+const hub=new THREE.Group();S.add(hub);
+{const top=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.07,72),M.walnut);top.scale.z=.62;top.position.y=.76;hub.add(top);
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(.35,.6,.72,32),M.steel);ped.position.y=.36;hub.add(ped);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2,c=chair();c.position.set(Math.cos(a)*3.05,0,Math.sin(a)*1.95);c.rotation.y=-a-Math.PI/2;hub.add(c)}
+ sh(hub)}
+const WALL=canvasTex(1600,560);const wallG=new THREE.Group();wallG.position.set(0,0,-3.4);hub.add(wallG);
+{const frame=box(5.3,1.92,.08,M.plastic,.02);frame.position.y=2.35;wallG.add(frame);const scr=new THREE.Mesh(new THREE.PlaneGeometry(5.16,1.8),new THREE.MeshBasicMaterial({map:WALL,toneMapped:false}));scr.position.set(0,2.35,.045);wallG.add(scr);
+ [-1.8,1.8].forEach(x=>{const l=box(.08,1.4,.08,M.steel,0);l.position.set(x,.7,0);wallG.add(l)});const ft=box(4.2,.05,.5,M.steel,.01);ft.position.y=.03;wallG.add(ft);sh(wallG);scr.castShadow=false}
+function drawWall(){const x=WALL._c.getContext('2d'),w=1600,h=560;const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#10121a');g.addColorStop(1,'#0b0c12');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle='#e9ebf2';x.font='700 38px Inter, Arial, sans-serif';x.fillText('CON-GEN HQ · LIVE',48,70);x.fillStyle='#8f95a8';x.font='500 22px Inter, Arial, sans-serif';x.fillText(new Date().toLocaleString(),48,104);
+  const k=[['Replies waiting',document.getElementById('k-wait').textContent,'#FF5F57'],['Replied today',document.getElementById('k-rep').textContent,'#30A46C'],['Applied today',document.getElementById('k-app').textContent,'#3E63DD'],['DMs + audits',document.getElementById('k-dm').textContent,'#D6409F']];
+  k.forEach((q,i)=>{const X=48+i*385;x.fillStyle='#161922';x.fillRect(X,150,355,170);x.fillStyle=q[2];x.fillRect(X,150,6,170);x.fillStyle='#fff';x.font='800 86px Inter, Arial, sans-serif';x.fillText(q[1],X+30,262);x.fillStyle='#9aa0b4';x.font='600 22px Inter, Arial, sans-serif';x.fillText(q[0].toUpperCase(),X+30,300)});
+  x.fillStyle='#9aa0b4';x.font='600 22px Inter, Arial, sans-serif';x.fillText('$5,000 GOAL · 18 DEC',48,384);x.fillStyle='#1b1e28';x.fillRect(48,400,1504,22);const gr=x.createLinearGradient(48,0,1552,0);gr.addColorStop(0,'#2F6BFF');gr.addColorStop(1,'#EC4899');x.fillStyle=gr;x.fillRect(48,400,30,22);
+  x.fillStyle='#c9cdd8';x.font='500 22px Inter, Arial, sans-serif';const last=(INB[0]&&INB[0].r)||null;x.fillText(last?('Latest: '+last[2]+' · '+String(last[3]).replace(/<.*>/,'')+' · '+last[4]).slice(0,110):'Cloud watch is checking Gmail every 5 minutes.',48,480);WALL.needsUpdate=true}
+{const lab=document.createElement('div');lab.className='lbl';lab.innerHTML='<div class="room">AK Command<small>orders · decisions · $5,000 goal</small></div>';const lo=new CSS2DObject(lab);lo.position.set(0,4,-3.4);hub.add(lo)}
+
+// ---------- platform screens (click = open) ----------
+const PORT=[['YT Jobs','https://ytjobs.co/chat','#E5484D'],['Instagram','https://www.instagram.com/direct/inbox/','#D6409F'],['WhatsApp','https://web.whatsapp.com','#25D366'],['Gmail','https://mail.google.com/mail/u/1/#inbox','#EA4335'],
+ ['Twine','https://www.twine.net/messages','#8B5CF6'],['Freelancer','https://www.freelancer.com/messages','#29B2FE'],['Contra','https://contra.com/inbox','#E8E8E8'],['Fiverr','https://www.fiverr.com/inbox','#1DBF73'],
+ ['Upwork','https://www.upwork.com/ab/messages/','#14A800'],['LinkedIn','https://www.linkedin.com/messaging/','#0A66C2'],['YouTube','https://studio.youtube.com','#FF0033'],['TikTok','https://www.tiktok.com/messages','#25F4EE'],
+ ['Facebook','https://business.facebook.com/latest/inbox','#1877F2'],['X','https://x.com/messages','#E7E9EA'],['Website','https://www.congenmedia.com','#FFC63D'],['Ops sheet',SHEET,'#30A46C']];
+const PSCR=[];
+PORT.forEach((p,i)=>{const side=i<8?-1:1,k=i%8;const g=new THREE.Group();g.position.set(side*19.5,0,-8.75+k*2.5);g.rotation.y=side<0?Math.PI/2:-Math.PI/2;S.add(g);
+  const t=canvasTex(512,300),x=t._c.getContext('2d');x.fillStyle='#0f1117';x.fillRect(0,0,512,300);x.fillStyle=p[2];x.fillRect(0,0,512,8);x.fillStyle='#fff';x.font='700 54px Inter, Arial, sans-serif';x.fillText(p[0],34,130);x.fillStyle='#8f95a8';x.font='500 24px Inter, Arial, sans-serif';x.fillText('Tap to open',34,186);x.fillStyle=p[2];x.beginPath();x.arc(460,60,14,0,7);x.fill();t.needsUpdate=true;
+  const fr=box(2.12,1.26,.06,M.plastic,.015);fr.position.y=1.85;g.add(fr);const sc=new THREE.Mesh(new THREE.PlaneGeometry(2.04,1.18),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));sc.position.set(0,1.85,.035);sc.userData={url:p[1],label:p[0]};g.add(sc);PICK.push(sc);
+  const pole=box(.06,1.25,.06,M.steel,0);pole.position.y=.62;g.add(pole);const ft=box(.6,.03,.4,M.steel,.01);ft.position.y=.015;g.add(ft);sh(g);sc.castShadow=false;PSCR.push(sc)});
+
+// ---------- LED floor channels connecting every room to AK Command ----------
+const PULSES=[];
+ROOMS.forEach(r=>{const a=new THREE.Vector3(r.t.pos[0]*.62,.012,r.t.pos[1]*.55),b=new THREE.Vector3(0,.012,0);const len=a.distanceTo(b);
+  const strip=new THREE.Mesh(new THREE.BoxGeometry(.05,.004,len),new THREE.MeshStandardMaterial({color:0x000000,emissive:r.t.color,emissiveIntensity:.5}));strip.position.copy(a).lerp(b,.5);strip.lookAt(b.x,.012,b.z);S.add(strip);
+  const ps=[];for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.BoxGeometry(.07,.01,.5),new THREE.MeshStandardMaterial({color:0x000000,emissive:r.t.color,emissiveIntensity:4}));p.lookAt(b.x-a.x,0,b.z-a.z);S.add(p);ps.push(p)}
+  PULSES.push({a,b,ps,strip,r})});
+
+// ---------- props (real scanned models) ----------
+if(!LOW){
+  loadPH('potted_plant_04').then(m=>{if(!m)return;[[-19,-13.5],[19,-13.5],[-19,13.5],[19,13.5],[-6.6,-4],[6.6,4]].forEach(p=>{const c=m.clone();c.scale.setScalar(1.6);c.position.set(p[0],0,p[1]);S.add(c)})});
+}
+
+// ---------- agents (rigged humanoids, seated and typing) ----------
+GL.loadAsync(XBOT).then(g=>{done();
+  SEATS.forEach((s,i)=>{const m=SkeletonUtils.clone(g.scene);
+    const body=new THREE.MeshPhysicalMaterial({color:0xb4b6b8,roughness:.42,metalness:0,clearcoat:.7,clearcoatRoughness:.2});
+    const joint=new THREE.MeshStandardMaterial({color:s.t.color,roughness:.3,metalness:.75});
+    m.traverse(c=>{if(c.isMesh||c.isSkinnedMesh){c.castShadow=true;c.receiveShadow=true;c.material=/Joint/i.test(c.material.name)?joint:body;c.frustumCulled=false}});
+    const b=n=>m.getObjectByName('mixamorig'+n);
+    const P={LeftUpLeg:[-1.45,0,0],RightUpLeg:[-1.45,0,0],LeftLeg:[1.62,0,0],RightLeg:[1.62,0,0],LeftArm:[-1.0,.35,-1.2],RightArm:[-1.0,-.35,1.2],LeftForeArm:[0,0,-1.25],RightForeArm:[0,0,1.25],Spine:[.1,0,0]};
+    for(const [n,r] of Object.entries(P)){const bn=b(n);if(bn){bn.rotateX(r[0]);bn.rotateY(r[1]);bn.rotateZ(r[2])}}
+    const rest={};['LeftForeArm','RightForeArm','LeftHand','RightHand','Head','Spine1'].forEach(n=>{const bn=b(n);if(bn)rest[n]=bn.quaternion.clone()});
+    m.position.set(0,-.19,0);s.seat.add(m);
+    AGENTS.push({s,m,b,rest,seed:Math.random()*9});
+  });
+}).catch(e=>{console.warn('xbot',e);done()});
+
+// ---------- post-processing ----------
+const composer=new EffectComposer(R);composer.addPass(new RenderPass(S,cam));
+let gtao=null;if(!LOW){gtao=new GTAOPass(S,cam,innerWidth,innerHeight);gtao.output=GTAOPass.OUTPUT.Default;gtao.blendIntensity=.85;composer.addPass(gtao)}
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.22,.45,.97);composer.addPass(bloom);composer.addPass(new OutputPass());
+
+function updateScene(){
+  ROOMS.forEach(r=>{const t=r.t,st={work:['Working','#30A46C'],idle:['Idle','#FFC63D'],quiet:['Quiet','#FF5F57']}[t.state||'quiet'],n=nextRun(t);
+    r.lab.innerHTML=`<div class="room"><span class="dot" style="background:${st[1]};box-shadow:0 0 8px ${st[1]}"></span> ${esc(t.name)}<small>${st[0]} · next run ${n<60?n+'m':Math.floor(n/60)+'h'} · ${esc(t.where)}</small></div>`;
+    r.led.forEach(l=>l.material.emissiveIntensity=t.state==='work'?3:t.state==='idle'?1.4:.35)});
+  TEAMS.forEach(t=>{const recent=ROWS.filter(x=>x.team===t);SEATS.filter(s=>s.t===t).forEach((s,i)=>{const x=recent[i];
+    drawScreen(s.mon.scr,t.css,s.name,x?x.r.slice(1,7).filter(Boolean).join(' · ').slice(0,170):(t.state==='quiet'?'No activity logged yet.':'Waiting for the next run…'),x?ago(x.t)+' ago':'next run '+nextRun(t)+' min')})});
+  drawWall();
+}
+
+// ---------- interaction ----------
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),tip=document.getElementById('tip');let hov=null;
+L2.domElement.addEventListener('pointermove',e=>{mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(PICK)[0];hov=h?h.object:null;
+  if(hov){tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';tip.innerHTML=hov.userData.url?`<b>${esc(hov.userData.label)}</b><br><span class="dim">click to open</span>`:`<b>${esc(hov.userData.team.name)}</b><br><span class="dim">click for its live feed</span>`;L2.domElement.style.cursor='pointer'}else{tip.style.display='none';L2.domElement.style.cursor=''}});
+let down=null;L2.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];ctl.autoRotate=false});
+L2.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5||!hov)return;if(hov.userData.url)window.open(hov.userData.url,'_blank','noopener');else window.__focus(hov.userData.team.id)});
+let fly=null;function flyTo(t){fly={from:ctl.target.clone(),to:new THREE.Vector3(t.pos[0],1,t.pos[1]),cf:cam.position.clone(),ct:new THREE.Vector3(t.pos[0]*1.15,9,t.pos[1]*1.15+(t.pos[1]<0?9:7)),k:0}}
+function view(){const side=document.getElementById('side'),wide=innerWidth>820,off=wide?side.offsetWidth+24:0;cam.clearViewOffset();cam.aspect=(innerWidth+off)/innerHeight;if(off)cam.setViewOffset(innerWidth+off,innerHeight,off,0,innerWidth,innerHeight);cam.updateProjectionMatrix()}
+addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);L2.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);view()});view();
+const clk=new THREE.Timer();
+function loop(ts){requestAnimationFrame(loop);clk.update(ts);const t=clk.getElapsed();
+  AGENTS.forEach(a=>{const w=a.s.t.state==='work',s=a.seed;
+    ['LeftForeArm','RightForeArm'].forEach((n,i)=>{const bn=a.b(n);if(bn&&a.rest[n]){bn.quaternion.copy(a.rest[n]);bn.rotateX(w?Math.sin(t*13+s+i*1.9)*.07:Math.sin(t*1.1+s)*.02)}});
+    ['LeftHand','RightHand'].forEach((n,i)=>{const bn=a.b(n);if(bn&&a.rest[n]){bn.quaternion.copy(a.rest[n]);bn.rotateZ(w?Math.sin(t*17+s+i)*.12:0)}});
+    const hd=a.b('Head');if(hd&&a.rest.Head){hd.quaternion.copy(a.rest.Head);hd.rotateY(w?Math.sin(t*.6+s)*.12:Math.sin(t*.3+s)*.35);hd.rotateX(w?.12:0)}
+    const sp=a.b('Spine1');if(sp&&a.rest.Spine1){sp.quaternion.copy(a.rest.Spine1);sp.rotateX(Math.sin(t*1.3+s)*.012)}
+    a.s.mon.face.material.color.setScalar(w?1:a.s.t.state==='idle'?.8:.45)});
+  PULSES.forEach((p,i)=>{const act=p.r.t.state!=='quiet';p.ps.forEach((q,j)=>{const u=(t*(act?.22:.07)+j/3)%1;q.position.lerpVectors(p.a,p.b,u);q.position.y=.014;q.visible=act||j===0})});
+  if(fly){fly.k=Math.min(1,fly.k+.018);const e=1-Math.pow(1-fly.k,3);ctl.target.lerpVectors(fly.from,fly.to,e);cam.position.lerpVectors(fly.cf,fly.ct,e);if(fly.k>=1)fly=null}
+  ctl.update();composer.render();L2.render(S,cam)}
+requestAnimationFrame(loop);
+
+/* ================= demo (?demo=1) ================= */
+function demo(range){const now=Date.now(),f=m=>new Date(now-m*6e4+5*3600e3).toISOString().slice(0,16).replace('T',' ');
+  if(range.startsWith('Job Leads'))return[['Found','Platform','Client','Role','Budget','Posted','URL','Why','Draft'],
+   [f(8),'YT Jobs','Mike Ritland Shorts','REPLIED','answered screening questions, offered 2 free test Shorts','','https://ytjobs.co/chat','TEAM-YTJ','wait for episode link'],
+   [f(14),'YT Jobs','Tech channel (US)','APPLIED','long-form editor, 3-point plan','','https://ytjobs.co/job/search/video_editor','TEAM-YTJ',''],
+   [f(30),'Instagram','bakery.ae (UAE)','DM SENT','audit + sample reel','','https://www.congenmedia.com/audit/','TEAM-IG',''],
+   [f(70),'Twine','Brand film editor (UK)','APPLIED','free daily application','','https://www.twine.net/jobs','TEAM-FL',''],
+   [f(4),'Email','Sajid Siddique ZAMTAS','CLIENT REPLIED','','','','Re: brand film','ALERT · NEEDS AK / reply waiting · TEAM-CLOUD']];
+  if(range.startsWith('Platforms'))return[['Platform','Team','Account','Profile','Inbox','Status','Next','Agent'],['YT Jobs','','','https://ytjobs.co','https://ytjobs.co/chat','LIVE','',''],['Upwork','','','','https://www.upwork.com/ab/messages/','NOT LOGGED IN','NEEDS AK: log in once','']];
+  if(range.startsWith('AK Orders'))return[['Time','Team','Order','Status','Result'],[f(30),'ALL','Focus on UAE restaurants today','OPEN','']];
+  if(range.startsWith('Cloud Inbox'))return[['Time','Kind','Platform','From','Subject','Message','Link','Thread','Draft','Status','Id'],
+   [f(4),'CLIENT','Email','Sajid Siddique <sajid@example.com>','Re: ZAMTAS brand film','Thanks Asim, the page looks great. What would a 60-second brand film cost and how soon could you start?','','https://mail.google.com/mail/u/?authuser=x#all/abc','Hi Sajid, thanks! A 60-second brand film is a custom quote; Asim will send it today. Could you share 2-3 reference films you like?\n\nAsim','WAITING REPLY','m1'],
+   [f(25),'PLATFORM-MSG','YT Jobs','YT Jobs <no-reply@ytjobs.co>','New message from Mike','Mike sent you a message','https://ytjobs.co/chat','https://mail.google.com/','Hi Mike, thanks for the reply! Send the episode link and we will cut two test Shorts within 24 hours.\n\nAsim','WAITING REPLY','m2'],
+   [f(40),'PLATFORM-JOB','Twine','Twine <no-reply@twinehq.com>','15 new job opportunities','','https://www.twine.net/jobs','','','NEW JOB','m3']];return[]}
+function demoApi(b){if(b.op==='aistatus')return{ok:1,ai:true,alertTo:'asimdubai2023@gmail.com',lastWatch:'2026-12-03 21:30 · 33 checked · 1 new'};if(b.op==='chat')return{ok:1,reply:'Demo: order noted for '+(b.text.split(':')[0]||'ALL')+'.',actions:[],done:['Order saved for ALL']};return{ok:1}}
+
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ROOMS.forEach(r=>{r.sign.material.map=signTex(r.t.name.replace('Team ','').toUpperCase(),r.t.css);r.sign.material.needsUpdate=true});updateScene()});aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
+</script>
+</body>
+</html>
