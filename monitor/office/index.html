@@ -110,6 +110,7 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 .sv-body{flex:1;display:flex;min-height:0}#sv-side{width:190px;flex:none;background:#12161e;border-right:1px solid #232834;padding:12px;overflow:auto;font-size:12px;line-height:1.45}#sv-main{flex:1;overflow:auto;padding:14px 16px;font-size:12.5px;line-height:1.5}
 .brh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12.5px}.brchips{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}.brchips button{background:rgba(255,255,255,.05);border:1px solid var(--line);color:#cfd3e0;border-radius:99px;padding:4px 10px;font:600 11.5px Inter;cursor:pointer}.brchips button.on{background:rgba(124,58,237,.35);color:#fff;border-color:#7c5cff}.brchips i{font-style:normal;opacity:.6;margin-left:5px;font-size:10.5px}#brq{width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;color:#eef;padding:8px 10px;font:500 12.5px Inter;margin:2px 0 8px}.bcard .buse{margin-top:4px;color:#b9f5d0}.bcard summary{cursor:pointer;list-style:none}.bcard.bnew{border-color:#7c5cff88}.bag,.svsk{background:#1e2430;border:0;color:#dfe2ee;border-radius:6px;padding:1px 6px;margin:2px;font:500 10.5px Inter;cursor:pointer}.svsk.nw,.bag:hover{background:#3b2d7a;color:#fff}.svskl{display:flex;flex-direction:column;gap:3px}.svskl button{text-align:left;background:rgba(255,255,255,.04);border:1px solid #ffffff12;border-radius:8px;color:#dfe2ee;padding:5px 8px;font:500 12px Inter;cursor:pointer}.svskl button.nw{border-color:#7c5cff88}.svskl b{color:#c9b8ff;margin-right:4px}
 .svlive canvas{width:100%;aspect-ratio:16/10;display:block;border-radius:12px;background:#0d1017;box-shadow:0 10px 30px rgba(0,0,0,.45)}.svcap{display:flex;gap:10px;align-items:center;margin:7px 2px 12px;font-size:12.5px}.svcap span{font:800 9.5px Inter;letter-spacing:1px;color:#ff7a7a;white-space:nowrap}.svcap b{color:#e8eaf2}
+.meetbar{margin:-2px 0 8px;padding:8px 10px;border-radius:12px;background:rgba(74,222,128,.08);border:1px solid #4ade8055}.meetbar i{font-style:normal;font:700 12px Inter;display:block;margin-bottom:3px;color:#cfe}.meetbar i.rec{color:#f87171}.meetbar i.rec:before{content:'● ';animation:blink 1s infinite}.meetbar i.spk{color:#4ade80}.meetbar #meetheard{display:block;font-size:12px;color:#e8eaf2;min-height:15px;margin-bottom:5px}.meetbar select{background:#111;color:#ddd;border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:11px}.ceoq button.mst{background:#16a34a33;border-color:#4ade8077;color:#bbf7d0}.ceoq button.mon{background:#dc262633;border-color:#f8717177;color:#fecaca}@keyframes blink{50%{opacity:.25}}
 .ceohd{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(124,58,237,.14);border:1px solid #7c5cff55;margin-bottom:6px}.ceohd img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #7c5cff}.ceoq{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.ceoq button{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#e8eaf2;border-radius:99px;padding:5px 11px;font:600 11.5px Inter;cursor:pointer}.ceoq button:hover{background:#7c5cff55}.ailbl{font:700 9.5px Inter;letter-spacing:.6px;text-transform:uppercase;color:#9aa3b8;margin-bottom:4px}.msg.brief{max-width:100%;white-space:normal}.msg.brief h4{margin:10px 0 5px}.rep.dec{border-color:#F5A52488}.fresh{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0;font-size:11px;color:#9aa3b8}.fresh i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
 .svbadge{display:inline-block;padding:3px 8px;border-radius:99px;font-weight:700;font-size:11px;margin-bottom:8px}.svk{color:#8a91a5;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;margin:9px 0 2px}.svchips span{display:inline-block;background:#1e2430;border-radius:6px;padding:1px 6px;margin:2px;font-size:10.5px}
 .svp{display:flex;align-items:center;gap:6px;width:100%;background:#1a1f2a;border:1px solid #262c38;color:#e6e8f0;border-radius:8px;padding:6px 8px;margin:4px 0;cursor:pointer;font:600 11.5px Inter,Arial,sans-serif;text-align:left}.svp:hover{border-color:#7C3AED}
@@ -518,7 +519,42 @@ function renderBrief(m){const dec=m.items.filter(p=>p.dec),rest=m.items.filter(p
    <div class="fresh">${m.fresh.map(f=>`<span><i style="background:${f[1]}"></i>${esc(f[0])} · ${f[2]?(f[3]?(ur?'last update ':'last update ')+ago(f[2])+' ago':ago(f[2])+' ago'):'no update yet'}</span>`).join('')}</div>
    ${dec.length?`<h4>${ur?'Aap ka faisla chahiye':'Needs your decision'} (${dec.length})</h4>`+dec.map(p=>repLine(p,1)).join(''):`<div class="dim" style="margin:6px 0">${ur?'Koi faisla pending nahi.':'No decision waiting.'}</div>`}
    ${rest.length?`<h4>${ur?'Kya hua':'What happened'} (${rest.length})</h4>`+rest.map(p=>repLine(p,1)).join(''):`<div class="dim">${ur?'Pichli briefing ke baad koi nayi report nahi.':'No new reports since the last briefing.'}</div>`}</div>`}
-function ceoHeader(){return `<div class="ceohd"><img src="ak_avatar.jpg" alt="AK"><div><b>AK · CEO</b><div class="dim" style="font-size:11px">Briefings from all four teams · presence: no live signal</div></div></div><div class="ceoq"><button data-ceo="brief">Brief me</button><button data-ceo="dec">Who needs my decision?</button><button data-ceo="rep">Show team reports</button></div>`}
+function ceoHeader(){return `<div class="ceohd"><img src="ak_avatar.jpg" alt="AK"><div><b>AK · CEO</b><div class="dim" style="font-size:11px">Briefings from all four teams · presence: ${MEET.on?'<span style="color:#4ade80">online · in a meeting with you</span>':'no live signal'}</div></div></div><div class="ceoq"><button data-ceo="meet" class="${MEET.on?'mon':'mst'}">${MEET.on?'End meeting':'Start meeting · voice'}</button><button data-ceo="brief">Brief me</button><button data-ceo="dec">Who needs my decision?</button><button data-ceo="rep">Show team reports</button></div>`+meetHtml()}
+/* ===== Meeting with AK · CEO: voice in (browser speech recognition), voice out (browser speech), lips move; orders stay drafts ===== */
+const MEET={on:false,rec:null,listening:false,speaking:false,heard:'',final:'',lang:store.get('cg-meetlang')||'en-IN',await:false,err:null};
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function meetVoice(){if(!('speechSynthesis' in window))return null;const vs=speechSynthesis.getVoices();for(const p of [/en-IN/i,/^(ur|hi)/i,/en-GB/i,/^en/i]){const c=vs.filter(v=>p.test(v.lang));if(c.length)return c.find(v=>/male|ravi|prabhat|rishi|madhur|daniel|guy|ryan|thomas/i.test(v.name)&&!/female/i.test(v.name))||c[0]}return null}
+function ceoSay(text){if(!('speechSynthesis' in window))return;const clean=String(text||'').replace(/https?:\/\/\S+/g,' link ').replace(/[*_#`>|]/g,'').replace(/✓/g,'').replace(/\s+/g,' ').slice(0,900);if(!clean.trim())return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean),v=meetVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=1.02;u.pitch=.9;
+  const pulse=()=>{if(CEO)CEO.talk=performance.now()/1000+.7};MEET.speaking=true;const iv=setInterval(()=>{if(speechSynthesis.speaking)pulse();else{clearInterval(iv)}},250);
+  u.onstart=pulse;u.onboundary=pulse;u.onend=u.onerror=()=>{clearInterval(iv);MEET.speaking=false;meetBar();if(MEET.on&&SRC)setTimeout(meetListen,350)};meetBar();speechSynthesis.speak(u)}
+function meetListen(){if(!MEET.on||!SRC||MEET.listening||MEET.speaking)return;let r;try{r=new SRC()}catch(e){return}r.lang=MEET.lang;r.interimResults=true;r.maxAlternatives=1;MEET.rec=r;MEET.listening=true;MEET.heard='';MEET.final='';meetBar();
+  r.onresult=e=>{let f='',i='';for(const x of e.results){if(x.isFinal)f+=x[0].transcript;else i+=x[0].transcript}MEET.heard=f||i;if(f)MEET.final=f;const el=document.getElementById('meetheard');if(el)el.textContent=MEET.heard};
+  r.onerror=e=>{MEET.err=e.error};
+  r.onend=()=>{MEET.listening=false;const f=(MEET.final||'').trim(),er=MEET.err;MEET.final='';MEET.err=null;meetBar();if(!MEET.on)return;
+    if(f)meetHandle(f);else if(er==='not-allowed'||er==='service-not-allowed'){MEET.on=false;toast('Mic is blocked · allow the microphone for this site, then start the meeting again');paint()}else if(er!=='aborted')setTimeout(meetListen,500)};
+  try{r.start()}catch(e){MEET.listening=false}}
+function briefSpeech(ur){const R=ceoReports(),dec=R.filter(p=>p.dec),by={};R.forEach(p=>{const n=p.team?p.team.name:'Team';by[n]=(by[n]||0)+1});
+  const parts=Object.entries(by).map(([n,c])=>n+' '+c).join(', ')||(ur?'koi report nahi':'no reports'),top=R.slice(0,3).map(p=>(p.team?p.team.name+': ':'')+String(p.what||'').slice(0,110)).join('. ');
+  return ur?`Briefing. Reports: ${parts}. ${dec.length?dec.length+' cheezon pe aap ka faisla chahiye.':'Koi faisla pending nahi.'} ${top?'Taaza: '+top+'.':''}`:`Briefing. Reports: ${parts}. ${dec.length?dec.length+' items need your decision.':'No decision waiting.'} ${top?'Latest: '+top+'.':''}`}
+function decSpeech(ur){const D=ceoReports().filter(p=>p.dec);if(!D.length)return ur?'Abhi koi faisla pending nahi.':'Nothing is waiting for your decision.';
+  return (ur?D.length+' faislay pending hain. ':D.length+' decisions are waiting. ')+D.slice(0,3).map(p=>(p.team?p.team.name+': ':'')+String(p.what||'').slice(0,100)).join('. ')+(ur?'. Approve ya Reject screen pe button se karein.':'. Use Approve or Reject on screen.')}
+function meetHandle(text){const q=text.toLowerCase(),ur=/\b(hai|kya|karo|kar|mujhe|mein|ka|ki|ko|aur|nahi|batao|kaun|sab|faisla|hua)\b/.test(q);
+  if(/\b(end meeting|stop meeting|meeting khatam|meeting band|khuda hafiz|allah hafiz|bye)\b/.test(q)){meetToggle(false);return}
+  if(q.length<70&&/\b(brief|briefing|updates?|kya hua|kya chal raha)\b/.test(q)){CHAT.push({role:'me',text});ceoQuick('brief');ceoSay(briefSpeech(ur));return}
+  if(q.length<80&&/\b(decision|decisions|faisla|faislay|pending|needs my|approve karna)\b/.test(q)){CHAT.push({role:'me',text});saveChats();ceoSay(decSpeech(ur));openRecord('need');return}
+  const c=document.getElementById('cin');if(MODE!=='ak'&&typeof selectAK==='function')selectAK();if(TAB!=='chat'){setTab('chat');paint()}c.value=text;MEET.await=true;sendChat()}
+function meetAfterReply(m){if(!MEET.on||!MEET.await)return;MEET.await=false;if(!m)return;const ur=urQ();ceoSay(m.text+(m.orders&&m.orders.length?(ur?' Order ka draft tayyar hai. Bhejne ke liye Give order dabayein.':' An order draft is ready. Press Give order to send it.'):''))}
+function meetToggle(on){MEET.on=on===undefined?!MEET.on:on;
+  if(MEET.on){if(MODE!=='ak'&&typeof selectAK==='function')selectAK();const ur=urQ();paint();ceoSay(ur?'Assalam o alaikum. Meeting shuru. Sawal poochiye, ya brief me kahiye.':'Hello. The meeting has started. Ask me anything, or say brief me.');if(!SRC)toast('This browser cannot listen · type your question; the CEO answers by voice')}
+  else{try{MEET.rec&&MEET.rec.abort()}catch(e){}if('speechSynthesis' in window)speechSynthesis.cancel();MEET.listening=MEET.speaking=false;MEET.await=false;paint()}}
+function meetBar(){const el=document.getElementById('meetst');if(!el)return;el.className=MEET.listening?'rec':MEET.speaking?'spk':'';el.textContent=MEET.listening?'Listening…':MEET.speaking?'AK is speaking…':'Meeting on · press Talk';}
+function meetHtml(){if(!MEET.on)return '';return `<div class="meetbar"><i id="meetst" class="${MEET.listening?'rec':MEET.speaking?'spk':''}">${MEET.listening?'Listening…':MEET.speaking?'AK is speaking…':'Meeting on · press Talk'}</i><span id="meetheard">${esc(MEET.heard||'')}</span>
+  <div class="row"><button class="btn pri" data-ceo="mic" ${SRC?'':'disabled'}>Talk</button><button class="btn" data-ceo="hush">Stop voice</button><select id="meetlang"><option value="en-IN"${MEET.lang==='en-IN'?' selected':''}>English / Roman Urdu</option><option value="ur-PK"${MEET.lang==='ur-PK'?' selected':''}>Urdu</option></select></div>
+  <div class="dim" style="font-size:10.5px;margin-top:4px">Voice runs in your browser. Spoken answers are AI-generated (briefings come straight from the team feeds). Orders stay drafts until you press Give order.</div></div>`}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='meetlang'){MEET.lang=e.target.value;store.set('cg-meetlang',MEET.lang)}});
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+
 function evOpen(k){const R=ceoReports(),p=R.find(q=>q.k===k);if(!p){toast('This event is no longer in the feed');return}
   if(p.src==='ib'){setTab('inbox');paint();const b=document.querySelector(`#pane [data-done="${p.row}"],#pane [data-send="${p.row}"]`);const e=b&&b.closest('.item');if(e){e.scrollIntoView({block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),2600)}return}
   selectRoom(p.team);setTab('feed');paint();const e=document.querySelector(`#pane [data-ev="${k}"]`);if(e){e.scrollIntoView({block:'center'});e.classList.add('flash');setTimeout(()=>e.classList.remove('flash'),2600)}}
@@ -533,7 +569,7 @@ document.getElementById('pane').addEventListener('input',e=>{if(e.target.id==='b
 document.getElementById('pane').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.focus){window.__focus(b.dataset.focus)}
-  if(b.dataset.ceo){ceoQuick(b.dataset.ceo);return}
+  if(b.dataset.ceo){const k=b.dataset.ceo;if(k==='meet')meetToggle();else if(k==='mic'){if('speechSynthesis' in window)speechSynthesis.cancel();MEET.speaking=false;meetListen()}else if(k==='hush'){if('speechSynthesis' in window)speechSynthesis.cancel();MEET.speaking=false;meetBar()}else ceoQuick(k);return}
   if(b.dataset.evopen){evOpen(b.dataset.evopen);return}
   if(b.dataset.apv||b.dataset.rej){ceoDecide(b,!!b.dataset.apv);return}
   if(b.dataset.gord){giveOrder(b);return}
@@ -574,7 +610,7 @@ async function sendChat(){const c=document.getElementById('cin'),text=c.value.tr
   const model=document.getElementById('cmodel').value;let r;try{r=await api({op:'chat',text,history:hist,model})}catch(e){r={error:'network'}}
   C.pop();if(r.error)C.push({role:'ai',text:r.error==='no_ai_key'?'AI is not switched on yet: paste the free Gemini key in the box above (one time).':r.error==='no_claude_key'?'Claude is not connected yet: paste your Claude API key in the box above (one time).':r.error==='no_openai_key'?'ChatGPT is not connected yet: paste your OpenAI API key in the box above (one time).':r.error.startsWith('ai_busy')?'Free AI is busy for a minute. Your message is safe; try again shortly.':'Problem: '+r.error});
   else C.push({role:'ai',model:model||'Gemini',text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:(r.actions||[]).filter(a=>a&&a.type!=='order'),orders:(r.actions||[]).filter(a=>a&&a.type==='order')});
-  saveChats();if(!r.error&&!AI.ai)await aiStatus();paint();if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
+  saveChats();if(!r.error&&!AI.ai)await aiStatus();paint();meetAfterReply(C[C.length-1]);if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
 document.getElementById('csend').onclick=sendChat;{const sel=document.getElementById('cmodel');sel.value=store.get('cg-model')||'';sel.onchange=()=>{store.set('cg-model',sel.value);paint()}}document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
 
@@ -937,6 +973,9 @@ const GL=new GLTFLoader(mgr);
 if(!LOW)GL.loadAsync(PH+'Models/gltf/1k/potted_plant_04/potted_plant_04_1k.gltf').then(g=>{done();g.scene.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});
   [[-8.0,5.55,1.5],[8.0,5.55,1.5],[-2.35,-5.6,1.35],[2.35,-5.6,1.35],[-8.0,-5.6,1.35],[8.0,-.9,1.3]].forEach(p=>{const c=g.scene.clone();c.scale.setScalar(p[2]);c.position.set(p[0],0,p[1]);S.add(c)});shadowDirty=2}).catch(e=>{console.warn('plant',e);done()});
 
+// more CC0 Poly Haven props at AK Command (scaled to real size on load)
+function phModel(id,x,y,z,yaw,h){GL.loadAsync(PH+'Models/gltf/1k/'+id+'/'+id+'_1k.gltf').then(g=>{const m=g.scene;m.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});const b=new THREE.Box3().setFromObject(m),sz=b.getSize(new V3()),k=h/Math.max(sz.y,1e-3);m.scale.setScalar(k);const b2=new THREE.Box3().setFromObject(m),c=b2.getCenter(new V3());const G=new THREE.Group();m.position.set(-c.x,-b2.min.y,-c.z);G.add(m);G.position.set(x,y,z);G.rotation.y=yaw;S.add(G);shadowDirty=2}).catch(e=>console.warn('ph model',id,e))}
+if(!LOW){phModel('anthurium_botany_01',-.27,.75,.6,.4,.42);phModel('book_encyclopedia_set_01',.24,.75,.5,-1.3,.2)}
 // ---------- seated IK rig ----------
 function aimBone(bone,child,target){const bp=bone.getWorldPosition(new V3()),cp=child.getWorldPosition(new V3());const cur=cp.sub(bp).normalize(),des=target.clone().sub(bp).normalize();
   const qw=new QT().setFromUnitVectors(cur,des).multiply(bone.getWorldQuaternion(new QT()));bone.quaternion.copy(bone.parent.getWorldQuaternion(new QT()).invert().multiply(qw));bone.updateMatrixWorld(true)}
@@ -1041,6 +1080,43 @@ function ceoGlance(){if(CEO)CEO.glance=performance.now()/1000+2.2}
 function ceoPose(){if(!CEO)return akPose();const hp=CEO.head.getWorldPosition(new V3()),f=DW(CEO.G,[0,0,1]);const tgt=hp.clone().add(new V3(0,-.06,0));
   const side=DW(CEO.G,[-.35,0,0]);return{pos:tgt.clone().addScaledVector(f,1.15).add(side).add(new V3(0,.02,0)),target:tgt}}
 
+/* ===== AK · CEO, Blender build (4 Dec 2026): CC0 MakeHuman body + suit, AK's portrait baked on the face, seated pose baked in Blender ===== */
+const CEOGLB='ceo_ak.glb';
+const _cq=new THREE.Quaternion(),_cp=new THREE.Quaternion(),_cy=new THREE.Quaternion(),_cx=new THREE.Quaternion();
+function ceoRot(b,rest,qW){b.parent.getWorldQuaternion(_cp);b.quaternion.copy(_cp).invert().multiply(qW).multiply(_cp).multiply(rest)}
+function makeCEO2(){if(CEO)return;GL.loadAsync(CEOGLB).then(g=>{if(CEO)return;const m=g.scene;
+  m.traverse(c=>{if(!c.isMesh)return;c.castShadow=true;c.receiveShadow=true;c.frustumCulled=false;const mt=c.material,n=(mt.name||'')+' '+c.name;
+    mt.transparent=false;mt.depthWrite=true;mt.opacity=1;mt.alphaTest=0;
+    if(/short02|eyelash/i.test(n)){mt.alphaTest=.3;mt.side=THREE.DoubleSide;mt.roughness=.62}
+    else if(/high-poly|eye/i.test(n)){mt.alphaTest=.5;mt.roughness=.1}
+    else if(/body/i.test(n)){mt.roughness=.56;mt.metalness=0}
+    else if(/suit/i.test(n)){mt.roughness=.82;mt.metalness=0}
+    if(mt.map)mt.map.anisotropy=8});
+  const G=new THREE.Group();G.position.set(0,0,-1.42);G.rotation.y=.2;G.add(m);S.add(G);G.updateMatrixWorld(true);
+  const bones={};m.traverse(o=>{if(o.isBone)bones[o.name]=o});const B=n=>bones[n]||bones[n.replace(/[\[\]\.:\/]/g,'')];
+  const pick=['spine03','spine02','neck01','neck02','head','jaw','orbicularis03.L','orbicularis03.R','orbicularis04.L','orbicularis04.R','eye.L','eye.R'];const rq={};pick.forEach(k=>{const b=B(k);if(b)rq[k]=b.quaternion.clone()});
+  const hit=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.45,10),new THREE.MeshBasicMaterial({visible:false}));hit.position.set(0,.74,.02);hit.userData={action:'ak'};G.add(hit);CLICKABLE.push(hit);
+  CEO={G,m,B,rq,head:B('head'),blinkAt:2,glance:0,yaw:0,pit:0,talk:0,jaw:0,lid:0,BLINK:-.36,LIDREST:-.2,JAW:.13};
+  const up=new V3(0,1,0),rt=new V3(),fw=new V3(),hp=new V3(),sp=new V3();
+  const tick=()=>{requestAnimationFrame(tick);const c=CEO;if(!c||document.hidden||!c.G.visible)return;const t=performance.now()/1000;
+    const sp3=c.B('spine03');if(sp3){_cx.setFromAxisAngle(rt.set(1,0,0).applyQuaternion(c.G.quaternion),.014*Math.sin(t*1.5));ceoRot(sp3,c.rq.spine03,_cx)}
+    // glance: real direction to the AK display on a fresh report, idle drift otherwise
+    let ty=-.03+.05*Math.sin(t*.21),tp=(c.pitHold!=null?c.pitHold:-.26+.02*Math.sin(t*.37));
+    if(c.glance>t&&AKSCR){c.head.getWorldPosition(hp);AKSCR.getWorldPosition?AKSCR.getWorldPosition(sp):sp.set(.4,.9,-1.01);const d=sp.sub(hp);ty=Math.atan2(d.x,d.z)-c.G.rotation.y;ty=Math.max(-.9,Math.min(.9,ty));tp=Math.max(-.2,Math.min(.45,-Math.atan2(d.y,Math.hypot(d.x,d.z))))}
+    if(c.talk>t){ty=.05*Math.sin(t*.9);tp=-.22+.02*Math.sin(t*1.3)}
+    c.yaw+=(ty-c.yaw)*.07;c.pit+=(tp-c.pit)*.07;
+    const nk=c.B('neck01');rt.set(1,0,0).applyQuaternion(c.G.quaternion);
+    if(nk){_cy.setFromAxisAngle(up,c.yaw*.35);_cx.setFromAxisAngle(rt,c.pit*.35);ceoRot(nk,c.rq.neck01,_cq.copy(_cy).multiply(_cx))}
+    _cy.setFromAxisAngle(up,c.yaw*.65);_cx.setFromAxisAngle(rt,c.pit*.65+.006*Math.sin(t*1.5+.6));ceoRot(c.head,c.rq.head,_cq.copy(_cy).multiply(_cx));
+    // blink
+    let bl=0;if(t>c.blinkAt){const k=(t-c.blinkAt)/.17;bl=k<1?Math.sin(k*Math.PI):0;if(k>=1)c.blinkAt=t+2.4+Math.random()*3.6}
+    for(const s of ['L','R']){const u=c.B('orbicularis03.'+s);if(u){u.quaternion.copy(c.rq['orbicularis03.'+s]);u.rotateX(c.LIDREST+c.BLINK*bl+(c.lidHold||0))}}
+    // talk: jaw follows speech
+    const want=c.talk>t?(.35+.65*Math.abs(Math.sin(t*11.3)*Math.sin(t*4.1+1))):0;c.jaw+=(want-c.jaw)*.35;const j=c.B('jaw');if(j){j.quaternion.copy(c.rq.jaw);j.rotateX(c.JAW*c.jaw+(c.jawHold||0))}
+  };tick();
+  window.__ceo={glance:()=>{CEO.glance=performance.now()/1000+2.4},cam:()=>ceoPose(),talk:s=>{CEO.talk=performance.now()/1000+(s||3)},set:(k,v)=>{CEO[k]=v},sel:()=>selectAK(),look:(p,t)=>glide({pos:new V3(...p),target:new V3(...t)}),blink:()=>{CEO.blinkAt=performance.now()/1000},obj:()=>CEO.m};
+  setVis();shadowDirty=3;updateScene()}).catch(e=>console.warn('ceo glb',e))}
+if(!QS.has('noceo'))makeCEO2();
 GL.loadAsync(RPMURL).then(g=>{RPMG=g;done();TEAMS.forEach(t=>t.staff.forEach(st=>{if(st.seat)makeAgent(st)}));if(QS.has('ceo3d'))try{makeCEO()}catch(e){console.warn('ceo',e)}setVis();startCourier();shadowDirty=3;updateScene()}).catch(e=>{console.warn('staff model',e);done()});
 
 // gestures: role cycles, targets in seat space, crossfaded by smoothing
@@ -1096,7 +1172,7 @@ function stopDrone(){if(!DRONE)return;DRONE=null;cam.fov=22;applyOffset();MODE='
 function droneTick(){if(!DRONE)return;let u=((performance.now()-DRONE.s)/DRONE.d)%1;if(RM)u=Math.floor(u*DRP.length)/DRP.length;cam.position.copy(DRONE.pc.getPointAt(u));ctl.target.copy(DRONE.tc.getPointAt(u))}
 // ---------- buildings ----------
 let BLD='ops';
-function setVis(){const all=MODE==='drone';AGENTS.forEach(a=>{a.G.visible=all||a.st.team.def.bld===BLD})}
+function setVis(){const all=MODE==='drone';AGENTS.forEach(a=>{a.G.visible=all||a.st.team.def.bld===BLD});if(CEO)CEO.G.visible=all||BLD==='ops'}
 function renderDept(){const d=document.getElementById('dept'),demo=d.querySelector('.demo');const rooms=TEAMS.filter(t=>t.def&&t.def.bld===BLD);
   d.innerHTML=(demo?demo.outerHTML:'')+`<button data-bld="ops" class="bld">Ops HQ</button><button data-bld="cre" class="bld">Creative</button><span class="sep"></span><button data-dept="all">Overview</button>`+rooms.map(t=>`<button data-dept="${t.id}">${esc(t.def.short)}</button>`).join('')+(BLD==='ops'?'<button data-dept="ak">AK</button>':'')+`<span class="sep"></span><button data-drone="1" class="drone">✈ Drone</button>`;deptMark()}
 function setBuilding(b){if(DRONE)stopDrone();BLD=b;renderDept();overview()}
