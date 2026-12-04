@@ -280,11 +280,11 @@ const tmo=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
 async function inboxTail(){const a=await tmo(rdR('Cloud Inbox!A1:A3000'),30000,null);if(!a)return[];const n=a.length,from=Math.max(2,n-119);const out=[a[0]||[]];for(let i=from;i<=n;i+=30){const ch=await tmo(rdR(`Cloud Inbox!A${i}:K${Math.min(n,i+29)}`),30000,null);if(!ch)break;out.push(...ch)}return out}
 async function refresh(){
   try{
-    const [jl,pl,od,ib]=await Promise.all([rdR('Job Leads!A1:L4000'),rdR('Platforms!A1:H60'),rdR('AK Orders!A1:E400'),inboxTail().catch(()=>[])]);
+    const jl=await rdR('Job Leads!A1:L4000'),od=await rdR('AK Orders!A1:E400'),pl=await rdR('Platforms!A1:H60').catch(()=>PLAT.length?[[]].concat(PLAT):[[]]),ib=await inboxTail().catch(()=>[]);
     ROWS=jl.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0]),team:teamOf(r),txt:r.join(' · ')})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
     PLAT=pl.slice(1).filter(r=>r[0]);ORD=od.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r[2]);
     INB=ib.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0])})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
-    {const [rg,bd]=await Promise.all([rdR('Agent Registry!A1:J220').catch(()=>null),readBoard().catch(()=>null)]);if(rg)REG=rg.slice(1).filter(r=>r[0]);if(bd)BOARD=bd}
+    {const [rg,bd]=await Promise.all([rdR('Agent Registry!A1:J220').catch(()=>null),tmo(readBoard(),30000,null).catch(()=>null)]);if(rg)REG=rg.slice(1).filter(r=>r[0]);if(bd)BOARD=bd}
     NEED=ROWS.filter(x=>/NEEDS AK|notify AK|AK must|Asim will|ALERT/i.test(x.txt)&&!/APPROVED by AK|REJECTED by AK/i.test(x.txt)&&Date.now()-x.t<3*864e5).slice(0,40);{const nt=ROWS[0]?ROWS[0].t:0;if(window.__lastRT&&nt>window.__lastRT)ceoGlance();window.__lastRT=nt}
     const day=Date.now()-864e5,today=ROWS.filter(x=>x.t>day);
     const waiting=INB.filter(x=>/WAITING/i.test(x.r[9]||'')&&Date.now()-x.t<5*864e5);
@@ -373,7 +373,7 @@ function personCard(s){const t=s.team,l=s.last;return `<div class="item" style="
   <div class="dim" style="margin-top:5px">Team: ${esc(teamLine(t))}</div><div class="row"><button class="btn pri" data-screen="${s.key}">Open screen</button><button class="btn" data-room="${t.id}">Back to room</button><button class="btn" data-order="${esc(t.name)}">Give order</button></div></div>`}
 /* ===== Brain tab (4 Dec 2026): research library + skills the agents follow; the AI chat reads the same tabs ===== */
 let BR={t:0,loading:false,err:'',skills:[],trend:[],scroll:[],comp:[],rules:[]},BTAB='know',BQ='';
-async function rdR(range){let last;for(let i=0;i<3;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const v=await rd(range,ac.signal);clearTimeout(tm);return v}catch(e){clearTimeout(tm);last=e;if(e&&/key/.test(e.code||''))throw e}}throw last&&last.code?last:{code:'timeout'}}
+async function rdR(range){let last;for(let i=0;i<3;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);try{const v=await rd(range,ac.signal);clearTimeout(tm);return v}catch(e){clearTimeout(tm);last=e;if(e&&/key/.test(e.code||''))throw e}}throw last&&last.code?last:{code:'timeout'}}
 async function rdChunks(name,cols,from,to,size){const L=String.fromCharCode(64+cols);let out=[];for(let a=from;a<=to;a+=size){out=out.concat(await rdR(name+'!A'+a+':'+L+Math.min(to,a+size-1)))}return out}
 async function brTail(name,cols,n){const a=await rdR(name+'!A2:A5000');const len=a.length;if(!len)return[];const from=Math.max(2,len+2-n);return(await rdChunks(name,cols,from,len+1,40)).filter(r=>r.join('').trim()).reverse()}
 async function brTailC(name,cols,n,size){const a=await rdR(name+'!A2:A6000');const len=a.length;if(!len)return[];const from=Math.max(2,len+2-n);return (await rdChunks(name,cols,from,len+1,size)).filter(r=>r.join('').trim())}
@@ -1245,7 +1245,7 @@ function makeCEO2(){if(CEO)return;GL.loadAsync(CEOGLB).then(g=>{if(CEO)return;co
   window.__ceo={glance:()=>{CEO.glance=performance.now()/1000+2.4},cam:()=>ceoPose(),talk:s=>{CEO.talk=performance.now()/1000+(s||3)},set:(k,v)=>{CEO[k]=v},sel:()=>selectAK(),look:(p,t)=>glide({pos:new V3(...p),target:new V3(...t)}),blink:()=>{CEO.blinkAt=performance.now()/1000},obj:()=>CEO.m,kctx:t=>kCtx(t)};
   setVis();shadowDirty=3;updateScene()}).catch(e=>console.warn('ceo glb',e))}
 if(!QS.has('noceo'))makeCEO2();
-setTimeout(()=>{try{loadBrain()}catch(e){}},20000);
+setTimeout(function kb(){if(!LAST_OK)return setTimeout(kb,15000);try{loadBrain()}catch(e){}},45000);
 GL.loadAsync(RPMURL).then(g=>{RPMG=g;done();TEAMS.forEach(t=>t.staff.forEach(st=>{if(st.seat)makeAgent(st)}));if(QS.has('ceo3d'))try{makeCEO()}catch(e){console.warn('ceo',e)}setVis();startCourier();shadowDirty=3;updateScene()}).catch(e=>{console.warn('staff model',e);done()});
 
 // gestures: role cycles, targets in seat space, crossfaded by smoothing
@@ -1464,7 +1464,7 @@ document.getElementById('grab').onclick=()=>{document.getElementById('side').cla
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('install').style.display='inline-flex'});
 document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('install').style.display='none'}else toast('On iPhone: Share > Add to Home Screen. On Android/PC: browser menu > Install app.')};
 if(!matchMedia('(display-mode: standalone)').matches)document.getElementById('install').style.display='inline-flex';
-refresh();tmo(aiStatus(),15000).then(()=>paint());setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
+let REFRESHING=false;const refreshSafe=async()=>{if(REFRESHING)return;REFRESHING=true;try{await refresh()}finally{REFRESHING=false}};refreshSafe().then(()=>tmo(aiStatus(),20000)).then(()=>paint());setInterval(refreshSafe,90000);setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
