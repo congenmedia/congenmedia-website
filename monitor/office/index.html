@@ -53,6 +53,16 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 #load{position:fixed;left:12px;bottom:12px;z-index:5;padding:8px 11px;font-size:12px}
 #keybox{position:fixed;inset:0;z-index:50;background:rgba(6,6,12,.92);display:none;align-items:center;justify-content:center}
 #keybox .glass{padding:20px;width:min(420px,92vw)}
+@media (max-width:820px){
+ #mnav{display:flex}
+ body.mv-ui #lbls,body.mv-ui #dept{display:none!important}
+ body.mv-ui #c3{opacity:0;pointer-events:none}
+ body.mv-ui #side{position:fixed!important;left:0;right:0;top:var(--hh,112px);bottom:0;height:auto!important;max-height:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+ body.mv-ui #grab{display:none}
+ body.mv-ui #top{border-radius:0;left:0;right:0;top:0}
+ body.mv-3d #side{display:none!important}
+ body.mv-3d #dept{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+}
 @media (max-width:820px){#side{top:auto;height:42vh}.kpi{min-width:62px}#load{display:none}}
 
 #load{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 40%,#1a1530,#08080d 70%);transition:opacity .6s;font-family:Inter,Arial,sans-serif}
@@ -182,6 +192,10 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 .svroles div{display:flex;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid #1d2230;font-size:11.5px}.svroles span:last-child{margin-left:auto;color:#8a91a5;font-size:10.5px}
 #sv-main a{color:#9DB8FF}
 @media (max-width:820px){#scrv{left:8px;right:8px;width:auto;top:8px;height:calc(58vh - 70px)}#sv-side{display:none}}
+#mnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;background:#0b0b12;border-top:1px solid var(--line);padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+#mnav button{flex:1;background:#15151f;border:1px solid var(--line);color:var(--ink);font:600 13px/1 inherit;padding:11px 8px;border-radius:12px}
+#mnav button.on{background:#6d35e6;border-color:#6d35e6;color:#fff}
+@media (max-width:820px){#mnav{display:flex!important}}
 </style>
 </head>
 <body>
@@ -197,6 +211,7 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
     <div class="kpi" style="min-width:170px"><b>$5,000 goal</b><span id="k-days">by 18 Dec</span><div class="bar"><i style="width:2%"></i></div></div>
   </div>
 </div>
+<div id="mnav"><button data-mv="ui" class="on">☰ Console</button><button data-mv="3d">▣ Office 3D</button></div>
 <div id="side" class="glass">
   <div id="grab" title="Resize"></div><div class="tabs" id="tabs">
     <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button><button data-t="brain">Knowledge</button><button data-t="money" style="color:#facc15">Money</button><button class="ico" id="pexp" title="Wider panel">⤢</button><button class="ico" id="pcol" title="Hide panel">✕</button>
@@ -1457,7 +1472,14 @@ const CP=[[1.25,.35,1.5],[8.1,-.05,0],[10.6,-.05,0],[13.3,-.05,0],[20.4,.95,3.5]
 let COUR=null;window.__cour=()=>COUR;
 /* phone: while the sheet is open full height the 3D is hidden behind it, so stop drawing it (4 Dec) */
 const isPhone=()=>matchMedia('(max-width:820px)').matches;
-function sheetHidesScene(){return isPhone()&&document.getElementById('side').classList.contains('tall')&&!document.getElementById('side').classList.contains('hidden')}
+function sheetHidesScene(){return isPhone()&&!document.body.classList.contains('mv-3d')}
+function setMV(v){document.body.classList.toggle('mv-ui',v==='ui');document.body.classList.toggle('mv-3d',v==='3d');[...document.querySelectorAll('#mnav button')].forEach(b=>b.classList.toggle('on',b.dataset.mv===v));try{store.set('cg-mv',v)}catch(e){}
+ const t=document.getElementById('top');if(t)document.documentElement.style.setProperty('--hh',(t.getBoundingClientRect().height+8)+'px');
+ if(v==='3d')setTimeout(()=>{try{view()}catch(e){}},30)}
+function initMV(){if(!isPhone()){document.body.classList.remove('mv-ui','mv-3d');return}
+ document.querySelectorAll('#mnav button').forEach(b=>b.onclick=()=>setMV(b.dataset.mv));
+ setMV((()=>{try{return store.get('cg-mv')||'ui'}catch(e){return 'ui'}})())}
+addEventListener('resize',()=>{try{initMV()}catch(e){}});try{initMV()}catch(e){console.warn('mv',e)}
 async function startCourier(){try{
   const l={top:'#2d3a4f',bot:'#2a2c31',skin:'#c68e63',hair:'#1a1410',style:'short',s:1};const m=SkeletonUtils.clone(RPMG.scene);applyLook(m,l);const G=new THREE.Group();G.add(m);S.add(G);hair(m.getObjectByName('Head'),l);
   const fold=new THREE.Mesh(BOX(),M.cork);fold.scale.set(.22,.3,.02);fold.position.set(0,.12,.04);m.getObjectByName('RightHand').add(fold);
