@@ -98,6 +98,26 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 #dept .demo{flex:none;background:#E5484D;color:#fff;font:700 11px Inter,Arial,sans-serif;padding:7px 10px;border-radius:9px;text-decoration:none;margin-right:4px}
 .flash{animation:fl 1.6s}@keyframes fl{0%,60%{box-shadow:0 0 0 2px #F5A524}100%{box-shadow:none}}
 #demobar{display:none!important}
+/* ===== phone layout (4 Dec 2026): readable sizes, no blur (smooth scroll), stacked chat box ===== */
+@media (max-width:820px){
+ .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0e0e16!important;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+ .lb,.lbl .room{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,16,14,.94)}
+ .lb{font-size:11px;padding:4px 8px}.lb b{font-size:11.5px}.lb small{display:none}.lb .iss{margin-left:5px}
+ #top{left:6px!important;right:6px!important;top:6px!important;padding:8px 9px;gap:7px}#top #install,#top .brand .btn{padding:5px 8px;font-size:11px}
+ .kpi{min-width:104px;padding:7px 9px}.kpi b,.kpi .v{font-size:19px}
+ #side{left:6px;right:6px;bottom:6px;height:48vh;border-radius:16px}#side.tall{height:calc(100vh - 12px);height:calc(100dvh - 12px)}
+ #grab{width:56px;height:6px;margin:8px auto 2px}
+ .tabs{gap:4px;padding:6px 8px}.tabs button{font-size:13px;padding:9px 11px}
+ #pane{padding:10px 10px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .item{font-size:14px;line-height:1.5;padding:11px 12px}.item .h{font-size:14px}.msg{font-size:14.5px;max-width:96%}.md{font-size:14.5px}
+ .dim{font-size:12.5px}h4{font-size:14.5px}.btn{min-height:36px;font-size:13px;padding:8px 11px}
+ #quick button{font-size:12.5px;padding:8px 12px}
+ #chatbox{flex-wrap:wrap;gap:6px;padding:8px}#chatbox select{flex:1 1 40%;width:auto!important;min-width:0;font-size:14px;padding:8px}
+ #chatbox textarea{flex:1 1 60%;font-size:16px;min-height:46px;height:46px}#chatbox #csend{min-height:46px;padding:0 16px;font-size:14px}
+ input,select,textarea{font-size:16px}.chatbar select{font-size:14px}
+ #dept{left:6px!important;right:6px!important;bottom:calc(48vh + 12px)!important;padding:4px}#dept button{font-size:12.5px;padding:8px 11px}#side.tall~#dept{display:none!important}#side.tall{z-index:8}
+ #scrv{left:6px;right:6px;top:6px;height:calc(52vh - 66px)}
+}
 @media (max-width:820px){#dept{left:8px;right:8px;bottom:calc(42vh + 14px)}#side.tall~#dept{bottom:calc(86vh + 14px)}}
 .chatbar{display:flex;gap:6px;margin:-10px -11px 9px;padding:9px 11px 8px;align-items:center;position:sticky;top:-10px;z-index:2;background:rgba(14,14,22,.96);border-bottom:1px solid var(--line)}.chatbar select{flex:1;min-width:0;padding:7px}.chatbar .btn{white-space:nowrap}
 #dept .sep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px;flex:none}#dept button.bld{font-weight:700}#dept button.drone{color:#9fd3ff}#dept button.drone.on{background:rgba(0,144,255,.35);color:#fff}
@@ -143,7 +163,7 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
     <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button><button data-t="brain">Knowledge</button><button data-t="money" style="color:#facc15">Money</button><button class="ico" id="pexp" title="Wider panel">⤢</button><button class="ico" id="pcol" title="Hide panel">✕</button>
   </div>
   <div id="pane"></div>
-  <div id="quick"></div><div id="chatbox"><select id="cmodel" style="width:128px;flex:none"><option value="">Gemini · free</option><option value="claude-sonnet-5-5">Claude Sonnet</option><option value="claude-opus-5-5">Claude Opus</option><option value="claude-haiku-5-5">Claude Haiku</option><option value="claude-fable-5-2">Claude Fable</option><option value="chatgpt">ChatGPT · API key</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
+  <div id="quick"></div><div id="chatbox"><select id="cmode" title="What the AI should do" style="width:84px;flex:none"><option value="">Chat</option><option value="web">Web search</option><option value="image">Image</option><option value="video">Video</option></select><select id="cmodel" style="width:128px;flex:none"><option value="">Gemini · free</option><option value="claude-sonnet-5-5">Claude Sonnet</option><option value="claude-opus-5-5">Claude Opus</option><option value="claude-haiku-5-5">Claude Haiku</option><option value="claude-fable-5-2">Claude Fable</option><option value="chatgpt">ChatGPT · API key</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
 </div>
 <div id="load"><img src="../monitor-app/icon-192.png" alt=""><b>Con-Gen HQ</b><span id="loadt">Loading the office…</span><div class="bar" style="width:220px"><i id="loadb" style="width:4%"></i></div></div>
 <button id="popen" class="glass" style="display:none">HQ panel <span class="n" id="n-float" style="display:none"></span></button>
@@ -200,8 +220,8 @@ const TEAMS=[
   staff:[['dm-sender','DM Sender','Sends approved outreach DMs','type',/DM SENT|OUTREACH/i],['dm-replier','DM Replier','Replies to Instagram and WhatsApp DMs','type',/REPLIED|REPLY/i],['brand-auditor','Brand Auditor','Audits brand pages and compares layouts','mouse',/AUDIT/i],['sample-maker','Sample Maker','Makes free sample reels and covers','stylus',/SAMPLE|COVER/i]]},
  {id:'fl',name:'Team Freelance Platforms',tag:/TEAM-FL/i,legacy:/twine|freelancer|contra|fiverr|upwork/i,color:0x3E63DD,css:'#3E63DD',where:'Cloud + PC browser',sched:'Even hours at :25',mins:[25],step:2,par:0,cad:120,inbox:'https://www.twine.net/messages',job:'https://www.freelancer.com/search/projects?q=video%20editing',
   staff:[['inbox-agent','Inbox Agent','Answers platform messages','type',/REPLIED|MESSAGE|INBOX/i],['twine-agent','Twine Agent','Applies on Twine','type',/TWINE/i],['freelancer-agent','Freelancer Agent','Bids on Freelancer.com','type',/FREELANCER/i],['contra-fiverr-agent','Contra/Fiverr Agent','Runs Contra, Fiverr and Upwork','mouse',/CONTRA|FIVERR|UPWORK/i]]},
- {id:'money',name:'Money Department',tag:/TEAM-MONEY/i,legacy:/^\u0000$/,color:0xEAB308,css:'#EAB308',where:'Cloud only · no PC',sched:'Every 2 h at :52',mins:[52],step:2,par:0,cad:120,inbox:SHEET,job:SHEET,
-  staff:[['revenue-chief','Revenue Chief','Ranks every opportunity by weighted $ and runs the $200 sprint','mouse',/MONEY|SPRINT|REVENUE|EARNED|WON/i],['deal-closer','Deal Closer','Replies to warm leads and sends proposals','type',/PROPOSAL|REPLIED|CLOSE|OFFER/i],['hunter','High-Ticket Hunter','Finds fast-paying jobs and clients','type',/APPLIED|FOUND|JOB|HIRING/i]]},
+ {id:'money',name:'Money Department',tag:/TEAM-MONEY/i,legacy:/^\u0000$/,color:0xEAB308,css:'#EAB308',where:'Cloud only · no PC',sched:'Every 3 h at :12',mins:[12],step:3,par:0,cad:180,inbox:SHEET,job:SHEET,
+  staff:[['revenue-chief','Revenue Chief','Ranks every opportunity by weighted $ and runs the $200 sprint','mouse',/MONEY|SPRINT|REVENUE|EARNED|WON/i],['hunter','High-Ticket Hunter','Finds fast-paying jobs and makes a sample for each','type',/APPLIED|FOUND|JOB|HIRING|SAMPLE/i],['offer-architect','Offer & Pricing Architect','Named offers and paid starters','write',/OFFER|PRICE|PACKAGE|STARTER/i],['deal-closer','Deal Closer','Replies to warm leads and sends proposals','type',/PROPOSAL|REPLIED|CLOSE/i],['upsell','Upsell & Retention','Past clients, retainers, check-ins','type',/UPSELL|RETAINER|RETENTION|PAST CLIENT/i],['partners','Partnerships & White-label','Agencies that outsource editing','type',/PARTNER|WHITE.?LABEL|AGENCY|REFERRAL/i],['products','Digital Products','Builds sellable packs and stock uploads','stylus',/PRODUCT|PACK|TEMPLATE|PAYHIP|KO-?FI|GUMROAD|STOCK/i],['radar','Money Radar','Clipping, contests, bounties, new channels','watch',/RADAR|CLIP|CONTEST|BOUNTY|IDEA|CHANNEL/i],['analyst','Revenue Analyst','Pipeline, weighted $, earned $','mouse',/PIPELINE|WEIGHTED|ANALYST|FORECAST|EARNED/i]]},
  {id:'mail',name:'Team Email + Cloud Watch',tag:/TEAM-EMAIL|TEAM-CLOUD/i,legacy:/^email$/i,color:0x30A46C,css:'#30A46C',where:'Cloud only · every 5 min',sched:'Watch every 5 min · replies hourly',mins:[0,5,10,15,20,25,30,35,40,45,50,55],step:1,cad:5,inbox:'https://mail.google.com/mail/u/1/#inbox',job:SHEET,
   staff:[['alert-agent','Alert Agent','Raises client-reply alerts','mouse',/ALERT|NEEDS AK|NOTIFY/i],['cloud-watch','Cloud Watch','Checks Gmail every 5 minutes','watch',/TEAM-CLOUD|WATCH|CHECKED/i],['email-responder','Email Responder','Drafts and sends email replies','write',/TEAM-EMAIL|REPLIED|DRAFT|SENT/i]]}
 ];
@@ -272,19 +292,26 @@ function computeStatus(){const now=Date.now();TEAMS.forEach(t=>{t.staff.forEach(
     t.staff.forEach(s=>{const sa=s.last?(now-s.last.t)/6e4:1e9;s.status=t.status==='off'?'off':t.status==='stale'?'stale':sa<45?'active':t.status==='work'?'idle':'rest'})});regStatus()}
 
 function pkt(){return new Date(Date.now()+5*3600e3)}
-function nextRun(t){const n=pkt();for(let add=0;add<60*26;add++){const d=new Date(n.getTime()+add*6e4),h=d.getUTCHours(),m=d.getUTCMinutes();if(add>0&&t.mins.includes(m)&&(t.step===1||h%2===t.par))return add}return 60}
+function nextRun(t){const n=pkt();for(let add=0;add<60*26;add++){const d=new Date(n.getTime()+add*6e4),h=d.getUTCHours(),m=d.getUTCMinutes();if(add>0&&t.mins.includes(m)&&(t.step===1||h%(t.step||2)===t.par))return add}return 60}
 function parseT(s){if(!s)return null;s=String(s).trim();let m=s.match(/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2}):(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-5,+m[5]);m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],7);const d=Date.parse(s);return isNaN(d)?null:d}
 function teamOf(row){const j=row.join(' | ');for(const t of TEAMS)if(t.tag.test(j))return t;const p=String(row[1]||'');for(const t of TEAMS)if(t.legacy.test(p))return t;return null}
 let ROWS=[],PLAT=[],ORD=[],NEED=[],INB=[],AI={};
 const tmo=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
 async function inboxTail(){const a=await tmo(rdR('Cloud Inbox!A1:A3000'),30000,null);if(!a)return[];const n=a.length,from=Math.max(2,n-119);const out=[a[0]||[]];for(let i=from;i<=n;i+=30){const ch=await tmo(rdR(`Cloud Inbox!A${i}:K${Math.min(n,i+29)}`),30000,null);if(!ch)break;out.push(...ch)}return out}
-async function refresh(){
+/* registry + board load in the background so a slow read never blocks the page (4 Dec fix) */
+let RB_BUSY=false;
+function regBoardBg(){if(RB_BUSY)return;RB_BUSY=true;Promise.all([rdR('Agent Registry!A1:J220').catch(()=>null),tmo(readBoard(),30000,null).catch(()=>null)]).then(([rg,bd])=>{
+  if(rg){REG=rg.slice(1).filter(r=>r[0]);try{const c=JSON.parse(store.get('cg-cache')||'null');if(c){c.rg=rg;store.set('cg-cache',JSON.stringify(c))}}catch(e){}}if(bd)BOARD=bd;
+  try{computeStatus();const ae=document.activeElement,pn=document.getElementById('pane');if(TAB!=='chat'&&!(ae&&pn.contains(ae)&&/TEXTAREA|INPUT/.test(ae.tagName)))paint();updateScene()}catch(e){}}).finally(()=>{RB_BUSY=false})}
+async function refresh(fromCache){
   try{
-    const jl=await rdR('Job Leads!A1:L4000'),od=await rdR('AK Orders!A1:E400'),pl=await rdR('Platforms!A1:H60').catch(()=>PLAT.length?[[]].concat(PLAT):[[]]),ib=await inboxTail().catch(()=>[]);
+    let jl,od,pl,ib,C=null;
+    if(fromCache){try{C=JSON.parse(store.get('cg-cache')||'null')}catch(e){}if(!C||!C.jl)return;jl=C.jl;od=C.od||[[]];pl=C.pl||[[]];ib=C.ib||[[]];if(C.rg&&!REG.length)REG=C.rg.slice(1).filter(r=>r[0])}
+    else{jl=await rdR('Job Leads!A1:L4000');od=await rdR('AK Orders!A1:E400');pl=await rdR('Platforms!A1:H60').catch(()=>PLAT.length?[[]].concat(PLAT):[[]]);ib=await inboxTail().catch(()=>[])}
     ROWS=jl.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0]),team:teamOf(r),txt:r.join(' · ')})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
     PLAT=pl.slice(1).filter(r=>r[0]);ORD=od.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r[2]);
     INB=ib.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0])})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
-    {const [rg,bd]=await Promise.all([rdR('Agent Registry!A1:J220').catch(()=>null),tmo(readBoard(),30000,null).catch(()=>null)]);if(rg)REG=rg.slice(1).filter(r=>r[0]);if(bd)BOARD=bd}
+    if(!fromCache){regBoardBg();if(!DEMO)try{const keep=JSON.parse(store.get('cg-cache')||'null');store.set('cg-cache',JSON.stringify({t:Date.now(),jl,od,pl,ib,rg:keep&&keep.rg}))}catch(e){}}
     NEED=ROWS.filter(x=>/NEEDS AK|notify AK|AK must|Asim will|ALERT/i.test(x.txt)&&!/APPROVED by AK|REJECTED by AK/i.test(x.txt)&&Date.now()-x.t<3*864e5).slice(0,40);{const nt=ROWS[0]?ROWS[0].t:0;if(window.__lastRT&&nt>window.__lastRT)ceoGlance();window.__lastRT=nt}
     const day=Date.now()-864e5,today=ROWS.filter(x=>x.t>day);
     const waiting=INB.filter(x=>/WAITING/i.test(x.r[9]||'')&&Date.now()-x.t<5*864e5);
@@ -294,11 +321,11 @@ async function refresh(){
     setK('k-app',today.filter(x=>/APPLIED/i.test(x.txt)).length);
     setK('k-dm',today.filter(x=>/DM SENT|audit/i.test(x.txt)).length);
     document.getElementById('k-days').textContent=Math.max(0,Math.ceil((Date.UTC(2026,11,18,19)-Date.now())/864e5))+' days left · 18 Dec';
-    TEAMS.forEach(t=>{t.last=ROWS.find(x=>x.team===t)||null});OFFLINE=false;LAST_OK=Date.now();computeStatus();
-    notifyNew(waiting);
-    document.getElementById('clock').textContent='Live · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+(AI.lastWatch?' · cloud watch '+AI.lastWatch.split(' · ')[0].slice(11):'');
+    TEAMS.forEach(t=>{t.last=ROWS.find(x=>x.team===t)||null});OFFLINE=false;if(!fromCache)LAST_OK=Date.now();computeStatus();
+    if(!fromCache)notifyNew(waiting);
+    if(fromCache){document.getElementById('clock').textContent='Saved '+new Date(C.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' · updating…'}else document.getElementById('clock').textContent='Live · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+(AI.lastWatch?' · cloud watch '+AI.lastWatch.split(' · ')[0].slice(11):'');
     {const ae=document.activeElement,pn=document.getElementById('pane');if(TAB!=='chat'&&!(ae&&pn.contains(ae)&&/TEXTAREA|INPUT/.test(ae.tagName)))paint()}updateScene();
-  }catch(e){if(e&&e.code==='need_key')return;OFFLINE=true;computeStatus();try{updateScene();if(TAB!=='chat')paint()}catch(x){}document.getElementById('clock').textContent='Could not reach the sheet ('+(e.code||e.message||'error')+')';console.error(e)}
+  }catch(e){if(fromCache)return;if(e&&e.code==='need_key')return;OFFLINE=true;computeStatus();try{updateScene();if(TAB!=='chat')paint()}catch(x){}document.getElementById('clock').textContent='Could not reach the sheet ('+(e.code||e.message||'error')+')';console.error(e)}
 }
 let seenWait=null;
 function notifyNew(w){const ids=new Set(w.map(x=>x.r[10]||x.r[0]+x.r[3]));if(seenWait){for(const x of w){const id=x.r[10]||x.r[0]+x.r[3];if(!seenWait.has(id)&&'Notification'in window&&Notification.permission==='granted')new Notification('Reply waiting: '+String(x.r[3]).replace(/<.*>/,''),{body:x.r[2]+' · '+x.r[4],icon:'../monitor-app/icon-192.png'})}}seenWait=ids}
@@ -344,7 +371,7 @@ function paint(){
 
     if(!DEMO&&AI.ok&&!AI.ai&&!AI.claude)h+=`<div class="item"><div class="h">Turn on the free AI</div><div class="dim">One time: open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> with congenmedia@gmail.com, click “Create API key”, copy it, paste it here. It stays inside your Google script, never in the browser.</div><input id="aikey" type="password" placeholder="Paste free Gemini API key" style="margin-top:7px"><div class="row"><button class="btn pri" id="aisave">Save key</button></div></div>`;
     if(!CHAT.length)h+=`<div class="item" style="font-size:12.5px"><div class="h">Con-Gen HQ assistant</div><div class="dim">Ask about the agents or draft orders. An order is only a draft until you press Give order. Emails are drafted here and go out only when you press Send. Client-reply alerts go to ${esc(AI.alertTo||'your email')} within 5 min.</div></div>`;
-    const base=Math.max(0,CHAT.length-40);h+=CHAT.slice(-40).map((m,ii)=>{const i=base+ii;if(m.role==='brief')return renderBrief(m);return `<div class="msg ${m.role==='me'?'me':'ai'}">${m.role!=='me'&&m.text!=='…'?'<div class="ailbl">AI-generated · check before acting</div>':''}${m.role==='me'?esc(m.text):m.text==='…'?'<span class="dots"><i></i><i></i><i></i></span>':'<div class="md">'+md(m.text)+'</div>'}${m.role==='me'?`<div class="row" style="margin-top:6px"><button class="btn" style="padding:4px 8px;font-size:11px" data-gpt="${i}">Ask in ChatGPT app</button><button class="btn" style="padding:4px 8px;font-size:11px" data-gem="${i}">Ask in Gemini app</button></div>`:''}${m.role!=='me'&&String(m.text).length>40?`<div class="row">${/```html/i.test(m.text)?`<button class="btn" data-prev="${i}">Open preview</button>`:''}<button class="btn" data-ccopy="${i}">Copy</button>${m.ksaved?'<span class="dim" style="font-size:10.5px;align-self:center">In Knowledge ✓</span>':`<button class="btn" data-ksave="${i}">Save to Knowledge</button>`}${m.model?`<span class="dim" style="font-size:10.5px;align-self:center">${esc(m.model)}</span>`:''}</div>`:''}${(m.orders||[]).map((o,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Order draft · ${esc(o.team||'ALL')}</div>${esc(o.text||'')}<div class="row">${o.sent?'<span class="dim">Given ✓</span>':`<button class="btn pri" data-gord="${i}-${j}">Give order</button><span class="dim" style="font-size:11px;align-self:center">draft · not sent</span>`}</div></div>`).join('')}${(m.emails||[]).map((e,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Email draft</div><input data-et="${i}-${j}" value="${esc(e.to||'')}" placeholder="To"><input data-es="${i}-${j}" value="${esc(e.subject||'')}" placeholder="Subject" style="margin-top:5px"><textarea data-eb="${i}-${j}" style="margin-top:5px">${esc(e.body||'')}</textarea><div class="row">${e.sent?'<span class="chip" style="background:#30A46C33;color:#30A46C">Sent</span>':`<button class="btn pri" data-esend="${i}-${j}">Send</button>`}</div></div>`).join('')}</div>`}).join('');
+    const base=Math.max(0,CHAT.length-40);h+=CHAT.slice(-40).map((m,ii)=>{const i=base+ii;if(m.role==='brief')return renderBrief(m);return `<div class="msg ${m.role==='me'?'me':'ai'}">${m.role!=='me'&&m.text!=='…'?'<div class="ailbl">AI-generated · check before acting</div>':''}${m.role==='me'?esc(m.text):m.text==='…'?'<span class="dots"><i></i><i></i><i></i></span>':'<div class="md">'+md(m.text)+'</div>'+chatExtra(m,i)}${m.role==='me'?`<div class="row" style="margin-top:6px"><button class="btn" style="padding:4px 8px;font-size:11px" data-gpt="${i}">Ask in ChatGPT app</button><button class="btn" style="padding:4px 8px;font-size:11px" data-gem="${i}">Ask in Gemini app</button></div>`:''}${m.role!=='me'&&String(m.text).length>40?`<div class="row">${/```html/i.test(m.text)?`<button class="btn" data-prev="${i}">Open preview</button>`:''}<button class="btn" data-ccopy="${i}">Copy</button>${m.ksaved?'<span class="dim" style="font-size:10.5px;align-self:center">In Knowledge ✓</span>':`<button class="btn" data-ksave="${i}">Save to Knowledge</button>`}${m.model?`<span class="dim" style="font-size:10.5px;align-self:center">${esc(m.model)}</span>`:''}</div>`:''}${(m.orders||[]).map((o,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Order draft · ${esc(o.team||'ALL')}</div>${esc(o.text||'')}<div class="row">${o.sent?'<span class="dim">Given ✓</span>':`<button class="btn pri" data-gord="${i}-${j}">Give order</button><span class="dim" style="font-size:11px;align-self:center">draft · not sent</span>`}</div></div>`).join('')}${(m.emails||[]).map((e,j)=>`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">Email draft</div><input data-et="${i}-${j}" value="${esc(e.to||'')}" placeholder="To"><input data-es="${i}-${j}" value="${esc(e.subject||'')}" placeholder="Subject" style="margin-top:5px"><textarea data-eb="${i}-${j}" style="margin-top:5px">${esc(e.body||'')}</textarea><div class="row">${e.sent?'<span class="chip" style="background:#30A46C33;color:#30A46C">Sent</span>':`<button class="btn pri" data-esend="${i}-${j}">Send</button>`}</div></div>`).join('')}</div>`}).join('');
   }
   if(TAB==='inbox'){h+=`<div class="row" style="margin:0 0 8px"><button class="btn" id="watchnow">Check Gmail now</button>${'Notification'in window&&Notification.permission!=='granted'?'<button class="btn" id="notif">Turn on pop-up alerts</button>':''}<span class="dim" style="font-size:11px;align-self:center">${esc(AI.lastWatch||'')}</span></div>`;
     h+=INB.slice(0,60).map(inboxCard).join('')||'<p class="dim">Nothing caught yet. The cloud watch checks Gmail every 5 minutes.</p>'}
@@ -373,7 +400,7 @@ function personCard(s){const t=s.team,l=s.last;return `<div class="item" style="
   <div class="dim" style="margin-top:5px">Team: ${esc(teamLine(t))}</div><div class="row"><button class="btn pri" data-screen="${s.key}">Open screen</button><button class="btn" data-room="${t.id}">Back to room</button><button class="btn" data-order="${esc(t.name)}">Give order</button></div></div>`}
 /* ===== Brain tab (4 Dec 2026): research library + skills the agents follow; the AI chat reads the same tabs ===== */
 let BR={t:0,loading:false,err:'',skills:[],trend:[],scroll:[],comp:[],rules:[]},BTAB='know',BQ='';
-async function rdR(range){let last;for(let i=0;i<3;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);try{const v=await rd(range,ac.signal);clearTimeout(tm);return v}catch(e){clearTimeout(tm);last=e;if(e&&/key/.test(e.code||''))throw e}}throw last&&last.code?last:{code:'timeout'}}
+async function rdR(range){let last;for(let i=0;i<3;i++){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),15000);try{const v=await rd(range,ac.signal);clearTimeout(tm);return v}catch(e){clearTimeout(tm);last=e;if(e&&/key/.test(e.code||''))throw e}}throw last&&last.code?last:{code:'timeout'}}
 async function rdChunks(name,cols,from,to,size){const L=String.fromCharCode(64+cols);let out=[];for(let a=from;a<=to;a+=size){out=out.concat(await rdR(name+'!A'+a+':'+L+Math.min(to,a+size-1)))}return out}
 async function brTail(name,cols,n){const a=await rdR(name+'!A2:A5000');const len=a.length;if(!len)return[];const from=Math.max(2,len+2-n);return(await rdChunks(name,cols,from,len+1,40)).filter(r=>r.join('').trim()).reverse()}
 async function brTailC(name,cols,n,size){const a=await rdR(name+'!A2:A6000');const len=a.length;if(!len)return[];const from=Math.max(2,len+2-n);return (await rdChunks(name,cols,from,len+1,size)).filter(r=>r.join('').trim())}
@@ -422,7 +449,7 @@ function moneyPane(){if(!MON.t&&!MON.loading)loadMoney();const R=MON.rows,sprint
   const st=['FOUND','QUALIFIED','PITCHED','PROPOSAL','WON','LOST'],by={};R.forEach(r=>{const k=String(r[9]||'').toUpperCase().split(/[\s·-]/)[0];if(st.includes(k))by[k]=(by[k]||0)+1});
   const pct=(v,g)=>Math.min(100,Math.round(v/g*100));
   const ag=REG.filter(r=>/money/i.test(r[2]||''));
-  let h=`<div class="brh"><div><b style="color:#facc15">Money Department</b> <span class="dim">revenue team · runs in the cloud every 2 h · rules SK80-SK92</span></div><button class="btn" id="monref" style="padding:3px 9px;font-size:11px">${MON.loading?'Loading…':'Refresh'}</button></div>${MON.err?`<div style="color:#F5A524;font-size:11.5px">Money Desk could not be read (${esc(MON.err)}).</div>`:''}
+  let h=`<div class="brh"><div><b style="color:#facc15">Money Department</b> <span class="dim">revenue team · runs in the cloud every 3 h · rules SK80-SK93</span></div><button class="btn" id="monref" style="padding:3px 9px;font-size:11px">${MON.loading?'Loading…':'Refresh'}</button></div>${MON.err?`<div style="color:#F5A524;font-size:11.5px">Money Desk could not be read (${esc(MON.err)}).</div>`:''}
   <div class="mgoal"><div><b>$${earned.toLocaleString()}</b> earned <span class="dim">of $200 sprint · by Sat 6 Dec</span></div><i style="width:${pct(earned,200)}%"></i></div>
   <div class="mgoal"><div><b>$${earned.toLocaleString()}</b> <span class="dim">of $5,000 · by 18 Dec</span><span style="float:right" class="dim">$${Math.round(wt).toLocaleString()} weighted in play</span></div><i style="width:${pct(earned,5000)}%;background:#a78bfa"></i></div>
   ${sprint&&sprint[13]?`<div class="item" style="border-color:#facc1555"><div class="h">Sprint status <span class="t">${esc(sprint[0]||'')}</span></div>${esc(String(sprint[13]).slice(0,400))}</div>`:''}
@@ -732,7 +759,45 @@ document.getElementById('pane').addEventListener('click',async e=>{
     b.disabled=true;b.textContent='Sending…';const r=await api({op:'sendmail',confirm:true,to:em.to,subject:em.subject,body:em.body,threadId:em.threadId||''}).catch(()=>({error:'net'}));
     if(r.ok){em.sent=true;toast('Email sent ✓');saveChats();paint()}else b.textContent='Failed: '+r.error}
 });
+/* ===== 4 Dec: chat extras (web sources, images, video prompts) + agent controls from chat ===== */
+function imgURL(p,seed){return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=1024&height=1024&nologo=true&seed='+(seed||Math.floor(Math.random()*1e6))}
+function chatExtra(m,i){let h='';
+  if(m.img)h+=`<div class="cimg"><img src="${esc(m.img)}" alt="Generated image" loading="lazy" style="width:100%;border-radius:10px;margin-top:6px;background:#111;min-height:120px"><div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(m.img)}">Open / download</a><button class="btn" data-again="${i}">Another version</button><button class="btn" data-gemp="${i}">Make in Gemini app</button></div><div class="dim" style="font-size:10.5px">Free image AI (no key). For the best quality use Gemini app (your Pro plan).</div></div>`;
+  if(m.vprompt)h+=`<div class="row"><button class="btn pri" data-gemp="${i}">Make video in Gemini (Veo)</button><button class="btn" data-ccopy="${i}">Copy prompt</button></div><div class="dim" style="font-size:10.5px">Prompt is copied; paste it in Gemini, choose Video. Your Gemini Pro plan makes the video.</div>`;
+  if(m.src&&m.src.length)h+=`<div class="dim" style="font-size:11px;margin-top:6px">Sources: `+m.src.slice(0,6).map(s=>`<a target="_blank" rel="noopener" href="${esc(s.uri||s.url||'')}">${esc(String(s.title||s.uri||'link').slice(0,60))}</a>`).join(' · ')+`</div>`;
+  (m.ctl||[]).forEach((c,j)=>{h+=`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">${esc(c.label)}</div>${esc(c.agent.name)} · ${esc(c.agent.team)}${c.text?'<br>'+esc(c.text):''}<div class="row">${c.done?'<span class="dim">Done ✓</span>':`<button class="btn pri" data-ctlgo="${i}-${j}">Confirm</button><span class="dim" style="font-size:11px;align-self:center">not done until you confirm</span>`}</div></div>`});
+  return h}
+function allAgents(){const out=[],seen=new Set();TEAMS.forEach(t=>t.staff.forEach(s=>{const k=(s.name||'').toLowerCase();if(seen.has(k+t.name))return;seen.add(k+t.name);const r=REG.find(q=>q[0]===s.id||String(q[1]||'').toLowerCase()===k);out.push({name:s.name,id:r?r[0]:s.id,team:t.name})}));
+  REG.forEach(r=>{const k=String(r[1]||'').toLowerCase();if(!k||out.some(a=>a.name.toLowerCase()===k))return;const t=TEAMS.find(x=>x.dept&&x.dept.test(r[2]||''));out.push({name:r[1],id:r[0],team:t?t.name:String(r[2]||'ALL')})});return out}
+function findAgent(q){q=String(q||'').toLowerCase().replace(/[^a-z0-9& -]/g,' ').replace(/\b(agent|ko|the|team)\b/g,' ').replace(/\s+/g,' ').trim();if(!q)return null;const A=allAgents();
+  return A.find(a=>a.id.toLowerCase()===q)||A.find(a=>a.name.toLowerCase()===q)||A.find(a=>a.name.toLowerCase().includes(q))||A.find(a=>q.includes(a.name.toLowerCase()))||null}
+function parseCtl(t){let m,k,ag,txt='';const s=t.trim();if(s.length>160||s.split('\n').length>2)return null;
+  if((m=s.match(/^(pause|stop|band karo|disable)\s+(.+)$/i))||(m=s.match(/^(.+?)\s+ko\s+(pause|band|stop|rok)\b/i)))k='pause';
+  else if((m=s.match(/^(activate|start|resume|chalu karo|enable)\s+(.+)$/i))||(m=s.match(/^(.+?)\s+ko\s+(activate|chalu|start|on|active)\b/i)))k='activate';
+  else if((m=s.match(/^(?:assign|task)\s+(?:to\s+)?(.+?)\s*[:\-–]\s*(.+)$/i))||(m=s.match(/^(.+?)\s+ko\s+(?:ye\s+|yeh\s+)?(?:kaam|task)\s+do\s*[:\-–]?\s*(.+)$/i))){k='task';ag=findAgent(m[1]);txt=m[2]}
+  if(!k)return null;if(!ag)ag=findAgent(/^(pause|stop|band karo|disable|activate|start|resume|chalu karo|enable)$/i.test(m[1])?m[2]:m[1]);if(!ag)return null;
+  const label=k==='pause'?'Pause agent':k==='activate'?'Activate agent':'Assign task';
+  return {msg:label+': '+ag.name+' ('+ag.id+'). Press Confirm to do it.',cards:[{kind:k,label,agent:ag,text:txt}]}}
+async function doCtl(c){const ts=new Date(Date.now()+5*3600e3).toISOString().slice(0,16).replace('T',' ')+' PKT',a=c.agent;
+  if(c.kind!=='task'){try{const col=await rd('Agent Registry!A1:B220');const idx=col.findIndex(r=>r[0]===a.id||String(r[1]||'').toLowerCase()===a.name.toLowerCase());if(idx>0){const r=await api({op:'update',range:'Agent Registry!I'+(idx+1),values:[[c.kind==='pause'?'PAUSED by AK '+ts:'ACTIVE '+ts+' (AK)']]});if(r&&r.error)throw r}}catch(e){throw e}}
+  const order=c.kind==='pause'?`PAUSE ${a.name} (${a.id}): skip this agent's work until AK activates it again.`:c.kind==='activate'?`ACTIVATE ${a.name} (${a.id}): resume its standing job from the next run.`:`For ${a.name} (${a.id}): ${c.text}`;
+  const col=await rd('AK Orders!A1:A2000');const n=col.length+1;const r=await api({op:'update',range:`AK Orders!A${n}:E${n}`,values:[[new Date().toISOString().slice(0,16).replace('T',' '),a.team||'ALL',order.slice(0,1500),'OPEN','from Monitor · given by AK']]});if(r&&r.error)throw r}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ctlgo){const [i,j]=b.dataset.ctlgo.split('-').map(Number),c=CHAT[i]&&CHAT[i].ctl&&CHAT[i].ctl[j];if(!c||c.done)return;b.disabled=true;b.textContent='Saving…';try{await doCtl(c);c.done=1;saveChats();toast(c.label+' · '+c.agent.name);paint();refresh()}catch(x){b.disabled=false;b.textContent='Failed · try again'}}
+  if(b.dataset.again){const m=CHAT[+b.dataset.again];if(m&&m.iprompt){CHAT.push({role:'ai',model:'Free image AI',text:'Another version: '+m.iprompt,img:imgURL(m.iprompt),iprompt:m.iprompt});saveChats();paint()}}
+  if(b.dataset.gemp){const m=CHAT[+b.dataset.gemp];const p=m&&(m.vprompt||m.iprompt||m.text);try{await navigator.clipboard.writeText(p)}catch(x){}window.open('https://gemini.google.com/app','_blank','noopener');b.textContent='Copied · paste in Gemini'}
+  if(b.dataset.svctl){const [k,key]=b.dataset.svctl.split('|');const st=TEAMS.flatMap(t=>t.staff).find(x=>x.key===key);if(!st)return;const ag=findAgent(st.name)||{name:st.name,id:st.id,team:st.team.name};let text='';
+    if(k==='task'){const inp=document.getElementById('svtask');text=(inp&&inp.value||'').trim();if(!text){inp&&inp.focus();return}}
+    b.disabled=true;const old=b.textContent;b.textContent='Saving…';try{await doCtl({kind:k,agent:ag,text});b.textContent='Done ✓';toast((k==='task'?'Task given to ':k==='pause'?'Paused ':'Activated ')+ag.name);if(k==='task'){const inp=document.getElementById('svtask');if(inp)inp.value=''}refresh()}catch(x){b.disabled=false;b.textContent='Failed · '+old}}});
 async function sendChat(){const c=document.getElementById('cin'),text=c.value.trim();if(!text)return;c.value='';const C=CHAT;C.push({role:'me',text});saveChats();paint();
+  const mode=(document.getElementById('cmode')||{}).value||'';
+  {const ctl=parseCtl(text);if(ctl){C.push({role:'ai',model:'Monitor',text:ctl.msg,ctl:ctl.cards});saveChats();paint();return}}
+  if(mode==='image'){C.push({role:'ai',model:'Free image AI',text:'Image for: '+text,img:imgURL(text),iprompt:text});saveChats();paint();return}
+  if(mode==='video'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'chat',text:'Write ONE ready-to-paste video prompt for Google Veo (8 seconds): subject, action, camera move, lens, lighting, mood, setting, sound. English only, no extra words. Idea: '+text,history:[],model:document.getElementById('cmodel').value})}catch(e){r={error:'network'}}
+    C.pop();const vp=String((r&&r.reply)||text).replace(/^```\w*|```$/g,'').trim();C.push({role:'ai',model:'Video prompt',text:'**Video prompt (Veo, 8 s):**\n\n'+vp,vprompt:vp});saveChats();paint();return}
+  if(mode==='web'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'web',text})}catch(e){r={error:'network'}}
+    C.pop();if(!r||r.error){C.push({role:'ai',text:r&&/unknown|bad op|not allowed/i.test(r.error||'')?'Web search is being switched on in the cloud brain. Try again in a few minutes.':'Web search failed ('+esc(String(r&&r.error||'network'))+'). Try again shortly.'})}
+    else C.push({role:'ai',model:'Gemini + Google Search',text:String(r.reply||''),src:r.sources||[]});saveChats();paint();return}
   const hist=C.slice(-9,-1).filter(m=>m.role!=='brief').map(m=>({role:m.role==='me'?'me':'ai',text:m.text}));C.push({role:'ai',text:'…'});paint();
   const model=document.getElementById('cmodel').value;let r;try{if(!BR.t&&!DEMO)await Promise.race([loadBrain(),new Promise(r=>setTimeout(r,8000))]);r=await api({op:'chat',text:text+kCtx(text),history:hist,model})}catch(e){r={error:'network'}}
   C.pop();if(r.error)C.push({role:'ai',text:r.error==='no_ai_key'?'AI is not switched on yet: paste the free Gemini key in the box above (one time).':r.error==='no_claude_key'?'Claude is not connected yet: paste your Claude API key in the box above (one time).':r.error==='no_openai_key'?'ChatGPT is not connected yet: paste your OpenAI API key in the box above (one time).':r.error.startsWith('ai_busy')?'Free AI is busy for a minute. Your message is safe; try again shortly.':'Problem: '+r.error});
@@ -748,6 +813,7 @@ function svCard(x){const t=x.team;return `<div class="svc"><div class="svh"><spa
 function openScreen(spec){SV=spec;const el=document.getElementById('scrv'),T=document.getElementById('sv-t'),Su=document.getElementById('sv-s'),side=document.getElementById('sv-side'),main=document.getElementById('sv-main');let now='',h='',sd='';
   if(spec.agent){const s=spec.agent,t=s.team,l=s.last;T.textContent=s.name+' · '+(t.def?t.def.short:t.name);Su.innerHTML=`<i class="live ${s.status==='active'?'on':''}"></i>${esc(stLabel(s))}`;
     sd=`<div class="svbadge" style="background:${t.css}22;color:${t.css}">${esc(t.name)}</div><div class="svk">Role</div><div>${esc(s.role)}</div>`+(s.reg?`<div class="svk">Registry</div><div>${esc(s.reg[0])} · every ${esc(s.reg[7]||'?')} min</div><div class="svk">Last run</div><div>${s.lastRun?ago(s.lastRun)+' ago':'—'}</div><div class="svk">Skills (${String(s.reg[6]||'').split(',').filter(Boolean).length})</div><div class="svchips">${String(s.reg[6]||'').split(',').filter(Boolean).map(k=>k.trim()).map(k=>`<button class="svsk${parseInt(k.slice(2))>=66?' nw':''}" data-svskill="${esc(k)}" title="${esc(skName(k))}">${esc(k)}</button>`).join('')}</div>`:`<div class="svk">Schedule</div><div>${esc(t.sched)}</div><div class="svk">Team status</div><div>${esc(teamLine(t))}</div>`)+(s.issue?`<div class="svk" style="color:#F5A524">⚠ Needs attention</div><div>${esc(s.issue.text)}</div><button class="btn" data-rec="${esc(s.issue.rec)}">Open record</button>`:'');
+    sd+=`<div class="svk">Control</div><textarea id="svtask" rows="2" placeholder="Give ${esc(s.name)} a task…" style="width:100%;font:inherit;font-size:12px;border-radius:8px;padding:6px;background:#0b0b10;color:#eee;border:1px solid #333"></textarea><div class="row"><button class="btn pri" data-svctl="task|${esc(s.key)}">Give task</button><button class="btn" data-svctl="pause|${esc(s.key)}">Pause</button><button class="btn" data-svctl="activate|${esc(s.key)}">Activate</button></div>`;
     now=l?(l.synthetic?l.txt:l.r.slice(1,6).filter(Boolean).join(' · ')):'Waiting for its first logged task.';
     if(s.reg)h+=`<div class="svsec">Standing job</div><div class="svjob">${esc(cleanJob(s.reg[5]))}</div>`;
     if(s.reg){const ks=String(s.reg[6]||'').split(',').map(k=>k.trim()).filter(Boolean);if(BR.skills.length)h+=`<div class="svsec">Skills it follows (${ks.length})</div><div class="svskl">`+ks.map(k=>`<button data-svskill="${esc(k)}"${parseInt(k.slice(2))>=66?' class="nw"':''}><b>${esc(k)}</b> ${esc(skName(k)||'')}</button>`).join('')+`</div>`;else loadBrain()}
@@ -783,7 +849,7 @@ const cv=document.getElementById('c3');
 let R;
 try{const tc=document.createElement('canvas');if(!(tc.getContext('webgl2')||tc.getContext('webgl')))throw new Error('no webgl');R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}
 catch(e){location.replace('../monitor-app/'+location.search);throw e}
-R.setPixelRatio(Math.min(devicePixelRatio,LOW?1.25:1.5));R.setSize(innerWidth,innerHeight);
+R.setPixelRatio(Math.min(devicePixelRatio,LOW?1:1.5));R.setSize(innerWidth,innerHeight);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.outputColorSpace=THREE.SRGBColorSpace;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;let shadowDirty=3;
 const S=new THREE.Scene();S.background=new THREE.Color(0x0d0c0b);
@@ -799,7 +865,7 @@ function canvasTex(w,h){const c=document.createElement('canvas');c.width=w;c.hei
 new HDRLoader().load(PH+'HDRIs/hdr/1k/studio_small_09_1k.hdr',h=>{h.mapping=THREE.EquirectangularReflectionMapping;S.environment=h;S.environmentIntensity=.42;done()});
 S.add(new THREE.HemisphereLight(0xfff0dc,0x5a4330,.95));
 const sun=new THREE.DirectionalLight(0xffd9a6,3.0);sun.target.position.set(11.5,0,0);sun.position.set(3.5,15,-11);S.add(sun);S.add(sun.target);
-sun.castShadow=true;sun.shadow.mapSize.set(LOW?2048:4096,LOW?2048:4096);Object.assign(sun.shadow.camera,{left:-25,right:25,top:14,bottom:-14,near:2,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;sun.shadow.radius=3;
+sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:4096,LOW?1024:4096);Object.assign(sun.shadow.camera,{left:-25,right:25,top:14,bottom:-14,near:2,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;sun.shadow.radius=3;
 const fill=new THREE.DirectionalLight(0xe9eefc,.35);fill.position.set(6,9,14);S.add(fill);
 if(!LOW){const win=new THREE.RectAreaLight(0xfff0dc,2.4,15,2);win.position.set(0,1.7,-5.8);win.lookAt(0,1.1,0);S.add(win)}
 
@@ -985,13 +1051,15 @@ SEATDEF.push(
   {key:'data/LS',x:14.4,z:2.6,yaw:0,screens:[{kind:'table'}]},{key:'data/IG-LF',x:16.9,z:2.6,yaw:0,screens:[{kind:'table',seed:7}]},{key:'data/LG',x:15.65,z:4.95,yaw:PI,screens:[{kind:'map'}]},
   {key:'trend/TB',x:20.8,z:3.25,yaw:PI,screens:[{kind:'chart'}]},{key:'trend/IG-TW',x:23.2,z:3.25,yaw:PI,screens:[{kind:'feed',w:.3,h:.5,lift:1.12,seed:2}],phone:1},{key:'trend/RH',x:22.0,z:5.05,yaw:PI,screens:[{kind:'grid',seed:4}]},
   {key:'ai/NTS',x:27.3,z:2.6,yaw:0,screens:[{kind:'code'}]},{key:'ai/AIN',x:29.6,z:2.6,yaw:0,screens:[{kind:'models'}]},{key:'ai/V14',x:28.45,z:4.95,yaw:PI,screens:[{kind:'chart',seed:8}]});
+{const MS=[['revenue-chief',0,1.15,0]],ids=['hunter','deal-closer','offer-architect','products','radar','upsell','partners','analyst'];ids.forEach((id,i)=>{const sd=i%2?-1:1,row=i>>1;MS.push([id,sd*.98,2.45+row*.85,sd>0?-PI/2:PI/2])});
+  const KD=['chart','kpi','listing','table','feed','queue','outbound','grid','chart'];MS.forEach(([id,x,z,yaw],i)=>SEATDEF.push({key:'money/'+id,x,z,yaw,w:id==='revenue-chief'?1.1:.82,dd:.55,screens:[{kind:KD[i],w:.5,h:.3,lift:1.05}]}))}
 const SPARE={ig:[[-2.4,2.55,0]],mail:[[-3.0,-4.25,PI]],fl:[[7.0,-4.5,0],[7.0,-2.3,PI]],ytj:[[7.6,4.6,PI]]};
 const SEATS={};
-function station(d,accent){const F=frame(d.x,d.z,d.yaw),dd=.75,dz=.3+dd/2;
-  if(d.desk!==false)desk(sub(F,0,0,dz),1.4,dd);
+function station(d,accent){const F=frame(d.x,d.z,d.yaw),dd=d.dd||.75,dz=.3+dd/2,dw=d.w||1.4;
+  if(d.desk!==false)desk(sub(F,0,0,dz),dw,dd);
   chair(...new V3(0,0,0).applyMatrix4(F).toArray().filter((v,i)=>i!==1),d.yaw);
   put(F,rbox(.42,.018,.135,.006),M.alu,0,.749,.43);put(F,BOX(),M.black,0,.759,.43,0,0,0,.4,.004,.115,true);put(F,rbox(.062,.024,.1,.012),M.white,-.33,.752,.42);
-  put(F,CYL(),M.ceramic,.5,.79,.62,0,0,0,.04,.1,.04);
+  if(dw>1.1)put(F,CYL(),M.ceramic,.5,.79,.62,0,0,0,.04,.1,.04);
   const scr=(d.screens||[]).map((s,i)=>screenMesh(sub(F,s.dx||0,0,.3+dd*.62,PI+(s.yaw||0)),{w:s.w||.62,h:s.h||.37,lift:s.lift||1.11,kind:s.kind,accent,seed:(s.seed||i+1)}));
   if(d.tablet){put(F,rbox(.3,.012,.21,.008),M.black,-.12,.748,.47);put(F,CYL(),M.alu,-.2,.758,.47,PI/2,0,.4,.004,.13,.004)}
   if(d.phone){put(F,rbox(.075,.008,.15,.006),M.black,.32,.746,.52)}
@@ -1277,20 +1345,23 @@ function idleT(a,t,W){const s=a.seat,m=a.mode;
   if(m==='stretch'){W.L.set(.12,1.6,-.03);W.R.set(-.12,1.6,-.03);W.H.copy(s.look).add(_p.set(0,.4,0));return 1}
   return 0}
 // ---------- walking courier (Xbot walk + idle clips retargeted onto the same rig) ----------
-const CP=[[0,5.3,1.5],[0,1.65,3],[1.25,.35,0],[8.1,-.05,0],[10.6,-.05,0],[13.3,-.05,0],[20.4,.95,3.5],[24.2,.95,0],[27.6,.75,2.5],[24.2,.95,0],[13.3,-.05,0],[8.1,-.05,0],[4.2,.2,0],[1.25,.35,0],[0,1.65,0]];
-let COUR=null;
-async function startCourier(){try{const j=await (await fetch('clips.json')).json();const mk=n=>new THREE.AnimationClip(n,j[n].duration,j[n].tracks.filter(t=>!/Shoulder|Arm|Hand/.test(t.name)).map(t=>new THREE.QuaternionKeyframeTrack(t.name,t.times,t.values)));
+const CP=[[1.25,.35,1.5],[8.1,-.05,0],[10.6,-.05,0],[13.3,-.05,0],[20.4,.95,3.5],[24.2,.95,0],[27.6,.75,2.5],[24.2,.95,0],[13.3,-.05,0],[8.1,-.05,0],[4.2,.2,0]];
+let COUR=null;window.__cour=()=>COUR;
+async function startCourier(){try{
   const l={top:'#2d3a4f',bot:'#2a2c31',skin:'#c68e63',hair:'#1a1410',style:'short',s:1};const m=SkeletonUtils.clone(RPMG.scene);applyLook(m,l);const G=new THREE.Group();G.add(m);S.add(G);hair(m.getObjectByName('Head'),l);
   const fold=new THREE.Mesh(BOX(),M.cork);fold.scale.set(.22,.3,.02);fold.position.set(0,.12,.04);m.getObjectByName('RightHand').add(fold);
-  const mix=new THREE.AnimationMixer(m),walk=mix.clipAction(mk('walk')),idle=mix.clipAction(mk('idle'));walk.play();idle.play();idle.setEffectiveWeight(0);
+  const BN={};['Hips','Spine','LeftUpLeg','LeftLeg','LeftFoot','LeftToeBase','RightUpLeg','RightLeg','RightFoot','RightToeBase','LeftArm','LeftForeArm','LeftHand','RightArm','RightForeArm','RightHand'].forEach(n=>BN[n]=m.getObjectByName(n));const RQ={};for(const n in BN)RQ[n]=BN[n].quaternion.clone();
   const segs=[];let tot=0;for(let i=0;i<CP.length;i++){const a=CP[i],b=CP[(i+1)%CP.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);segs.push({a,b,len,s0:tot});tot+=len}
-  const AR={};['LeftArm','RightArm','LeftForeArm','RightForeArm'].forEach(n=>AR[n]=m.getObjectByName(n).quaternion.clone());
-  COUR={G,m,mix,walk,idle,segs,tot,d:0,pause:0,pi:-1,yaw:0,AR,ph:0};G.position.set(CP[0][0],0,CP[0][1]);const h=new THREE.Mesh(geo('hitc',()=>new THREE.CylinderGeometry(.42,.42,1.5,10)),new THREE.MeshBasicMaterial({visible:false}));h.position.y=.9;h.userData={courier:1};G.add(h);PICK.push(h)}catch(e){console.warn('courier',e)}}
-function courierTick(dt){const c=COUR;if(!c)return;c.mix.update(RM?0:dt);if(RM)return;
-  {const w=c.pause>0?0:1;c.ph+=dt*2*PI/.97;const B=n=>c.m.getObjectByName(n);for(const sd of [-1,1]){const L=sd>0?'Left':'Right',a=B(L+'Arm'),f=B(L+'ForeArm');a.quaternion.copy(c.AR[L+'Arm']);a.rotateZ(sd*-.38);a.rotateX(w*.32*Math.sin(c.ph+(sd>0?PI:0)));f.quaternion.copy(c.AR[L+'ForeArm']);f.rotateX(sd>0?.25:.9)}}
-  if(c.pause>0){c.pause-=dt;if(c.pause<=0){c.walk.setEffectiveWeight(1);c.idle.setEffectiveWeight(0)}return}
+  COUR={G,m,BN,RQ,segs,tot,d:0,pause:0,pi:-1,yaw:0,ph:0,w:1,y0:m.position.y};G.position.set(CP[0][0],0,CP[0][1]);const h=new THREE.Mesh(geo('hitc',()=>new THREE.CylinderGeometry(.42,.42,1.5,10)),new THREE.MeshBasicMaterial({visible:false}));h.position.y=.9;h.userData={courier:1};G.add(h);PICK.push(h)}catch(e){console.warn('courier',e)}}
+function courPose(c){const B=c.BN,G=c.G,w=c.w,m=c.m;for(const n in B)B[n].quaternion.copy(c.RQ[n]);m.position.y=c.y0+.025*w*Math.abs(Math.sin(c.ph));G.updateMatrixWorld(true);
+  for(const sd of [1,-1]){const L=sd>0?'Left':'Right',p=c.ph+(sd>0?0:PI),sw=Math.sin(p),lift=w*Math.max(0,Math.cos(p))*.07;
+    ik2(B[L+'UpLeg'],B[L+'Leg'],B[L+'Foot'],BW(G,[sd*.1,.1+lift,.2*w*sw]),DW(G,[0,0,1]));aimBone(B[L+'Foot'],B[L+'ToeBase'],BW(G,[sd*.105,.03+lift*.6,.2*w*sw+.14]));
+    ik2(B[L+'Arm'],B[L+'ForeArm'],B[L+'Hand'],BW(G,[sd*.21,.84+(sd<0?.06:0),(sd<0?.1:0)-.14*w*sw]),DW(G,[sd*.25,0,-1]))}}
+function courierTick(dt){const c=COUR;if(!c)return;if(RM){courPose(c);return}
+  {const tw=c.pause>0?0:1;c.w+=(tw-c.w)*Math.min(1,dt*5);c.ph+=dt*2*PI/1.0*c.w;courPose(c)}
+  if(c.pause>0){c.pause-=dt;return}
   const sp=1.25;c.d=(c.d+sp*dt)%c.tot;let seg=c.segs.find(s=>c.d>=s.s0&&c.d<s.s0+s.len)||c.segs[0];const idx=c.segs.indexOf(seg),u=(c.d-seg.s0)/seg.len;
-  if(idx!==c.pi){if(c.pi>=0&&seg.a[2]>0){c.pause=seg.a[2];c.walk.setEffectiveWeight(.0);c.idle.setEffectiveWeight(1)}c.pi=idx}
+  if(idx!==c.pi){if(c.pi>=0&&seg.a[2]>0){c.pause=seg.a[2]}c.pi=idx}
   const x=seg.a[0]+(seg.b[0]-seg.a[0])*u,z=seg.a[1]+(seg.b[1]-seg.a[1])*u;c.G.position.set(x,0,z);const want=Math.atan2(seg.b[0]-seg.a[0],seg.b[1]-seg.a[1]);let dy=want-c.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));c.yaw+=dy*Math.min(1,dt*6);c.G.rotation.y=c.yaw}
 // ---------- drone: cinematic fly-through of both studios ----------
 const DRP=[[0,9,17],[0,3.4,7.4],[-6.6,4,1.4],[-4.2,4.8,-1.2],[6,4.4,-1],[9.4,3.2,2.6],[10.6,2.5,1.9],[16.6,3.4,4.6],[22,4.2,8.4],[27.4,3.8,1.6],[28.4,4.8,-.4],[18.4,4.2,.6],[11,15,22]].map(v=>new V3(...v));
@@ -1385,7 +1456,7 @@ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.cli
 // ---------- post-processing ----------
 const composer=new EffectComposer(R);composer.addPass(new RenderPass(S,cam));
 let gtao=null;if(!LOW&&!QS.has('noao')){gtao=new GTAOPass(S,cam,innerWidth,innerHeight);gtao.output=GTAOPass.OUTPUT.Default;gtao.blendIntensity=.7;composer.addPass(gtao)}
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.12,.4,.96));composer.addPass(new OutputPass());
+if(!LOW)composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.12,.4,.96));composer.addPass(new OutputPass());
 
 // ---------- live states → scene ----------
 const COL={work:'#30A46C',wait:'#6E9BFF',stale:'#8C8F99',off:'#8C8F99'};
@@ -1409,11 +1480,11 @@ function updateScene(){TEAMS.forEach(t=>{t.staff.forEach(st=>{const s=st.seat;if
 // ---------- loop ----------
 const clk=new THREE.Timer();let perfA=16,lastShadow=0,lastT=0;
 window.__perf={};
-function loop(ts){requestAnimationFrame(loop);if(document.hidden)return;clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
+let lastR=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden)return;if(LOW){if(ts-lastR<31)return;lastR=ts}clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
   if(GLD){const k=Math.min(1,(performance.now()-GLD.s)/GLD.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(GLD.p0,GLD.p1,e);ctl.target.lerpVectors(GLD.t0,GLD.t1,e);if(k>=1)GLD=null}
   droneTick();courierTick(dt);if(RACKLED[0]&&!RM)RACKLED[0].material.emissiveIntensity=2.2+Math.sin(t*9)*.8;
   let moving=0;for(const a of AGENTS)moving+=agentTick(a,t,dt);
-  if(shadowDirty>0||(moving&&t-lastShadow>1.2)){R.shadowMap.needsUpdate=true;shadowDirty=Math.max(0,shadowDirty-1);lastShadow=t}
+  if(shadowDirty>0||(moving&&t-lastShadow>(LOW?4:1.2))){R.shadowMap.needsUpdate=true;shadowDirty=Math.max(0,shadowDirty-1);lastShadow=t}
   ctl.update();composer.render();layoutLabels();
   const ft=performance.now()-t0;perfA=perfA*.95+(ts-lastT>0&&ts-lastT<250?ts-lastT:perfA)*.05;lastT=ts;window.__perf={frameMs:+perfA.toFixed(2),cpuMs:+ft.toFixed(2),calls:R.info.render.calls,tris:R.info.render.triangles,agents:AGENTS.length,moving};
   if(PERFHUD)PERFHUD.textContent=`${(1000/perfA).toFixed(0)} fps · ${perfA.toFixed(1)} ms · cpu ${ft.toFixed(1)} ms · ${R.info.render.calls} calls`}
@@ -1464,7 +1535,7 @@ document.getElementById('grab').onclick=()=>{document.getElementById('side').cla
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('install').style.display='inline-flex'});
 document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('install').style.display='none'}else toast('On iPhone: Share > Add to Home Screen. On Android/PC: browser menu > Install app.')};
 if(!matchMedia('(display-mode: standalone)').matches)document.getElementById('install').style.display='inline-flex';
-let REFRESHING=false;const refreshSafe=async()=>{if(REFRESHING)return;REFRESHING=true;try{await refresh()}finally{REFRESHING=false}};refreshSafe().then(()=>tmo(aiStatus(),20000)).then(()=>paint());setInterval(refreshSafe,90000);setInterval(aiStatus,300000);paint();
+let REFRESHING=false;const refreshSafe=async()=>{if(REFRESHING)return;REFRESHING=true;try{await refresh()}finally{REFRESHING=false}};if(!DEMO)try{refresh(true)}catch(e){}refreshSafe().then(()=>tmo(aiStatus(),20000)).then(()=>paint());setInterval(refreshSafe,90000);setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
