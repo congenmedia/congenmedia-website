@@ -98,27 +98,66 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
 #dept .demo{flex:none;background:#E5484D;color:#fff;font:700 11px Inter,Arial,sans-serif;padding:7px 10px;border-radius:9px;text-decoration:none;margin-right:4px}
 .flash{animation:fl 1.6s}@keyframes fl{0%,60%{box-shadow:0 0 0 2px #F5A524}100%{box-shadow:none}}
 #demobar{display:none!important}
-/* ===== phone layout (4 Dec 2026): readable sizes, no blur (smooth scroll), stacked chat box ===== */
+/* ===== phone layout, rebuilt 4 Dec 2026: a real bottom sheet, chat like a modern AI app, no blur so scrolling stays smooth ===== */
 @media (max-width:820px){
  .glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#0e0e16!important;box-shadow:0 8px 24px rgba(0,0,0,.45)}
  .lb,.lbl .room{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,16,14,.94)}
  .lb{font-size:11px;padding:4px 8px}.lb b{font-size:11.5px}.lb small{display:none}.lb .iss{margin-left:5px}
- #top{left:6px!important;right:6px!important;top:6px!important;padding:8px 9px;gap:7px}#top #install,#top .brand .btn{padding:5px 8px;font-size:11px}
- .kpi{min-width:104px;padding:7px 9px}.kpi b,.kpi .v{font-size:19px}
- #side{left:6px;right:6px;bottom:6px;height:48vh;border-radius:16px}#side.tall{height:calc(100vh - 12px);height:calc(100dvh - 12px)}
- #grab{width:56px;height:6px;margin:8px auto 2px}
- .tabs{gap:4px;padding:6px 8px}.tabs button{font-size:13px;padding:9px 11px}
- #pane{padding:10px 10px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
- .item{font-size:14px;line-height:1.5;padding:11px 12px}.item .h{font-size:14px}.msg{font-size:14.5px;max-width:96%}.md{font-size:14.5px}
- .dim{font-size:12.5px}h4{font-size:14.5px}.btn{min-height:36px;font-size:13px;padding:8px 11px}
- #quick button{font-size:12.5px;padding:8px 12px}
- #chatbox{flex-wrap:wrap;gap:6px;padding:8px}#chatbox select{flex:1 1 40%;width:auto!important;min-width:0;font-size:14px;padding:8px}
- #chatbox textarea{flex:1 1 60%;font-size:16px;min-height:46px;height:46px}#chatbox #csend{min-height:46px;padding:0 16px;font-size:14px}
- input,select,textarea{font-size:16px}.chatbar select{font-size:14px}
- #dept{left:6px!important;right:6px!important;bottom:calc(48vh + 12px)!important;padding:4px}#dept button{font-size:12.5px;padding:8px 11px}#side.tall~#dept{display:none!important}#side.tall{z-index:8}
- #scrv{left:6px;right:6px;top:6px;height:calc(52vh - 66px)}
+
+ #top{left:6px!important;right:6px!important;top:6px!important;padding:8px 9px;gap:7px;border-radius:16px}
+ #top #install,#top .brand .btn{padding:5px 8px;font-size:11px}
+ .kpis{gap:6px;scroll-snap-type:x proximity;padding-bottom:1px}
+ .kpi{min-width:112px;padding:8px 10px;scroll-snap-align:start;border-radius:13px}
+ .kpi b,.kpi .v{font-size:20px;line-height:1.1}.kpi span{font-size:10.5px;letter-spacing:.3px}
+
+ #side{left:0;right:0;bottom:0;width:auto;height:56dvh;border-radius:20px 20px 0 0;
+   padding-bottom:env(safe-area-inset-bottom);transition:height .28s cubic-bezier(.22,1,.36,1)}
+ #side.tall{height:94dvh}
+ #grab{display:block;width:40px;height:4px;border-radius:9px;background:rgba(255,255,255,.28);margin:9px auto 3px;cursor:grab;flex:none}
+
+ .tabs{gap:6px;padding:4px 10px 9px;border-bottom:1px solid var(--line);scroll-snap-type:x proximity}
+ .tabs button{font-size:13.5px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid transparent;scroll-snap-align:start;white-space:nowrap}
+ .tabs button.on{background:#6d35e6;border-color:#8b5cf6;color:#fff;font-weight:600}
+ .tabs button.ico{padding:8px 10px}
+
+ #pane{padding:12px 12px 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .item{font-size:14px;line-height:1.5;padding:12px 13px;border-radius:14px}.item .h{font-size:14px}
+ .dim{font-size:12.5px}h4{font-size:15px;margin:14px 0 7px}
+ .btn{min-height:36px;font-size:13px;padding:8px 12px;border-radius:11px}
+
+ .msg{font-size:15px;line-height:1.55;margin:10px 0;max-width:100%}
+ .msg.me{max-width:86%;margin-left:auto;padding:10px 14px;border-radius:18px 18px 5px 18px}
+ .msg.ai{background:none!important;border:0!important;padding:2px 0 0}
+ .msg.ai .md{font-size:15px}
+ .msg.ai .row{margin-top:6px;gap:5px}
+ .msg.ai .row .btn{min-height:30px;padding:5px 10px;font-size:12px;background:rgba(255,255,255,.06);border-radius:9px}
+ .chatbar{margin:-12px -12px 10px;padding:12px;background:#0e0e16;top:0;z-index:6;box-shadow:0 8px 12px -10px #000}
+ .chatbar .btn{min-height:34px;padding:7px 10px}
+ .chatbar select{font-size:14px;padding:8px}
+
+ #quick{padding:8px 10px 0;gap:6px;scroll-snap-type:x proximity}
+ #quick button{font-size:12.5px;padding:8px 13px;border-radius:999px;scroll-snap-align:start}
+ #chatbox{display:block;padding:8px 10px 10px}
+ #cmodes{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:7px;scroll-snap-type:x proximity}
+ #cmodes::-webkit-scrollbar{display:none}
+ #cmodes button{flex:none;font-size:12.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);scroll-snap-align:start}
+ #cmodes button.on{background:rgba(109,53,230,.35);border-color:#8b5cf6;color:#fff;font-weight:600}
+ #chatbox select#cmodel{flex:none!important;width:auto!important;max-width:150px;font-size:12.5px;padding:6px 9px;border-radius:999px}
+ #chatbox select#cmode{display:none!important}
+ #cinwrap{display:flex;align-items:flex-end;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;padding:5px 5px 5px 14px}
+ #chatbox textarea{flex:1 1 auto!important;width:auto!important;min-height:38px;height:38px;max-height:132px;font-size:16px;line-height:1.4;background:none;border:0;padding:9px 0;resize:none;color:var(--ink)}
+ #chatbox textarea:focus{outline:none}
+ #chatbox #csend{flex:none;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;font-size:17px;display:grid;place-items:center}
+ input,select,textarea{font-size:16px}
+
+ #dept{left:6px!important;right:6px!important;bottom:calc(56dvh + 10px)!important;padding:4px;border-radius:14px}
+ #dept button{font-size:12.5px;padding:8px 11px}
+ #side.tall~#dept{display:none!important}#side.tall{z-index:8}
+ #scrv{left:6px;right:6px;top:6px;height:calc(40dvh - 20px)}
+ #popen{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px)}
 }
-@media (max-width:820px){#dept{left:8px;right:8px;bottom:calc(42vh + 14px)}#side.tall~#dept{bottom:calc(86vh + 14px)}}
+
+.nar-only{display:none}@media (max-width:820px){.wide-only{display:none}.nar-only{display:inline}}
 .chatbar{display:flex;gap:6px;margin:-10px -11px 9px;padding:9px 11px 8px;align-items:center;position:sticky;top:-10px;z-index:2;background:rgba(14,14,22,.96);border-bottom:1px solid var(--line)}.chatbar select{flex:1;min-width:0;padding:7px}.chatbar .btn{white-space:nowrap}
 #dept .sep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px;flex:none}#dept button.bld{font-weight:700}#dept button.drone{color:#9fd3ff}#dept button.drone.on{background:rgba(0,144,255,.35);color:#fff}
 #scrv{position:fixed;z-index:8;left:14px;top:96px;width:min(900px,calc(100vw - 474px));height:min(600px,calc(100vh - 170px));display:none}#scrv.on{display:block}
@@ -163,7 +202,7 @@ h4{margin:4px 0 8px;font-size:13px}.dim{color:var(--dim)}
     <button data-t="chat" class="on">AI Chat</button><button data-t="inbox">Inbox<span class="n" id="n-inbox" style="display:none"></span></button><button data-t="feed">Live</button><button data-t="ak">Needs AK</button><button data-t="plat">Platforms</button><button data-t="teams">Teams</button><button data-t="brain">Knowledge</button><button data-t="money" style="color:#facc15">Money</button><button class="ico" id="pexp" title="Wider panel">⤢</button><button class="ico" id="pcol" title="Hide panel">✕</button>
   </div>
   <div id="pane"></div>
-  <div id="quick"></div><div id="chatbox"><select id="cmode" title="What the AI should do" style="width:84px;flex:none"><option value="">Chat</option><option value="web">Web search</option><option value="image">Image</option><option value="video">Video</option></select><select id="cmodel" style="width:128px;flex:none"><option value="">Gemini · free</option><option value="claude-sonnet-5-5">Claude Sonnet</option><option value="claude-opus-5-5">Claude Opus</option><option value="claude-haiku-5-5">Claude Haiku</option><option value="claude-fable-5-2">Claude Fable</option><option value="chatgpt">ChatGPT · API key</option></select><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div>
+  <div id="quick"></div><div id="chatbox"><div id="cmodes" role="tablist" aria-label="What the AI should do"><button data-m="" class="on" type="button">Chat</button><button data-m="web" type="button">Web search</button><button data-m="image" type="button">Image</button><button data-m="video" type="button">Video</button></div><select id="cmode" title="What the AI should do" style="width:84px;flex:none"><option value="">Chat</option><option value="web">Web search</option><option value="image">Image</option><option value="video">Video</option></select><select id="cmodel" style="width:128px;flex:none"><option value="">Gemini · free</option><option value="claude-sonnet-5-5">Claude Sonnet</option><option value="claude-opus-5-5">Claude Opus</option><option value="claude-haiku-5-5">Claude Haiku</option><option value="claude-fable-5-2">Claude Fable</option><option value="chatgpt">ChatGPT · API key</option></select><div id="cinwrap"><textarea id="cin" placeholder="Order or ask anything… e.g. Freelance team: aaj sirf UAE ke video jobs pe apply karo"></textarea><button class="btn pri" id="csend">Send</button></div></div>
 </div>
 <div id="load"><img src="../monitor-app/icon-192.png" alt=""><b>Con-Gen HQ</b><span id="loadt">Loading the office…</span><div class="bar" style="width:220px"><i id="loadb" style="width:4%"></i></div></div>
 <button id="popen" class="glass" style="display:none">HQ panel <span class="n" id="n-float" style="display:none"></span></button>
@@ -353,7 +392,7 @@ function saveChats(){const c=CHATS.find(x=>x.id===CUR);if(c){c.msgs=CHAT;if(CHAT
 function newChat(){const c={id:Date.now().toString(36),title:'',msgs:[],ts:Date.now()};CHATS.unshift(c);CUR=c.id;CHAT=c.msgs;saveChats();paint();const i=document.getElementById('cin');if(i)i.focus()}
 function openChat(id){const c=CHATS.find(x=>x.id===id);if(!c)return;CUR=id;CHAT=c.msgs;store.set('cg-cur',CUR);paint()}
 function delChat(){CHATS=CHATS.filter(x=>x.id!==CUR);if(!CHATS.length){newChat();return}CUR=CHATS[0].id;CHAT=CHATS[0].msgs;saveChats();paint()}
-function chatBar(){return `<div class="chatbar"><button class="btn pri" id="newchat" type="button">＋ New chat</button><select id="chatsel" aria-label="Your chats">${CHATS.map(c=>`<option value="${c.id}"${c.id===CUR?' selected':''}>${esc(c.title||'New chat')} · ${new Date(c.ts).toLocaleDateString([], {day:'numeric',month:'short'})}</option>`).join('')}</select><button class="btn" id="delchat" type="button" title="Delete this chat">Delete</button></div>`}
+function chatBar(){return `<div class="chatbar"><button class="btn pri" id="newchat" type="button" title="New chat"><span class="wide-only">＋ New chat</span><span class="nar-only">＋</span></button><select id="chatsel" aria-label="Your chats">${CHATS.map(c=>`<option value="${c.id}"${c.id===CUR?' selected':''}>${esc(c.title||'New chat')} · ${new Date(c.ts).toLocaleDateString([], {day:'numeric',month:'short'})}</option>`).join('')}</select><button class="btn" id="delchat" type="button" title="Delete this chat"><span class="wide-only">Delete</span><span class="nar-only">🗑</span></button></div>`}
 function confirmDel(b){if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='Tap again to delete';setTimeout(()=>{b.textContent='Delete';delete b.dataset.sure},2500);return false}
 document.getElementById('pane').addEventListener('change',e=>{if(e.target.id==='chatsel')openChat(e.target.value)});
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.t)return;TAB=b.dataset.t;FOCUS=null;[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x===b));paint()};
@@ -369,7 +408,7 @@ function inboxCard(x){const r=x.r,k=KIND[r[1]]||[r[1],'#888'],email=/CLIENT|NEW-
   ${!email&&r[1]!=='PLATFORM-JOB'?`<button class="btn" data-copy="${x.row}">Copy reply</button>`:''}
   ${!done?`<button class="btn" data-done="${x.row}">Mark done</button>`:''}</div></div>`}
 function paint(){
-  const P=document.getElementById('pane');let h='';const keepS=(P._tab===TAB&&TAB!=='chat')?P.scrollTop:null;document.getElementById('chatbox').style.display=TAB==='chat'?'flex':'none';document.getElementById('quick').style.display=TAB==='chat'?'flex':'none';
+  const P=document.getElementById('pane');let h='';const keepS=(P._tab===TAB&&TAB!=='chat')?P.scrollTop:null;document.getElementById('chatbox').style.display=TAB==='chat'?'':'none';document.getElementById('quick').style.display=TAB==='chat'?'':'none';
   if(TAB==='brain'){const k=BR.t+'|'+BTAB+'|'+BR.loading+'|'+BR.err+'|'+BR.v+'|'+KN.dom+'|'+KN.ag+'|'+KN.kit+'|'+KN.niche+'|'+KN.pinned+'|'+KN.learn.length;if(P._tab==='brain'&&P._brk===k)return;P._brk=k}
   if(TAB==='chat'){
     const CM=document.getElementById('cmodel').value;h+=chatBar();h+=ceoHeader();h+=kPinHtml();
@@ -853,6 +892,26 @@ async function sendChat(){const c=document.getElementById('cin'),text=c.value.tr
   else C.push({role:'ai',src:r.sources||[],model:(model||'Gemini')+((r.sources||[]).length?' + web search':''),text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:(r.actions||[]).filter(a=>a&&a.type!=='order'),orders:(r.actions||[]).filter(a=>a&&a.type==='order')});
   saveChats();if(!r.error&&!AI.ai)await aiStatus();paint();meetAfterReply(C[C.length-1]);if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
 document.getElementById('csend').onclick=sendChat;{const sel=document.getElementById('cmodel');sel.value=store.get('cg-model')||'';sel.onchange=()=>{store.set('cg-model',sel.value);paint()}}document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+{/* composer, rebuilt for phones 4 Dec: Enter makes a new line on a touch screen, the round button sends; the box grows with the text */
+ const ta=document.getElementById('cin'),sendBtn=document.getElementById('csend');
+ sendBtn.innerHTML='<span class="wide-only">Send</span><span class="nar-only">\u2191</span>';
+ const grow=()=>{if(!isPhone())return;ta.style.height='38px';ta.style.height=Math.min(132,ta.scrollHeight)+'px'};
+ ta.addEventListener('input',grow);
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!isPhone()){e.preventDefault();sendChat()}});
+ const origSend=sendChat;window.__afterSend=()=>{ta.style.height='38px';const pn=document.getElementById('pane');if(pn)pn.scrollTop=pn.scrollHeight};
+ sendBtn.addEventListener('click',()=>setTimeout(window.__afterSend,60));
+ /* mode chips mirror the hidden select, so every path still reads cmode.value */
+ const sel=document.getElementById('cmode'),chips=[...document.querySelectorAll('#cmodes button')];
+ if(isPhone())document.getElementById('cmodes').appendChild(document.getElementById('cmodel'));
+ const syncChips=()=>chips.forEach(c=>c.classList.toggle('on',c.dataset.m===sel.value));
+ chips.forEach(c=>c.addEventListener('click',()=>{sel.value=c.dataset.m;syncChips();ta.focus()}));
+ sel.addEventListener('change',syncChips);syncChips();
+ /* dragging the handle resizes the sheet, tapping it toggles */
+ const side=document.getElementById('side'),grab=document.getElementById('grab');
+ let y0=null,wasTall=false;
+ grab.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;wasTall=side.classList.contains('tall')},{passive:true});
+ grab.addEventListener('touchend',e=>{if(y0===null)return;const dy=(e.changedTouches[0].clientY-y0);if(dy<-40)side.classList.add('tall');else if(dy>40)side.classList.remove('tall');y0=null});
+}
 window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
 
 /* ---------- big screen view: what an agent, team or wall screen is doing right now ---------- */
@@ -1396,6 +1455,9 @@ function idleT(a,t,W){const s=a.seat,m=a.mode;
 // ---------- walking courier (Xbot walk + idle clips retargeted onto the same rig) ----------
 const CP=[[1.25,.35,1.5],[8.1,-.05,0],[10.6,-.05,0],[13.3,-.05,0],[20.4,.95,3.5],[24.2,.95,0],[27.6,.75,2.5],[24.2,.95,0],[13.3,-.05,0],[8.1,-.05,0],[4.2,.2,0]];
 let COUR=null;window.__cour=()=>COUR;
+/* phone: while the sheet is open full height the 3D is hidden behind it, so stop drawing it (4 Dec) */
+const isPhone=()=>matchMedia('(max-width:820px)').matches;
+function sheetHidesScene(){return isPhone()&&document.getElementById('side').classList.contains('tall')&&!document.getElementById('side').classList.contains('hidden')}
 async function startCourier(){try{
   const l={top:'#2d3a4f',bot:'#2a2c31',skin:'#c68e63',hair:'#1a1410',style:'short',s:1};const m=SkeletonUtils.clone(RPMG.scene);applyLook(m,l);const G=new THREE.Group();G.add(m);S.add(G);hair(m.getObjectByName('Head'),l);
   const fold=new THREE.Mesh(BOX(),M.cork);fold.scale.set(.22,.3,.02);fold.position.set(0,.12,.04);m.getObjectByName('RightHand').add(fold);
@@ -1529,7 +1591,7 @@ function updateScene(){TEAMS.forEach(t=>{t.staff.forEach(st=>{const s=st.seat;if
 // ---------- loop ----------
 const clk=new THREE.Timer();let perfA=16,lastShadow=0,lastT=0;
 window.__perf={};
-let lastR=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden)return;if(LOW){if(ts-lastR<31)return;lastR=ts}clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
+let lastR=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden||sheetHidesScene())return;if(LOW){if(ts-lastR<31)return;lastR=ts}clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
   if(GLD){const k=Math.min(1,(performance.now()-GLD.s)/GLD.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(GLD.p0,GLD.p1,e);ctl.target.lerpVectors(GLD.t0,GLD.t1,e);if(k>=1)GLD=null}
   droneTick();courierTick(dt);if(RACKLED[0]&&!RM)RACKLED[0].material.emissiveIntensity=2.2+Math.sin(t*9)*.8;
   let moving=0;for(const a of AGENTS)moving+=agentTick(a,t,dt);
