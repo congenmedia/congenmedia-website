@@ -210,8 +210,12 @@ async function rd(range,sig){
 async function api(body){
   if(body&&body.op!=='aistatus')window.__cmds=(window.__cmds||0)+1;
   if(DEMO)return demoApi(body);
-  const r=await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:keyv(),...body})});
-  const j=await r.json();if(j.error==='key'||j.error==='locked'){store.del('cgm-key');showKey(j.error==='locked'?'Too many wrong tries: password login is locked for 1 hour.':'Wrong password, try again.')}return j;
+  /* cloud calls sometimes hang: read-only ops race a 2nd copy after 10 s; everything times out instead of waiting forever */
+  const payload=JSON.stringify({key:keyv(),...body}),safe=body&&(body.op==='web'||body.op==='aistatus'),lim=body&&(body.op==='chat'||body.op==='web')?100000:45000;
+  const one=ac=>fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload,signal:ac.signal}).then(r=>r.json());
+  const j=await new Promise((res,rej)=>{const acs=[],tms=[];let done=false,fails=0;const fin=(ok,v)=>{if(done)return;done=true;tms.forEach(clearTimeout);acs.forEach(a=>{try{a.abort()}catch(e){}});ok?res(v):rej(v)};
+    const go=()=>{if(done)return;const ac=new AbortController();acs.push(ac);one(ac).then(v=>fin(true,v)).catch(e=>{if(!done&&++fails>=(safe?2:1))fin(false,e)})};
+    go();if(safe)tms.push(setTimeout(go,10000));tms.push(setTimeout(()=>fin(false,{code:'timeout'}),lim))});if(j.error==='key'||j.error==='locked'){store.del('cgm-key');showKey(j.error==='locked'?'Too many wrong tries: password login is locked for 1 hour.':'Wrong password, try again.')}return j;
 }
 const TEAMS=[
  {id:'ytj',name:'Team YT Jobs',tag:/TEAM-YTJ/i,legacy:/yt ?jobs/i,color:0xE5484D,css:'#E5484D',where:'Cloud + PC browser',sched:'Every hour at :05',mins:[5],step:1,cad:60,inbox:'https://ytjobs.co/chat',job:'https://ytjobs.co/job/search/video_editor',
@@ -801,7 +805,7 @@ async function sendChat(){const c=document.getElementById('cin'),text=c.value.tr
   if(mode==='video'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'chat',text:'Write ONE ready-to-paste video prompt for Google Veo (8 seconds): subject, action, camera move, lens, lighting, mood, setting, sound. English only, no extra words. Idea: '+text,history:[],model:document.getElementById('cmodel').value})}catch(e){r={error:'network'}}
     C.pop();const vp=String((r&&r.reply)||text).replace(/^```\w*|```$/g,'').trim();C.push({role:'ai',model:'Video prompt',text:'**Video prompt (Veo, 8 s):**\n\n'+vp,vprompt:vp});saveChats();paint();return}
   if(mode==='web'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'web',text})}catch(e){r={error:'network'}}
-    C.pop();if(!r||r.error){C.push({role:'ai',text:r&&/unknown|bad op|not allowed/i.test(r.error||'')?'Web search is being switched on in the cloud brain. Try again in a few minutes.':'Web search failed ('+esc(String(r&&r.error||'network'))+'). Try again shortly.'})}
+    C.pop();if(!r||r.error){C.push({role:'ai',text:r&&/unknown|bad op|not allowed/i.test(r.error||'')?'Web search is being switched on in the cloud brain. Try again in a few minutes.':'Web search did not answer ('+esc(String(r&&r.error||'network')).slice(0,400)+'). Try again shortly.'})}
     else C.push({role:'ai',model:'Gemini + Google Search',text:String(r.reply||''),src:r.sources||[]});saveChats();paint();return}
   const hist=C.slice(-9,-1).filter(m=>m.role!=='brief').map(m=>({role:m.role==='me'?'me':'ai',text:m.text}));C.push({role:'ai',text:'…'});paint();
   const model=document.getElementById('cmodel').value;let r;try{if(!BR.t&&!DEMO)await Promise.race([loadBrain(),new Promise(r=>setTimeout(r,8000))]);r=await api({op:'chat',text:text+kCtx(text),history:hist,model})}catch(e){r={error:'network'}}
@@ -1540,7 +1544,7 @@ document.getElementById('grab').onclick=()=>{document.getElementById('side').cla
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('install').style.display='inline-flex'});
 document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('install').style.display='none'}else toast('On iPhone: Share > Add to Home Screen. On Android/PC: browser menu > Install app.')};
 if(!matchMedia('(display-mode: standalone)').matches)document.getElementById('install').style.display='inline-flex';
-let REFRESHING=false;const refreshSafe=async()=>{if(REFRESHING)return;REFRESHING=true;try{await refresh()}finally{REFRESHING=false}};if(!DEMO)try{refresh(true)}catch(e){}refreshSafe().then(()=>tmo(aiStatus(),20000)).then(()=>paint());setInterval(refreshSafe,90000);setInterval(aiStatus,300000);paint();
+let REFRESHING=false;const refreshSafe=async()=>{if(REFRESHING)return;if(document.hidden&&LAST_OK&&Date.now()-LAST_OK<300000)return;REFRESHING=true;try{await refresh()}finally{REFRESHING=false}};if(!DEMO)try{refresh(true)}catch(e){}refreshSafe().then(()=>tmo(aiStatus(),20000)).then(()=>paint());setInterval(refreshSafe,90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-LAST_OK>60000)refreshSafe()});setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
