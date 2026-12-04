@@ -210,12 +210,14 @@ async function rd(range,sig){
 async function api(body){
   if(body&&body.op!=='aistatus')window.__cmds=(window.__cmds||0)+1;
   if(DEMO)return demoApi(body);
-  /* cloud calls sometimes hang: read-only ops race a 2nd copy after 10 s; everything times out instead of waiting forever */
-  const payload=JSON.stringify({key:keyv(),...body}),safe=body&&(body.op==='web'||body.op==='aistatus'),lim=body&&(body.op==='chat'||body.op==='web')?100000:45000;
-  const one=ac=>fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload,signal:ac.signal}).then(r=>r.json());
-  const j=await new Promise((res,rej)=>{const acs=[],tms=[];let done=false,fails=0;const fin=(ok,v)=>{if(done)return;done=true;tms.forEach(clearTimeout);acs.forEach(a=>{try{a.abort()}catch(e){}});ok?res(v):rej(v)};
-    const go=()=>{if(done)return;const ac=new AbortController();acs.push(ac);one(ac).then(v=>fin(true,v)).catch(e=>{if(!done&&++fails>=(safe?2:1))fin(false,e)})};
-    go();if(safe)tms.push(setTimeout(go,10000));tms.push(setTimeout(()=>fin(false,{code:'timeout'}),lim))});if(j.error==='key'||j.error==='locked'){store.del('cgm-key');showKey(j.error==='locked'?'Too many wrong tries: password login is locked for 1 hour.':'Wrong password, try again.')}return j;
+  /* reliable delivery (4 Dec): every call carries a request id; the cloud keeps the answer for 15 min, so if the reply gets lost on the way the page fetches it again instead of hanging */
+  const rid=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9-]/g,'');
+  const kk=keyv(),payload=JSON.stringify({key:kk,rid,...body}),slow=body&&(body.op==='chat'||body.op==='web'),lim=slow?170000:60000;
+  const j=await new Promise((res,rej)=>{const acs=[],tms=[];let done=false;
+    const fin=(ok,v)=>{if(done)return;done=true;tms.forEach(clearTimeout);acs.forEach(a=>{try{a.abort()}catch(e){}});ok?res(v):rej(v)};
+    const post=()=>{if(done)return;const ac=new AbortController();acs.push(ac);fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:payload,signal:ac.signal}).then(r=>r.json()).then(v=>{if(v&&v.pending)return;fin(true,v)}).catch(()=>{})};
+    const poll=()=>{if(done)return;const ac=new AbortController();acs.push(ac);const t=setTimeout(()=>ac.abort(),9000);fetch(API+'?key='+encodeURIComponent(kk)+'&rid='+rid+'&t='+Date.now(),{credentials:'omit',cache:'no-store',signal:ac.signal}).then(r=>r.json()).then(v=>{clearTimeout(t);if(v&&!v.pending)fin(true,v)}).catch(()=>{clearTimeout(t)})};
+    post();tms.push(setTimeout(()=>{tms.push(setInterval(poll,4000));poll()},slow?8000:5000),setTimeout(post,slow?45000:15000),setTimeout(()=>fin(false,{code:'timeout'}),lim))});if(j.error==='key'||j.error==='locked'){store.del('cgm-key');showKey(j.error==='locked'?'Too many wrong tries: password login is locked for 1 hour.':'Wrong password, try again.')}return j;
 }
 const TEAMS=[
  {id:'ytj',name:'Team YT Jobs',tag:/TEAM-YTJ/i,legacy:/yt ?jobs/i,color:0xE5484D,css:'#E5484D',where:'Cloud + PC browser',sched:'Every hour at :05',mins:[5],step:1,cad:60,inbox:'https://ytjobs.co/chat',job:'https://ytjobs.co/job/search/video_editor',
@@ -333,7 +335,9 @@ async function refresh(fromCache){
 }
 let seenWait=null;
 function notifyNew(w){const ids=new Set(w.map(x=>x.r[10]||x.r[0]+x.r[3]));if(seenWait){for(const x of w){const id=x.r[10]||x.r[0]+x.r[3];if(!seenWait.has(id)&&'Notification'in window&&Notification.permission==='granted')new Notification('Reply waiting: '+String(x.r[3]).replace(/<.*>/,''),{body:x.r[2]+' · '+x.r[4],icon:'../monitor-app/icon-192.png'})}}seenWait=ids}
-async function aiStatus(){try{AI=await api({op:'aistatus'})}catch(e){AI={}}}
+async function aiStatus(){try{AI=await api({op:'aistatus'})}catch(e){AI={}}
+  /* Claude (AK's API credit) becomes the default chat brain once, when a key is connected; AK can still pick another model */
+  try{if(AI&&AI.claude&&!store.get('cg-auto-claude')){store.set('cg-auto-claude','1');store.set('cg-model','claude-sonnet-5-5');const sel=document.getElementById('cmodel');if(sel)sel.value='claude-sonnet-5-5'}}catch(e){}}
 function setK(id,v){document.getElementById(id).textContent=v}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function links(s){return esc(s).replace(/https?:\/\/[^\s·|,)<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>46?u.slice(0,44)+'…':u}</a>`)}
@@ -770,8 +774,9 @@ document.getElementById('pane').addEventListener('click',async e=>{
 });
 /* ===== 4 Dec: chat extras (web sources, images, video prompts) + agent controls from chat ===== */
 function imgURL(p,seed){return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=1024&height=1024&nologo=true&seed='+(seed||Math.floor(Math.random()*1e6))}
+window.imgRetry=el=>{const n=+el.dataset.try||0;if(n>=4){el.alt='Free image service is busy. Press Another version in a minute.';return}el.dataset.try=n+1;setTimeout(()=>{el.src=imgURL(el.dataset.ip)},2500+n*2500)};
 function chatExtra(m,i){let h='';
-  if(m.img)h+=`<div class="cimg"><img src="${esc(m.img)}" alt="Generated image" loading="lazy" style="width:100%;border-radius:10px;margin-top:6px;background:#111;min-height:120px"><div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(m.img)}">Open / download</a><button class="btn" data-again="${i}">Another version</button><button class="btn" data-gemp="${i}">Make in Gemini app</button></div><div class="dim" style="font-size:10.5px">Free image AI (no key). For the best quality use Gemini app (your Pro plan).</div></div>`;
+  if(m.img)h+=`<div class="cimg"><img src="${esc(m.img)}" alt="Generated image" data-ip="${esc(m.iprompt||'')}" data-try="0" onerror="imgRetry(this)" loading="lazy" style="width:100%;border-radius:10px;margin-top:6px;background:#111;min-height:120px"><div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(m.img)}">Open / download</a><button class="btn" data-again="${i}">Another version</button><button class="btn" data-gemp="${i}">Make in Gemini app</button></div><div class="dim" style="font-size:10.5px">Free image AI (no key). For the best quality use Gemini app (your Pro plan).</div></div>`;
   if(m.vprompt)h+=`<div class="row"><button class="btn pri" data-gemp="${i}">Make video in Gemini (Veo)</button><button class="btn" data-ccopy="${i}">Copy prompt</button></div><div class="dim" style="font-size:10.5px">Prompt is copied; paste it in Gemini, choose Video. Your Gemini Pro plan makes the video.</div>`;
   if(m.src&&m.src.length)h+=`<div class="dim" style="font-size:11px;margin-top:6px">Sources: `+m.src.slice(0,6).map(s=>`<a target="_blank" rel="noopener" href="${esc(s.uri||s.url||'')}">${esc(String(s.title||s.uri||'link').slice(0,60))}</a>`).join(' · ')+`</div>`;
   (m.ctl||[]).forEach((c,j)=>{h+=`<div class="item" style="margin-top:8px;white-space:normal"><div class="h">${esc(c.label)}</div>${esc(c.agent.name)} · ${esc(c.agent.team)}${c.text?'<br>'+esc(c.text):''}<div class="row">${c.done?'<span class="dim">Done ✓</span>':`<button class="btn pri" data-ctlgo="${i}-${j}">Confirm</button><span class="dim" style="font-size:11px;align-self:center">not done until you confirm</span>`}</div></div>`});
@@ -804,13 +809,13 @@ async function sendChat(){const c=document.getElementById('cin'),text=c.value.tr
   if(mode==='image'){C.push({role:'ai',model:'Free image AI',text:'Image for: '+text,img:imgURL(text),iprompt:text});saveChats();paint();return}
   if(mode==='video'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'chat',text:'Write ONE ready-to-paste video prompt for Google Veo (8 seconds): subject, action, camera move, lens, lighting, mood, setting, sound. English only, no extra words. Idea: '+text,history:[],model:document.getElementById('cmodel').value})}catch(e){r={error:'network'}}
     C.pop();const vp=String((r&&r.reply)||text).replace(/^```\w*|```$/g,'').trim();C.push({role:'ai',model:'Video prompt',text:'**Video prompt (Veo, 8 s):**\n\n'+vp,vprompt:vp});saveChats();paint();return}
-  if(mode==='web'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'web',text})}catch(e){r={error:'network'}}
+  if(mode==='web'){C.push({role:'ai',text:'…'});paint();let r;try{r=await api({op:'web',text,model:document.getElementById('cmodel').value})}catch(e){r={error:'network'}}
     C.pop();if(!r||r.error){C.push({role:'ai',text:r&&/unknown|bad op|not allowed/i.test(r.error||'')?'Web search is being switched on in the cloud brain. Try again in a few minutes.':'Web search did not answer ('+esc(String(r&&r.error||'network')).slice(0,400)+'). Try again shortly.'})}
-    else{window.__webnote=r.note||'';C.push({role:'ai',model:r.mode==='ddg'?'Web search + Gemini':r.mode==='none'?'Gemini · NOT checked on the web':'Gemini + Google Search',text:String(r.reply||''),src:r.sources||[]})}saveChats();paint();return}
+    else{window.__webnote=r.note||'';C.push({role:'ai',model:r.mode==='claude'?'Claude + web search':r.mode==='ddg'?'Web search (DuckDuckGo) + AI':'Gemini + Google Search',text:String(r.reply||''),src:r.sources||[]})}saveChats();paint();return}
   const hist=C.slice(-9,-1).filter(m=>m.role!=='brief').map(m=>({role:m.role==='me'?'me':'ai',text:m.text}));C.push({role:'ai',text:'…'});paint();
   const model=document.getElementById('cmodel').value;let r;try{if(!BR.t&&!DEMO)await Promise.race([loadBrain(),new Promise(r=>setTimeout(r,8000))]);r=await api({op:'chat',text:text+kCtx(text),history:hist,model})}catch(e){r={error:'network'}}
   C.pop();if(r.error)C.push({role:'ai',text:r.error==='no_ai_key'?'AI is not switched on yet: paste the free Gemini key in the box above (one time).':r.error==='no_claude_key'?'Claude is not connected yet: paste your Claude API key in the box above (one time).':r.error==='no_openai_key'?'ChatGPT is not connected yet: paste your OpenAI API key in the box above (one time).':r.error.startsWith('ai_busy')?'Free AI is busy for a minute. Your message is safe; try again shortly.':'Problem: '+r.error});
-  else C.push({role:'ai',model:model||'Gemini',text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:(r.actions||[]).filter(a=>a&&a.type!=='order'),orders:(r.actions||[]).filter(a=>a&&a.type==='order')});
+  else C.push({role:'ai',src:r.sources||[],model:(model||'Gemini')+((r.sources||[]).length?' + web search':''),text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:(r.actions||[]).filter(a=>a&&a.type!=='order'),orders:(r.actions||[]).filter(a=>a&&a.type==='order')});
   saveChats();if(!r.error&&!AI.ai)await aiStatus();paint();meetAfterReply(C[C.length-1]);if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
 document.getElementById('csend').onclick=sendChat;{const sel=document.getElementById('cmodel');sel.value=store.get('cg-model')||'';sel.onchange=()=>{store.set('cg-model',sel.value);paint()}}document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
