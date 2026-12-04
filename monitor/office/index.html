@@ -387,7 +387,7 @@ function paint(){
   if(TAB==='ak'){const PN=PLAT.filter(r=>/NEEDS AK/i.test(r[5]+' '+r[6])),OO=ORD.filter(o=>!/DONE/i.test(o.r[3]||''));
     h+=`<div class="item" style="border-color:#F5A52466"><b>Pending for AK: ${PN.length+NEED.length}</b> <span class="dim">· ${PN.length} platform · ${NEED.length} decisions · ${OO.length} open orders</span></div>`;
     h+=`<h4>Platform blockers (${PN.length})</h4>`+PN.map(r=>`<div class="item" data-rec="${esc(r[0])}"><div class="h">${esc(r[0])}</div>${links((r[6]||'')+' · '+(r[5]||''))}<div class="row">${r[4]?`<a class="btn" target="_blank" href="${esc(r[4])}">Open inbox</a>`:''}${r[3]?`<a class="btn" target="_blank" href="${esc(r[3])}">Open profile</a>`:''}</div></div>`).join('');
-    {const RR=ceoReports();h+=`<h4 data-rec="need">Decisions for AK (${NEED.length})</h4>`+(NEED.map(x=>{const p=RR.find(q=>q.src==='jl'&&q.row===x.row);return p?repLine(Object.assign({},p,{dec:true})):rowCard(x)}).join('')||'<p class="dim">Nothing waiting.</p>')};
+    {if(!MON.t&&!MON.loading)loadMoney();const RR=ceoReports();h+=ceoCheck()+`<h4 data-rec="need">Decisions for AK (${NEED.length})</h4>`+(NEED.map(x=>{const p=RR.find(q=>q.src==='jl'&&q.row===x.row);return p?repLine(Object.assign({},p,{dec:true})):rowCard(x)}).join('')||'<p class="dim">Nothing waiting.</p>')};
     h+=`<h4>Your open orders (${OO.length})</h4>`+OO.map(o=>`<div class="item"><div class="h">${esc(o.r[1])}<span class="t">${esc(o.r[0])}</span></div>${esc(o.r[2])}<div class="dim">${esc(o.r[3]||'OPEN')} ${links(o.r[4]||'')}</div></div>`).join('')}
   if(TAB==='plat')h+=`<h4>All accounts · open, reply, post, check</h4><div class="grid2">`+PLAT.map(r=>`<div class="plat"><b>${esc(r[0])}</b><div class="s">${esc((r[5]||'').slice(0,120))}</div><div class="row">${r[3]?`<a class="btn" target="_blank" rel="noopener" href="${esc(r[3])}">Profile</a>`:''}${r[4]&&/^http/.test(r[4])?`<a class="btn" target="_blank" rel="noopener" href="${esc(r[4])}">Inbox</a>`:''}</div></div>`).join('')+`</div>`;
   if(TAB==='teams')h+=TEAMS.map(teamCard).join('');
@@ -456,16 +456,19 @@ async function loadMoney(force){if(MON.loading||(!force&&MON.t&&Date.now()-MON.t
   MON.t=Date.now();MON.loading=false;if(TAB==='money')paint()}
 const mNum=v=>{const n=parseFloat(String(v||'').replace(/[^0-9.\-]/g,''));return isFinite(n)?n:0};
 function moneyPane(){if(!MON.t&&!MON.loading)loadMoney();const R=MON.rows,sprint=R.find(r=>/\$200 SPRINT/i.test(r[3]||''));
-  const earned=R.filter(r=>/EARNED/i.test(r[2]||'')||/^WON/i.test(r[9]||'')).reduce((a,r)=>a+mNum(r[6]),0);
+  const earned=R.filter(r=>/EARNED/i.test(r[2]||'')).reduce((a,r)=>a+mNum(r[6]),0);
+  const confirmed=R.filter(r=>!/EARNED/i.test(r[2]||'')&&/^(WON|CONFIRMED)/i.test(r[9]||'')).reduce((a,r)=>a+mNum(r[6]),0);
   const open=R.filter(r=>r!==sprint&&!/^(WON|LOST)/i.test(r[9]||'')&&!/EARNED/i.test(r[2]||''));
   const wt=open.reduce((a,r)=>a+(mNum(r[8])||mNum(r[6])*mNum(r[7])/100),0);
   const st=['FOUND','QUALIFIED','PITCHED','PROPOSAL','WON','LOST'],by={};R.forEach(r=>{const k=String(r[9]||'').toUpperCase().split(/[\s·-]/)[0];if(st.includes(k))by[k]=(by[k]||0)+1});
   const pct=(v,g)=>Math.min(100,Math.round(v/g*100));
   const ag=REG.filter(r=>/money/i.test(r[2]||''));
   let h=`<div class="brh"><div><b style="color:#facc15">Money Department</b> <span class="dim">revenue team · runs in the cloud every 3 h · rules SK80-SK93</span></div><button class="btn" id="monref" style="padding:3px 9px;font-size:11px">${MON.loading?'Loading…':'Refresh'}</button></div>${MON.err?`<div style="color:#F5A524;font-size:11.5px">Money Desk could not be read (${esc(MON.err)}).</div>`:''}
-  <div class="mgoal"><div><b>$${earned.toLocaleString()}</b> earned <span class="dim">of $200 sprint · by Sat 6 Dec</span></div><i style="width:${pct(earned,200)}%"></i></div>
+  <div class="mgoal"><div><b>$${earned.toLocaleString()}</b> <span class="dim">actually received, of the $200 sprint · by Sat 6 Dec</span></div><i style="width:${pct(earned,200)}%"></i></div>
+  ${confirmed?`<div class="dim" style="font-size:11.5px;margin:-4px 0 8px">Plus $${confirmed.toLocaleString()} ordered and confirmed by a client but <b>not paid yet</b> — it only counts above once the money is in the PayPal account.</div>`:''}
   <div class="mgoal"><div><b>$${earned.toLocaleString()}</b> <span class="dim">of $5,000 · by 18 Dec</span><span style="float:right" class="dim">$${Math.round(wt).toLocaleString()} weighted in play</span></div><i style="width:${pct(earned,5000)}%;background:#a78bfa"></i></div>
   ${sprint&&sprint[13]?`<div class="item" style="border-color:#facc1555"><div class="h">Sprint status <span class="t">${esc(sprint[0]||'')}</span></div>${esc(String(sprint[13]).slice(0,400))}</div>`:''}
+  ${ceoCheck()}
   <div class="mstages">${st.map(k=>`<span><b>${by[k]||0}</b>${k}</span>`).join('')}</div>
   <div class="row" style="margin:4px 0 8px"><button class="btn pri" data-mask="1">Ask the Revenue Chief</button><a class="btn" target="_blank" rel="noopener" href="${SHEET}">Open Money Desk</a></div>
   <h4 class="kh">Top opportunities by weighted $</h4>`;
@@ -683,6 +686,31 @@ function renderBrief(m){const dec=m.items.filter(p=>p.dec),rest=m.items.filter(p
    <div class="fresh">${m.fresh.map(f=>`<span><i style="background:${f[1]}"></i>${esc(f[0])} · ${f[2]?(f[3]?(ur?'last update ':'last update ')+ago(f[2])+' ago':ago(f[2])+' ago'):'no update yet'}</span>`).join('')}</div>
    ${dec.length?`<h4>${ur?'Aap ka faisla chahiye':'Needs your decision'} (${dec.length})</h4>`+dec.map(p=>repLine(p,1)).join(''):`<div class="dim" style="margin:6px 0">${ur?'Koi faisla pending nahi.':'No decision waiting.'}</div>`}
    ${rest.length?`<h4>${ur?'Kya hua':'What happened'} (${rest.length})</h4>`+rest.map(p=>repLine(p,1)).join(''):`<div class="dim">${ur?'Pichli briefing ke baad koi nayi report nahi.':'No new reports since the last briefing.'}</div>`}</div>`}
+/* ===== CEO AK verification (4 Dec 2026): before anything is shown as done or earned, the claim is checked against the evidence.
+   AK asked why the CEO was not verifying; a wrong "$40 earned" reached the screen. These checks run on every repaint, cost nothing
+   and never guess: each flag names the row and what is missing. ===== */
+const CEOV={rx:{
+  paid:/\b(not paid|unpaid|no payment|payment pending|awaiting payment|not yet paid|nothing is paid|\$0 (?:received|paid))\b/i,
+  akok:/\b(AK (?:ok|OK|confirmed|approved|agreed|said yes)|approved by AK|AK ne (?:ok|haan)|AK confirm)/i,
+  akdid:/\bAPPROVED by AK\b/i,
+  deliv:/\b(delivered|sent to client|handed over|client received)\b/i
+}};
+function ceoFlags(){const F=[],rows=(MON&&MON.rows)||[];
+  rows.forEach((r,i)=>{const row=i+2,stage=String(r[9]||'').toUpperCase(),type=String(r[2]||'').toUpperCase(),all=r.join(' '),v=mNum(r[6]);
+    if(/EARNED/.test(type)&&!/(paid|received|payment|paypal|invoice)/i.test(all))F.push({sev:'hi',t:`Money Desk row ${row} is marked EARNED ($${v}) but nothing in it says the money was received. Earned must mean the money is in the account.`,w:String(r[3]||'').slice(0,70)});
+    if(/^WON/.test(stage)&&CEOV.rx.paid.test(all)&&!/EARNED/.test(type))F.push({sev:'hi',t:`Money Desk row ${row} is marked WON ($${v}) while its own notes say it is not paid. Use CONFIRMED ORDER until the money arrives.`,w:String(r[3]||'').slice(0,70)});
+    if(CEOV.rx.akok.test(all)&&!CEOV.rx.akdid.test(all))F.push({sev:'hi',t:`Money Desk row ${row} says AK confirmed or approved something. AK's approval only exists when he presses Approve here, which writes "APPROVED by AK".`,w:String(r[3]||'').slice(0,70)});
+  });
+  (ROWS||[]).slice(0,180).forEach(x=>{const all=x.txt||'';
+    if(CEOV.rx.akok.test(all)&&!CEOV.rx.akdid.test(all))F.push({sev:'hi',t:`Job Leads row ${x.row} claims AK's OK. Nothing here recorded it: only the Approve button writes "APPROVED by AK".`,w:String(x.r[1]||'')+' · '+String(x.r[4]||'').slice(0,60)});
+    if(CEOV.rx.deliv.test(all)&&/\b(draft|not built|no file|pending)\b/i.test(all))F.push({sev:'md',t:`Job Leads row ${x.row} says delivered, but the same row still calls it a draft or unbuilt.`,w:String(x.r[1]||'')});
+  });
+  const seen=new Set();return F.filter(f=>{const k=f.sev+f.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12)}
+function ceoCheck(){const F=ceoFlags();
+  if(!F.length)return `<div class="item" style="border-color:#30A46C55"><div class="h"><span style="color:#4ade80">CEO check</span><span class="t">${MON&&MON.t?'checked just now':'Money Desk not read yet'}</span></div><div class="dim">No contradiction found between what the agents claim and the evidence in the sheets. Money counts as earned only when it is paid.</div></div>`;
+  return `<div class="item" style="border-color:#E5484D88"><div class="h"><span style="color:#ff8a80">CEO check · ${F.length} claim${F.length>1?'s':''} the evidence does not support</span></div>`+
+    F.map(f=>`<div style="margin:6px 0"><b style="color:${f.sev==='hi'?'#ff8a80':'#F5A524'}">•</b> ${esc(f.t)}${f.w?`<div class="dim" style="font-size:11px">${esc(f.w)}</div>`:''}</div>`).join('')+
+    `<div class="dim" style="font-size:11px;margin-top:6px">AK sees this before the numbers. Nothing is counted as money until it is actually paid.</div></div>`}
 function ceoHeader(){return `<div class="ceohd"><img src="ak_avatar.jpg" alt="AK"><div><b>AK · CEO</b><div class="dim" style="font-size:11px">Briefings from all five teams · presence: ${MEET.on?'<span style="color:#4ade80">online · in a meeting with you</span>':'no live signal'}</div></div></div><div class="ceoq"><button data-ceo="meet" class="${MEET.on?'mon':'mst'}">${MEET.on?'End meeting':'Start meeting · voice'}</button><button data-ceo="brief">Brief me</button><button data-ceo="dec">Who needs my decision?</button><button data-ceo="rep">Show team reports</button></div>`+meetHtml()}
 /* ===== Meeting with AK · CEO: voice in (browser speech recognition), voice out (browser speech), lips move; orders stay drafts ===== */
 const MEET={on:false,rec:null,listening:false,speaking:false,heard:'',final:'',lang:store.get('cg-meetlang')||'en-IN',await:false,err:null};
