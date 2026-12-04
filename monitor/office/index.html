@@ -892,7 +892,7 @@ async function sendChat(){const c=document.getElementById('cin'),text=c.value.tr
   else C.push({role:'ai',src:r.sources||[],model:(model||'Gemini')+((r.sources||[]).length?' + web search':''),text:(r.reply||'')+((r.done||[]).length?'\n\n✓ '+r.done.join('\n✓ '):''),emails:(r.actions||[]).filter(a=>a&&a.type!=='order'),orders:(r.actions||[]).filter(a=>a&&a.type==='order')});
   saveChats();if(!r.error&&!AI.ai)await aiStatus();paint();meetAfterReply(C[C.length-1]);if((r.done||[]).length){refresh();toast(r.done.join(' · '))}}
 document.getElementById('csend').onclick=sendChat;{const sel=document.getElementById('cmodel');sel.value=store.get('cg-model')||'';sel.onchange=()=>{store.set('cg-model',sel.value);paint()}}document.getElementById('cin').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
-{/* composer, rebuilt for phones 4 Dec: Enter makes a new line on a touch screen, the round button sends; the box grows with the text */
+try{/* composer, rebuilt for phones 4 Dec: Enter makes a new line on a touch screen, the round button sends; the box grows with the text */
  const ta=document.getElementById('cin'),sendBtn=document.getElementById('csend');
  sendBtn.innerHTML='<span class="wide-only">Send</span><span class="nar-only">\u2191</span>';
  const grow=()=>{if(!isPhone())return;ta.style.height='38px';ta.style.height=Math.min(132,ta.scrollHeight)+'px'};
@@ -902,7 +902,7 @@ document.getElementById('csend').onclick=sendChat;{const sel=document.getElement
  sendBtn.addEventListener('click',()=>setTimeout(window.__afterSend,60));
  /* mode chips mirror the hidden select, so every path still reads cmode.value */
  const sel=document.getElementById('cmode'),chips=[...document.querySelectorAll('#cmodes button')];
- if(isPhone())document.getElementById('cmodes').appendChild(document.getElementById('cmodel'));
+ try{if(isPhone())document.getElementById('cmodes').appendChild(document.getElementById('cmodel'))}catch(e){}
  const syncChips=()=>chips.forEach(c=>c.classList.toggle('on',c.dataset.m===sel.value));
  chips.forEach(c=>c.addEventListener('click',()=>{sel.value=c.dataset.m;syncChips();ta.focus()}));
  sel.addEventListener('change',syncChips);syncChips();
@@ -911,7 +911,7 @@ document.getElementById('csend').onclick=sendChat;{const sel=document.getElement
  let y0=null,wasTall=false;
  grab.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;wasTall=side.classList.contains('tall')},{passive:true});
  grab.addEventListener('touchend',e=>{if(y0===null)return;const dy=(e.changedTouches[0].clientY-y0);if(dy<-40)side.classList.add('tall');else if(dy>40)side.classList.remove('tall');y0=null});
-}
+}catch(e){console.warn('composer init',e)}
 window.__focus=id=>{FOCUS=TEAMS.find(t=>t.id===id);TAB='feed';[...document.querySelectorAll('.tabs button')].forEach(x=>x.classList.toggle('on',x.dataset.t==='feed'));paint();flyTo(FOCUS)};
 
 /* ---------- big screen view: what an agent, team or wall screen is doing right now ---------- */
@@ -1591,7 +1591,7 @@ function updateScene(){TEAMS.forEach(t=>{t.staff.forEach(st=>{const s=st.seat;if
 // ---------- loop ----------
 const clk=new THREE.Timer();let perfA=16,lastShadow=0,lastT=0;
 window.__perf={};
-let lastR=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden||sheetHidesScene())return;if(LOW){if(ts-lastR<31)return;lastR=ts}clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
+let lastR=0,FRM=0;function loop(ts){requestAnimationFrame(loop);if(document.hidden||(FRM>8&&sheetHidesScene()))return;FRM++;if(LOW){if(ts-lastR<31)return;lastR=ts}clk.update(ts);const t=clk.getElapsed(),dt=Math.min(.05,clk.getDelta());const t0=performance.now();
   if(GLD){const k=Math.min(1,(performance.now()-GLD.s)/GLD.d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.position.lerpVectors(GLD.p0,GLD.p1,e);ctl.target.lerpVectors(GLD.t0,GLD.t1,e);if(k>=1)GLD=null}
   droneTick();courierTick(dt);if(RACKLED[0]&&!RM)RACKLED[0].material.emissiveIntensity=2.2+Math.sin(t*9)*.8;
   let moving=0;for(const a of AGENTS)moving+=agentTick(a,t,dt);
