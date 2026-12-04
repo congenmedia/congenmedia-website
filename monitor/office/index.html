@@ -277,14 +277,14 @@ function parseT(s){if(!s)return null;s=String(s).trim();let m=s.match(/(\d{4})-(
 function teamOf(row){const j=row.join(' | ');for(const t of TEAMS)if(t.tag.test(j))return t;const p=String(row[1]||'');for(const t of TEAMS)if(t.legacy.test(p))return t;return null}
 let ROWS=[],PLAT=[],ORD=[],NEED=[],INB=[],AI={};
 const tmo=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
-async function inboxTail(){const a=await tmo(rd('Cloud Inbox!A1:A3000'),15000,null);if(!a)return[];const n=a.length,from=Math.max(2,n-119);const out=[a[0]||[]];for(let i=from;i<=n;i+=30){const ch=await tmo(rd(`Cloud Inbox!A${i}:K${Math.min(n,i+29)}`),15000,null);if(!ch)break;out.push(...ch)}return out}
+async function inboxTail(){const a=await tmo(rdR('Cloud Inbox!A1:A3000'),30000,null);if(!a)return[];const n=a.length,from=Math.max(2,n-119);const out=[a[0]||[]];for(let i=from;i<=n;i+=30){const ch=await tmo(rdR(`Cloud Inbox!A${i}:K${Math.min(n,i+29)}`),30000,null);if(!ch)break;out.push(...ch)}return out}
 async function refresh(){
   try{
-    const [jl,pl,od,ib]=await Promise.all([rd('Job Leads!A1:L4000'),rd('Platforms!A1:H60'),rd('AK Orders!A1:E400'),inboxTail().catch(()=>[])]);
+    const [jl,pl,od,ib]=await Promise.all([rdR('Job Leads!A1:L4000'),rdR('Platforms!A1:H60'),rdR('AK Orders!A1:E400'),inboxTail().catch(()=>[])]);
     ROWS=jl.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0]),team:teamOf(r),txt:r.join(' · ')})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
     PLAT=pl.slice(1).filter(r=>r[0]);ORD=od.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r[2]);
     INB=ib.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0])})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
-    {const [rg,bd]=await Promise.all([rd('Agent Registry!A1:J220').catch(()=>null),readBoard().catch(()=>null)]);if(rg)REG=rg.slice(1).filter(r=>r[0]);if(bd)BOARD=bd}
+    {const [rg,bd]=await Promise.all([rdR('Agent Registry!A1:J220').catch(()=>null),readBoard().catch(()=>null)]);if(rg)REG=rg.slice(1).filter(r=>r[0]);if(bd)BOARD=bd}
     NEED=ROWS.filter(x=>/NEEDS AK|notify AK|AK must|Asim will|ALERT/i.test(x.txt)&&!/APPROVED by AK|REJECTED by AK/i.test(x.txt)&&Date.now()-x.t<3*864e5).slice(0,40);{const nt=ROWS[0]?ROWS[0].t:0;if(window.__lastRT&&nt>window.__lastRT)ceoGlance();window.__lastRT=nt}
     const day=Date.now()-864e5,today=ROWS.filter(x=>x.t>day);
     const waiting=INB.filter(x=>/WAITING/i.test(x.r[9]||'')&&Date.now()-x.t<5*864e5);
