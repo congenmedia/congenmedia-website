@@ -1464,7 +1464,7 @@ document.getElementById('grab').onclick=()=>{document.getElementById('side').cla
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('install').style.display='inline-flex'});
 document.getElementById('install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('install').style.display='none'}else toast('On iPhone: Share > Add to Home Screen. On Android/PC: browser menu > Install app.')};
 if(!matchMedia('(display-mode: standalone)').matches)document.getElementById('install').style.display='inline-flex';
-aiStatus().then(()=>{refresh();paint()});setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
+refresh();tmo(aiStatus(),15000).then(()=>paint());setInterval(refresh,60000);setInterval(aiStatus,300000);paint();
 </script>
 </body>
 </html>
