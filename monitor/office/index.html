@@ -276,9 +276,11 @@ function nextRun(t){const n=pkt();for(let add=0;add<60*26;add++){const d=new Dat
 function parseT(s){if(!s)return null;s=String(s).trim();let m=s.match(/(\d{4})-(\d{2})-(\d{2})[ T]+(\d{1,2}):(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-5,+m[5]);m=s.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return Date.UTC(+m[1],+m[2]-1,+m[3],7);const d=Date.parse(s);return isNaN(d)?null:d}
 function teamOf(row){const j=row.join(' | ');for(const t of TEAMS)if(t.tag.test(j))return t;const p=String(row[1]||'');for(const t of TEAMS)if(t.legacy.test(p))return t;return null}
 let ROWS=[],PLAT=[],ORD=[],NEED=[],INB=[],AI={};
+const tmo=(p,ms,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),ms))]);
+async function inboxTail(){const a=await tmo(rd('Cloud Inbox!A1:A3000'),15000,null);if(!a)return[];const n=a.length,from=Math.max(2,n-119);const out=[a[0]||[]];for(let i=from;i<=n;i+=30){const ch=await tmo(rd(`Cloud Inbox!A${i}:K${Math.min(n,i+29)}`),15000,null);if(!ch)break;out.push(...ch)}return out}
 async function refresh(){
   try{
-    const [jl,pl,od,ib]=await Promise.all([rd('Job Leads!A1:L4000'),rd('Platforms!A1:H60'),rd('AK Orders!A1:E400'),rd('Cloud Inbox!A1:K600').catch(()=>[])]);
+    const [jl,pl,od,ib]=await Promise.all([rd('Job Leads!A1:L4000'),rd('Platforms!A1:H60'),rd('AK Orders!A1:E400'),inboxTail().catch(()=>[])]);
     ROWS=jl.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0]),team:teamOf(r),txt:r.join(' · ')})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
     PLAT=pl.slice(1).filter(r=>r[0]);ORD=od.slice(1).map((r,i)=>({r,row:i+2})).filter(o=>o.r[2]);
     INB=ib.slice(1).map((r,i)=>({r,row:i+2,t:parseT(r[0])})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
