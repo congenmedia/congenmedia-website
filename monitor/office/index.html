@@ -1531,7 +1531,7 @@ function layoutLabels(){const r=sceneRect(),W=innerWidth,H=innerHeight,placed=[]
 window.__labelRects=()=>LABELS.filter(o=>o.el.style.display!=='none'&&o.want).map(o=>{const b=o.el.getBoundingClientRect();return [o.kind,o.el.textContent.slice(0,30),b.x|0,b.y|0,b.width|0,b.height|0]});
 
 // ---------- camera: fit the building to 85–92% of the visible scene rectangle ----------
-function sceneRect(){const W=innerWidth,H=innerHeight,side=document.getElementById('side'),open=!side.classList.contains('hidden');let x0=0,y0=document.getElementById('top').getBoundingClientRect().bottom+6,x1=W,y1=H;
+function sceneRect(){const W=innerWidth,H=innerHeight,side=document.getElementById('side'),open=!side.classList.contains('hidden')&&side.offsetParent!==null;let x0=0,y0=document.getElementById('top').getBoundingClientRect().bottom+6,x1=W,y1=H;
   const dp=document.getElementById('dept').getBoundingClientRect();
   if(!isMob()){if(open)x1=side.getBoundingClientRect().left-10;y1=dp.top-6}else{if(open)y1=side.getBoundingClientRect().top-4;y1=Math.min(y1,dp.top-4)}
   return {x0,y0,x1,y1,w:x1-x0,h:Math.max(60,y1-y0)}}
