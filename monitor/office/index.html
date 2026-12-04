@@ -689,28 +689,35 @@ function renderBrief(m){const dec=m.items.filter(p=>p.dec),rest=m.items.filter(p
 /* ===== CEO AK verification (4 Dec 2026): before anything is shown as done or earned, the claim is checked against the evidence.
    AK asked why the CEO was not verifying; a wrong "$40 earned" reached the screen. These checks run on every repaint, cost nothing
    and never guess: each flag names the row and what is missing. ===== */
-const CEOV={rx:{
+const CEOV={
   paid:/\b(not paid|unpaid|no payment|payment pending|awaiting payment|not yet paid|nothing is paid|\$0 (?:received|paid))\b/i,
-  akok:/\b(AK (?:ok|OK|confirmed|approved|agreed|said yes)|approved by AK|AK ne (?:ok|haan)|AK confirm)/i,
-  akdid:/\bAPPROVED by AK\b/i,
-  deliv:/\b(delivered|sent to client|handed over|client received)\b/i
-}};
-function ceoFlags(){const F=[],rows=(MON&&MON.rows)||[];
-  rows.forEach((r,i)=>{const row=i+2,stage=String(r[9]||'').toUpperCase(),type=String(r[2]||'').toUpperCase(),all=r.join(' '),v=mNum(r[6]);
-    if(/EARNED/.test(type)&&!/(paid|received|payment|paypal|invoice)/i.test(all))F.push({sev:'hi',t:`Money Desk row ${row} is marked EARNED ($${v}) but nothing in it says the money was received. Earned must mean the money is in the account.`,w:String(r[3]||'').slice(0,70)});
-    if(/^WON/.test(stage)&&CEOV.rx.paid.test(all)&&!/EARNED/.test(type))F.push({sev:'hi',t:`Money Desk row ${row} is marked WON ($${v}) while its own notes say it is not paid. Use CONFIRMED ORDER until the money arrives.`,w:String(r[3]||'').slice(0,70)});
-    if(CEOV.rx.akok.test(all)&&!CEOV.rx.akdid.test(all))F.push({sev:'hi',t:`Money Desk row ${row} says AK confirmed or approved something. AK's approval only exists when he presses Approve here, which writes "APPROVED by AK".`,w:String(r[3]||'').slice(0,70)});
+  /* a claim that AK already approved. "waiting for AK", "needs AK OK", "AK must confirm" are requests, not claims, so they are skipped */
+  akok:/\b(?:AK (?:confirmed|approved|agreed|said yes|OK'?d)|approved by AK|AK ne (?:ok|haan) kar)/ig,
+  ask:/(wait|need|must|pending|once |after |if |when |before |to be|asking|ask )[^.]{0,45}$/i,
+  done:/\bAPPROVED by AK\b/i,
+  deliv:/\b(delivered|sent to client|handed over|client received)\b/i};
+function akClaim(txt){const t=String(txt||'');CEOV.akok.lastIndex=0;let m;while((m=CEOV.akok.exec(t))){if(!CEOV.ask.test(t.slice(Math.max(0,m.index-50),m.index)))return true}return false}
+function ceoFlags(){const money=[],ak=[],del=[],rows=(MON&&MON.rows)||[];
+  rows.forEach((r,i)=>{const row=i+2,stage=String(r[9]||'').toUpperCase(),type=String(r[2]||'').toUpperCase(),v=mNum(r[6]);
+    const all=r.join(' '),claim=r.filter((c,n)=>n!==12).join(' ');/* col M is the "Needs AK?" question, not a claim */
+    if(/EARNED/.test(type)&&!/(paid|received|payment|paypal|invoice)/i.test(all))money.push(`row ${row} is marked EARNED ($${v}) with nothing saying the money arrived`);
+    else if(/^WON/.test(stage)&&CEOV.paid.test(all))money.push(`row ${row} is marked WON ($${v}) while its own notes say it is not paid`);
+    if(akClaim(claim))ak.push('Money Desk row '+row);
   });
-  (ROWS||[]).slice(0,180).forEach(x=>{const all=x.txt||'';
-    if(CEOV.rx.akok.test(all)&&!CEOV.rx.akdid.test(all))F.push({sev:'hi',t:`Job Leads row ${x.row} claims AK's OK. Nothing here recorded it: only the Approve button writes "APPROVED by AK".`,w:String(x.r[1]||'')+' · '+String(x.r[4]||'').slice(0,60)});
-    if(CEOV.rx.deliv.test(all)&&/\b(draft|not built|no file|pending)\b/i.test(all))F.push({sev:'md',t:`Job Leads row ${x.row} says delivered, but the same row still calls it a draft or unbuilt.`,w:String(x.r[1]||'')});
-  });
-  const seen=new Set();return F.filter(f=>{const k=f.sev+f.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12)}
+  (ROWS||[]).slice(0,200).forEach(x=>{const all=x.txt||'';
+    if(akClaim(all)&&!CEOV.done.test(all))ak.push('Job Leads row '+x.row);
+    if(CEOV.deliv.test(all)&&/\b(draft|not built|no file|not sent)\b/i.test(all))del.push('Job Leads row '+x.row)});
+  const F=[];
+  money.slice(0,4).forEach(t=>F.push({sev:'hi',t:'Money Desk '+t+'. Money counts only when it is in the account.'}));
+  if(ak.length)F.push({sev:'hi',t:`${ak.length} row${ak.length>1?'s say':' says'} AK already confirmed or approved something: ${ak.slice(0,6).join(', ')}${ak.length>6?' and more':''}. AK's approval exists only when he presses Approve here, which writes "APPROVED by AK".`});
+  if(del.length)F.push({sev:'md',t:`${del.length} row${del.length>1?'s claim':' claims'} delivery while the same row still calls the work a draft: ${del.slice(0,5).join(', ')}.`});
+  return F.slice(0,8)}
 function ceoCheck(){const F=ceoFlags();
-  if(!F.length)return `<div class="item" style="border-color:#30A46C55"><div class="h"><span style="color:#4ade80">CEO check</span><span class="t">${MON&&MON.t?'checked just now':'Money Desk not read yet'}</span></div><div class="dim">No contradiction found between what the agents claim and the evidence in the sheets. Money counts as earned only when it is paid.</div></div>`;
+  if(!(MON&&MON.t))return `<div class="item"><div class="h">CEO check</div><div class="dim">Reading the Money Desk…</div></div>`;
+  if(!F.length)return `<div class="item" style="border-color:#30A46C55"><div class="h"><span style="color:#4ade80">CEO check</span><span class="t">checked just now</span></div><div class="dim">No contradiction between what the agents claim and the evidence in the sheets. Money counts as earned only when it is paid.</div></div>`;
   return `<div class="item" style="border-color:#E5484D88"><div class="h"><span style="color:#ff8a80">CEO check · ${F.length} claim${F.length>1?'s':''} the evidence does not support</span></div>`+
-    F.map(f=>`<div style="margin:6px 0"><b style="color:${f.sev==='hi'?'#ff8a80':'#F5A524'}">•</b> ${esc(f.t)}${f.w?`<div class="dim" style="font-size:11px">${esc(f.w)}</div>`:''}</div>`).join('')+
-    `<div class="dim" style="font-size:11px;margin-top:6px">AK sees this before the numbers. Nothing is counted as money until it is actually paid.</div></div>`}
+    F.map(f=>`<div style="margin:6px 0"><b style="color:${f.sev==='hi'?'#ff8a80':'#F5A524'}">•</b> ${esc(f.t)}</div>`).join('')+
+    `<div class="dim" style="font-size:11px;margin-top:6px">Shown before the numbers. Nothing counts as money until it is actually paid.</div></div>`}
 function ceoHeader(){return `<div class="ceohd"><img src="ak_avatar.jpg" alt="AK"><div><b>AK · CEO</b><div class="dim" style="font-size:11px">Briefings from all five teams · presence: ${MEET.on?'<span style="color:#4ade80">online · in a meeting with you</span>':'no live signal'}</div></div></div><div class="ceoq"><button data-ceo="meet" class="${MEET.on?'mon':'mst'}">${MEET.on?'End meeting':'Start meeting · voice'}</button><button data-ceo="brief">Brief me</button><button data-ceo="dec">Who needs my decision?</button><button data-ceo="rep">Show team reports</button></div>`+meetHtml()}
 /* ===== Meeting with AK · CEO: voice in (browser speech recognition), voice out (browser speech), lips move; orders stay drafts ===== */
 const MEET={on:false,rec:null,listening:false,speaking:false,heard:'',final:'',lang:store.get('cg-meetlang')||'en-IN',await:false,err:null};
