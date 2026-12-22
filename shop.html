@@ -731,7 +731,7 @@ const mb=document.getElementById("menuBtn"),lk=document.querySelector(".links");
 // ===== Con-Gen assistant (scripted) =====
 (()=>{const W=document.getElementById("cgw"),M=document.getElementById("cgm"),C=document.getElementById("cgc"),F=document.getElementById("cgf"),I=document.getElementById("cgi");let started=false,q=null;
 const IG="https://ig.me/m/congenmedia";
-const P={reel:[35,"per reel (up to 60 s)"],youtube:[89,"per long-form video (up to 15 min, longer is quoted)"],motion:[149,"per motion graphics piece"],thumb:[15,"per thumbnail"],ads:[79,"per ad creative with 3 hooks"],smm:[499,"per month for social media management"],starter:[499,"/month"],growth:[1199,"/month"],pro:[2399,"/month"]};
+const P={reel:[50,"per reel (up to 60 s)"],youtube:[150,"per long-form video (up to 15 min, longer is quoted)"],motion:[165,"per motion graphics piece"],thumb:[17,"per thumbnail"],ads:[89,"per ad creative with 3 hooks"],smm:[549,"per month for social media management"],starter:[549,"/month"],growth:[1299,"/month"],pro:[2649,"/month"]};
 const add=(txt,who="b")=>{const d=document.createElement("div");d.className="m "+who;d.innerHTML=txt;M.appendChild(d);M.scrollTop=M.scrollHeight};
 const chips=a=>{C.innerHTML="";a.forEach(([l,f])=>{const b=document.createElement("button");b.type="button";b.textContent=l;b.onclick=()=>{add(l,"u");f()};C.appendChild(b)})};
 const say=(txt,c)=>{setTimeout(()=>{add(txt);if(c)chips(c)},350)};
@@ -745,7 +745,7 @@ function human(){say(`Our team replies on Instagram DM, usually within a few hou
 function quote(pre){q={};const step=k=>{q.svc=k;q.await="qty";say("How many per month (or how many videos in total)?",[["1",()=>vol(1)],["4",()=>vol(4)],["8",()=>vol(8)],["16",()=>vol(16)],["30",()=>vol(30)]])};
  if(typeof pre==="string")return step(pre);
  say("Great, let's build your quote. What do you need?",[["Reels / Shorts",()=>step("reel")],["YouTube long-form",()=>step("youtube")],["Motion graphics",()=>step("motion")],["Ad creatives",()=>step("ads")],["Thumbnails",()=>step("thumb")],["Full social media",()=>step("smm")]])}
-function vol(n){q.n=n;let est,unit=P[q.svc];if(q.svc==="smm"){est=n>=16?1199:499}else{let disc=n>=16?.8:n>=8?.88:1;est=Math.round(unit[0]*n*disc)}q.est=est;
+function vol(n){q.n=n;let est,unit=P[q.svc];if(q.svc==="smm"){est=n>=16?P.growth[0]:P.smm[0]}else{let disc=n>=16?.8:n>=8?.88:1;est=Math.round(unit[0]*n*disc)}q.est=est;
  const best=q.svc==="reel"&&n>=8?(n>=30?"Pro":n>=16?"Growth":"Starter"):null;
  say(`Estimated: <b>$${est.toLocaleString()}</b>${q.svc==="smm"?"/month":""} for ${n} × ${q.svc==="youtube"?"YouTube videos":q.svc}.${best?`\nTip: the ${best} package fits this volume and includes more.`:""}\nWhat's your name and your Instagram or email so the team can confirm?`);C.innerHTML="";q.await="contact"}
 function finish(txt){q.contact=txt;q.await=null;const sum=`Hi Con-Gen! New brief from the website:\nName/contact: ${q.contact}\nService: ${q.svc}\nQuantity: ${q.n}`;
