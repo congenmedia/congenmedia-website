@@ -53,7 +53,7 @@ root.innerHTML=`<div class="wrap">
    </div>
    <div class="oq-grid" role="group" aria-label="Select a service">${Object.keys(items).map(card).join("")}</div>
    <p class="oq-note" id="oq-note"></p>
-   <p class="oq-more"><a id="oq-details" hidden></a><a href="#svc-plans">Content plans ↗</a><a href="#svc-seo">SEO ↗</a></p>
+   <p class="oq-more"><a id="oq-details" hidden></a><a href="#svc-plans">Content plans ↗</a><a href="#svc-seo">SEO ↗</a><button class="oq-help-chat" type="button">Ask Con-Gen ↗</button></p>
   </div>
   <aside class="oq-summary" tabindex="-1" aria-labelledby="oq-service">
    <div class="oq-top"><span class="oq-label">Your estimate</span><span class="oq-currency">USD</span></div>
@@ -151,6 +151,10 @@ $("#oq-copy").onclick=async()=>{
  catch{manual.value=text;manual.hidden=false;manual.focus();manual.select();status.textContent="Copy the selected text, then paste and send it in Instagram."}
 };
 select(root.dataset.page==="packages"?"starter":"reel");
+$(".oq-help-chat").onclick=()=>window.cgOpen?.();
+if("IntersectionObserver" in window){
+ new IntersectionObserver(([entry])=>root.classList.toggle("oq-active",entry.isIntersecting),{rootMargin:"-92px 0px -28px 0px"}).observe(root);
+}
 window.congenOrder={items,total,usd,choose(key){
  const id=aliases[key]||key;
  if(Object.hasOwn(items,id))select(id);
