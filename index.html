@@ -248,6 +248,8 @@ h1,h2{overflow-wrap:anywhere}
 @media(max-width:720px){#top.is-reel{padding:0!important}.hero-reel{height:56.25vw}.hero-reel video{width:100%;height:auto}.hero.is-reel .hero-c{padding:14px 16px 32px}}
 </style>
 <link rel="stylesheet" href="/assets/project-order.css?v=282f83d75">
+<link rel="stylesheet" href="/assets/featured-films.css">
+<script defer src="/assets/featured-films.js"></script>
 </head>
 <body>
 <nav><div class="wrap">
@@ -287,6 +289,30 @@ h1,h2{overflow-wrap:anywhere}
  <span><b>Reels editing</b></span><span>Motion graphics</span><span><b>Long-form YouTube</b></span><span>Thumbnails</span><span><b>Social media management</b></span><span>Ad creatives</span><span><b>Content plans</b></span><span>SEO</span>
  <span><b>Reels editing</b></span><span>Motion graphics</span><span><b>Long-form YouTube</b></span><span>Thumbnails</span><span><b>Social media management</b></span><span>Ad creatives</span><span><b>Content plans</b></span><span>SEO</span>
 </div></div>
+
+<section id="reels" class="cg-films" data-pg="home" aria-labelledby="cg-title">
+ <div class="wrap">
+  <div class="cg-head">
+   <h2 id="cg-title">Featured <span>reels.</span></h2>
+   <button class="cg-toggle" type="button" hidden>Pause</button>
+  </div>
+  <div class="cg-grid">
+    <a class="cg-film" href="/assets/films/posting-every-day.mp4" aria-label="Play Posting Every Day with sound">
+     <video class="cg-preview" data-src="/assets/films/posting-every-day-preview.mp4" poster="/assets/films/posting-every-day.webp" width="432" height="768" muted loop playsinline preload="none" aria-hidden="true"></video>
+     <span class="cg-label" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4a1.5 1.5 0 0 1 2.26-1.3l13 8a1.52 1.52 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6.5 20Z"/></svg>0:30</span>
+    </a>
+    <a class="cg-film" href="/assets/films/your-content.mp4" aria-label="Play Why Your Content with sound">
+     <video class="cg-preview" data-src="/assets/films/your-content-preview.mp4" poster="/assets/films/your-content.webp" width="432" height="768" muted loop playsinline preload="none" aria-hidden="true"></video>
+     <span class="cg-label" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4a1.5 1.5 0 0 1 2.26-1.3l13 8a1.52 1.52 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6.5 20Z"/></svg>0:23</span>
+    </a>
+    <a class="cg-film" href="/assets/films/social-strategy.mp4" aria-label="Play Social Strategy with sound">
+     <video class="cg-preview" data-src="/assets/films/social-strategy-preview.mp4" poster="/assets/films/social-strategy.webp" width="432" height="768" muted loop playsinline preload="none" aria-hidden="true"></video>
+     <span class="cg-label" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4a1.5 1.5 0 0 1 2.26-1.3l13 8a1.52 1.52 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6.5 20Z"/></svg>0:30</span>
+    </a>
+  </div>
+  <div class="cg-footer"><span>Tap a reel for sound</span><a href="/work">All work ↗</a></div>
+ </div>
+</section>
 
 <section id="order" data-page="home" data-pg="home services packages" aria-label="Services, pricing and order requests">
  <div class="wrap"><h2>Project pricing</h2><p>Send your brief to <a href="mailto:congenmedia@gmail.com">congenmedia@gmail.com</a> for a quote.</p></div>
@@ -539,6 +565,7 @@ function route(){
   link.style.color=active?"var(--ink)":"";
   if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
  });
+ if(hash==="reels"){document.getElementById("reels").scrollIntoView({block:"start"});return}
  if(hash==="contact"){document.getElementById("contact").scrollIntoView();return}
  if(anchor||hash==="packages"||hash==="services"){goToOrder();return}
  if(!hash)scrollTo(0,0);
