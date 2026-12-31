@@ -430,6 +430,15 @@ h1,h2{overflow-wrap:anywhere}
 #bestwork h1 em{font-style:normal;color:#a78bfa}
 #bestwork .lead{color:#b9bdd0}
 #bestwork .bw-feat{margin-top:44px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);background:#000;aspect-ratio:16/9}
+#bestwork .cg-showreels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(24px,3.2vw,44px)}
+#bestwork .cg-showreels .cg-landscape{margin:0;scroll-margin-top:94px}
+#bestwork .cg-showreels .cg-film{aspect-ratio:auto;background:#17172e;box-shadow:0 0 0 1px #ffffff18}
+#bestwork .cg-showreels img{aspect-ratio:16/9;height:auto}
+#bestwork .cg-showreels .cg-film::after{display:none}
+#bestwork .cg-showreels .cg-label{position:static;padding:clamp(12px,1.35vw,18px);gap:12px}
+#bestwork .cg-showreels .cg-label strong{font-size:clamp(17px,1.65vw,22px)}
+#bestwork .cg-showreels .cg-label svg{width:36px;padding:9px}
+@media(max-width:720px){#bestwork .cg-showreels{grid-template-columns:minmax(0,1fr)}}
 #bestwork .bw-feat video{width:100%;height:100%;object-fit:cover;display:block}
 #bestwork .bw-feat .tag{position:absolute;left:22px;top:20px;font:600 13px var(--f-m);letter-spacing:.08em;text-transform:uppercase;background:rgba(11,11,26,.7);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px}
 #bestwork .bw-row{display:grid;gap:22px;margin-top:22px}
@@ -478,11 +487,19 @@ h1,h2{overflow-wrap:anywhere}
     </a>
   </div>
   <div class="cg-footer">Tap a reel for sound</div>
+  <div class="cg-showreels">
+  <div class="cg-landscape" id="showreel-2026">
+    <a class="cg-film" href="/assets/films/showreel-2026.mp4" aria-label="Play Showreel 2026 with sound">
+     <img loading="lazy" src="/assets/films/showreel-2026.jpg" width="1920" height="1080" alt="">
+     <span class="cg-label" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4a1.5 1.5 0 0 1 2.26-1.3l13 8a1.52 1.52 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6.5 20Z"/></svg><strong>Showreel 2026</strong>0:54</span>
+    </a>
+  </div>
   <div class="cg-landscape" id="studio-showreel">
     <a class="cg-film" href="/assets/films/studio-showreel.mp4" aria-label="Play Studio Showreel with sound">
      <img loading="lazy" src="/assets/films/studio-showreel.webp" width="1280" height="720" alt="">
      <span class="cg-label" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4a1.5 1.5 0 0 1 2.26-1.3l13 8a1.52 1.52 0 0 1 0 2.6l-13 8A1.5 1.5 0 0 1 6.5 20Z"/></svg><strong>Studio Showreel</strong>0:26</span>
     </a>
+  </div>
   </div>
  </div>
 <style>
@@ -922,7 +939,7 @@ function renderSvc(k){const s=SV[k];document.getElementById("svk").textContent=s
 document.querySelectorAll(".s[data-svc]").forEach(c=>{const go=()=>location.hash="svc-"+c.dataset.svc;c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter")go()})});
 // ===== pages (hash router) =====
 const PAGES={work:["work.","Every reel, carousel and story we make, plus a playground to try editing yourself."],services:["services.","Everything your brand posts, made by one team."],packages:["packages.","Monthly plans for brands and creators, quoted for your volume."],shop:["shop.","Kits, templates and tools for editors and creators."]};
-function route(){const h=location.hash.slice(1)||(location.pathname.split("/").filter(Boolean)[0]||"").replace(".html","");if(["sound-kit", "safe-zone", "project-files", "hook-pack", "prompt-pack", "caption-templates", "export-preset", "broll-shotlist", "weekly-planner", "cover-starter", "page-audit", "hook-library", "caption-writer", "cover-templates", "content-planner"].includes(h)){document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!s.dataset.pg.split(" ").includes("shop"));if(typeof PAGES!=="undefined"&&PAGES.shop){document.getElementById("ptitle").textContent=PAGES.shop[0];document.getElementById("psub").textContent=PAGES.shop[1]}setTimeout(()=>{const e=document.getElementById(h);e&&e.scrollIntoView({block:"center"})},120);return}if(h==="contact"){document.getElementById("contact").scrollIntoView();return}if(h==="founder"){document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!s.dataset.pg.split(" ").includes("home"));setTimeout(()=>document.getElementById("founder").scrollIntoView(),80);return}if(h.startsWith("svc-")&&SV[h.slice(4)]){renderSvc(h.slice(4));document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!(s.id==="svcpage"||s.id==="contact"));scrollTo(0,0);setTimeout(()=>scrollTo(0,0),40);return}const filmLink=["aibo","reels","studio-showreel"].includes(h);const pg=filmLink?"work":PAGES[h]?h:"home";
+function route(){const h=location.hash.slice(1)||(location.pathname.split("/").filter(Boolean)[0]||"").replace(".html","");if(["sound-kit", "safe-zone", "project-files", "hook-pack", "prompt-pack", "caption-templates", "export-preset", "broll-shotlist", "weekly-planner", "cover-starter", "page-audit", "hook-library", "caption-writer", "cover-templates", "content-planner"].includes(h)){document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!s.dataset.pg.split(" ").includes("shop"));if(typeof PAGES!=="undefined"&&PAGES.shop){document.getElementById("ptitle").textContent=PAGES.shop[0];document.getElementById("psub").textContent=PAGES.shop[1]}setTimeout(()=>{const e=document.getElementById(h);e&&e.scrollIntoView({block:"center"})},120);return}if(h==="contact"){document.getElementById("contact").scrollIntoView();return}if(h==="founder"){document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!s.dataset.pg.split(" ").includes("home"));setTimeout(()=>document.getElementById("founder").scrollIntoView(),80);return}if(h.startsWith("svc-")&&SV[h.slice(4)]){renderSvc(h.slice(4));document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!(s.id==="svcpage"||s.id==="contact"));scrollTo(0,0);setTimeout(()=>scrollTo(0,0),40);return}const filmLink=["aibo","reels","showreel-2026","studio-showreel"].includes(h);const pg=filmLink?"work":PAGES[h]?h:"home";
  document.querySelectorAll("[data-pg]").forEach(s=>s.hidden=!s.dataset.pg.split(" ").includes(pg));
  if(PAGES[pg]){document.getElementById("ptitle").textContent=PAGES[pg][0];document.getElementById("psub").textContent=PAGES[pg][1];document.getElementById("crumb").textContent="HOME / "+pg.toUpperCase()}
  document.title=PAGES[pg]?"Con-Gen Media · "+pg[0].toUpperCase()+pg.slice(1):"Con-Gen Media · Video Editing & Content Agency";
